@@ -1,0 +1,75 @@
+{
+  "from": "2026-12-27",
+  "to": "2027-01-02",
+  "timeZone": "America/New_York",
+  "plays": 38,
+  "tracks": [
+    {
+      "name": "Tailwhip",
+      "artists": "Men I Trust",
+      "url": "https://open.spotify.com/track/7fax7NlxOq2X9kMZw8QLE2",
+      "image": "https://i.scdn.co/image/ab67616d00001e02128ba75f1d26a59a585fdc74",
+      "plays": 4
+    },
+    {
+      "name": "Boys Don't Cry",
+      "artists": "The Cure",
+      "url": "https://open.spotify.com/track/2RKDbMwtJgKc76H9oPo7Cl",
+      "image": "https://i.scdn.co/image/ab67616d00001e020447ba639949dd26478decf6",
+      "plays": 2
+    },
+    {
+      "name": "Harbor",
+      "artists": "Clairo",
+      "url": "https://open.spotify.com/track/57VAuR1WgKFzcpO3ujQx9A",
+      "image": "https://i.scdn.co/image/ab67616d00001e022624442cf48e4962d1422da8",
+      "plays": 1
+    },
+    {
+      "name": "Feels Like",
+      "artists": "Gracie Abrams",
+      "url": "https://open.spotify.com/track/35IcAVSMsU9qzHfpPbvC8A",
+      "image": "https://i.scdn.co/image/ab67616d00001e026d63fd3e1afa17b0d5563131",
+      "plays": 1
+    },
+    {
+      "name": "Remember When",
+      "artists": "Wallows",
+      "url": "https://open.spotify.com/track/5naar7XewEOAjOywIp6Jjq",
+      "image": "https://i.scdn.co/image/ab67616d00001e02bae9b584a12a1af06519f897",
+      "plays": 1
+    }
+  ],
+  "artists": [
+    {
+      "name": "Daniel Caesar",
+      "url": "https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA",
+      "image": "https://i.scdn.co/image/ab67616100005174e4d94f7cbebb17504c25d419",
+      "plays": 5
+    },
+    {
+      "name": "Men I Trust",
+      "url": "https://open.spotify.com/artist/3zmfs9cQwzJl575W1ZYXeT",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fd30ebd7e80dad6b2383aab0",
+      "plays": 5
+    },
+    {
+      "name": "Clairo",
+      "url": "https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag",
+      "image": "https://i.scdn.co/image/ab676161000051744804c4a44c85afea1a72d1bd",
+      "plays": 3
+    },
+    {
+      "name": "Gracie Abrams",
+      "url": "https://open.spotify.com/artist/4tuJ0bMpJh08umKkEXKUI5",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174e1800836d95b63c49e60ea3b",
+      "plays": 2
+    },
+    {
+      "name": "Tiffany Day",
+      "url": "https://open.spotify.com/artist/5D5Qbe1lf3aMnLsPSzXItu",
+      "image": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051741d3b285fae5233fdff9ae2dc",
+      "plays": 2
+    }
+  ]
+}

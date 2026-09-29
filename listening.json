@@ -1,0 +1,75 @@
+{
+  "from": "2026-12-13",
+  "to": "2026-12-19",
+  "timeZone": "America/New_York",
+  "plays": 559,
+  "tracks": [
+    {
+      "name": "Weightless - Live",
+      "artists": "HANNI",
+      "url": "https://open.spotify.com/track/4hk2l1qqvV6sMHdWykPelg",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ce227764efba15c708474390",
+      "plays": 12
+    },
+    {
+      "name": "Stick Season",
+      "artists": "Noah Kahan",
+      "url": "https://open.spotify.com/track/0mflMxspEfB0VbI1kyLiAv",
+      "image": "https://i.scdn.co/image/ab67616d00001e026ee35072df1af802cca09918",
+      "plays": 7
+    },
+    {
+      "name": "brutal",
+      "artists": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/track/6SRsiMl7w1USE4mFqrOhHC",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "plays": 6
+    },
+    {
+      "name": "Bags",
+      "artists": "Clairo",
+      "url": "https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj",
+      "image": "https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f",
+      "plays": 6
+    },
+    {
+      "name": "Better Late Than Sooner",
+      "artists": "Fly By Midnight",
+      "url": "https://open.spotify.com/track/7wzYZCcgdnjwLlsDDnxt4I",
+      "image": "https://i.scdn.co/image/ab67616d00001e02c9893920d6f8c103d7346c65",
+      "plays": 6
+    }
+  ],
+  "artists": [
+    {
+      "name": "Malcolm Todd",
+      "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz",
+      "image": "https://i.scdn.co/image/ab676161000051749f6f7c2d12975d2a4b3a0fd8",
+      "plays": 61
+    },
+    {
+      "name": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
+      "image": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
+      "plays": 47
+    },
+    {
+      "name": "Clairo",
+      "url": "https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag",
+      "image": "https://i.scdn.co/image/ab676161000051744804c4a44c85afea1a72d1bd",
+      "plays": 38
+    },
+    {
+      "name": "Daniel Caesar",
+      "url": "https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA",
+      "image": "https://i.scdn.co/image/ab67616100005174e4d94f7cbebb17504c25d419",
+      "plays": 30
+    },
+    {
+      "name": "Wallows",
+      "url": "https://open.spotify.com/artist/0NIPkIjTV8mB795yEIiPYL",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fde4e7d59f6d8868e2ffdaf5",
+      "plays": 24
+    }
+  ]
+}

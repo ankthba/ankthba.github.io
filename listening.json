@@ -1,0 +1,75 @@
+{
+  "from": "2026-12-06",
+  "to": "2026-12-12",
+  "timeZone": "America/New_York",
+  "plays": 548,
+  "tracks": [
+    {
+      "name": "vintage vuitton",
+      "artists": "earfzilla",
+      "url": "https://open.spotify.com/track/6Rvi7T8vQkkIYQcp1DWm3u",
+      "image": "https://i.scdn.co/image/ab67616d00001e0212d3b2c865fe98d50162f097",
+      "plays": 12
+    },
+    {
+      "name": "Supercut",
+      "artists": "Lorde",
+      "url": "https://open.spotify.com/track/6K8VQ84MqhsoakN5MjrnVR",
+      "image": "https://i.scdn.co/image/ab67616d00001e02f8553e18a11209d4becd0336",
+      "plays": 11
+    },
+    {
+      "name": "Those Years Are Over",
+      "artists": "The Sha La Das",
+      "url": "https://open.spotify.com/track/4DPx5423HjiwbHZ7WEBN2t",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ff8a3a7c710a30f4ccf2add3",
+      "plays": 8
+    },
+    {
+      "name": "The Love Club",
+      "artists": "Lorde",
+      "url": "https://open.spotify.com/track/2HotTAoFiOYTeMZkNs1Ces",
+      "image": "https://i.scdn.co/image/ab67616d00001e02244fb8bb9594476ab5cb39b9",
+      "plays": 8
+    },
+    {
+      "name": "purple",
+      "artists": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/track/5Ndn1irZG8l6xpcLMGeNvc",
+      "image": "https://i.scdn.co/image/ab67616d00001e026949b83f85d782b21ce70583",
+      "plays": 8
+    }
+  ],
+  "artists": [
+    {
+      "name": "Malcolm Todd",
+      "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz",
+      "image": "https://i.scdn.co/image/ab676161000051749f6f7c2d12975d2a4b3a0fd8",
+      "plays": 69
+    },
+    {
+      "name": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
+      "image": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
+      "plays": 56
+    },
+    {
+      "name": "Wallows",
+      "url": "https://open.spotify.com/artist/0NIPkIjTV8mB795yEIiPYL",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fde4e7d59f6d8868e2ffdaf5",
+      "plays": 26
+    },
+    {
+      "name": "Lorde",
+      "url": "https://open.spotify.com/artist/163tK9Wjr9P9DmM0AVK7lm",
+      "image": "https://i.scdn.co/image/ab67616100005174678a3a4bc2d8a84074f22c71",
+      "plays": 26
+    },
+    {
+      "name": "Clairo",
+      "url": "https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag",
+      "image": "https://i.scdn.co/image/ab676161000051744804c4a44c85afea1a72d1bd",
+      "plays": 23
+    }
+  ]
+}

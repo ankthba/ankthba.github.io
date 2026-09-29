@@ -1,0 +1,75 @@
+{
+  "from": "2026-12-20",
+  "to": "2026-12-26",
+  "timeZone": "America/New_York",
+  "plays": 65,
+  "tracks": [
+    {
+      "name": "You Owe Me",
+      "artists": "Malcolm Todd",
+      "url": "https://open.spotify.com/track/0fVL6EBaQ2X12qQLiFgyg2",
+      "image": "https://i.scdn.co/image/ab67616d00001e02ec2143e5aa8537a7de47b004",
+      "plays": 4
+    },
+    {
+      "name": "the cure",
+      "artists": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/track/55pBIZO1cqoldeqpp5WR7H",
+      "image": "https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46",
+      "plays": 3
+    },
+    {
+      "name": "brutal",
+      "artists": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/track/6SRsiMl7w1USE4mFqrOhHC",
+      "image": "https://i.scdn.co/image/ab67616d00001e02a91c10fe9472d9bd89802e5a",
+      "plays": 3
+    },
+    {
+      "name": "Tongue Tied",
+      "artists": "GROUPLOVE",
+      "url": "https://open.spotify.com/track/0GO8y8jQk1PkHzS31d699N",
+      "image": "https://i.scdn.co/image/ab67616d00001e02d84a9bbcba91cb6a4a212b1b",
+      "plays": 2
+    },
+    {
+      "name": "purple",
+      "artists": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/track/5Ndn1irZG8l6xpcLMGeNvc",
+      "image": "https://i.scdn.co/image/ab67616d00001e026949b83f85d782b21ce70583",
+      "plays": 2
+    }
+  ],
+  "artists": [
+    {
+      "name": "Olivia Rodrigo",
+      "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG",
+      "image": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
+      "plays": 15
+    },
+    {
+      "name": "Malcolm Todd",
+      "url": "https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz",
+      "image": "https://i.scdn.co/image/ab676161000051749f6f7c2d12975d2a4b3a0fd8",
+      "plays": 10
+    },
+    {
+      "name": "Wallows",
+      "url": "https://open.spotify.com/artist/0NIPkIjTV8mB795yEIiPYL",
+      "image": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fde4e7d59f6d8868e2ffdaf5",
+      "plays": 3
+    },
+    {
+      "name": "Frank Ocean",
+      "url": "https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM",
+      "image": "https://i.scdn.co/image/ab67616100005174ee3123e593174208f9754fab",
+      "plays": 3
+    },
+    {
+      "name": "Clairo",
+      "url": "https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag",
+      "image": "https://i.scdn.co/image/ab676161000051744804c4a44c85afea1a72d1bd",
+      "plays": 2
+    }
+  ]
+}

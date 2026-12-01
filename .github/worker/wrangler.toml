@@ -4,10 +4,12 @@ main = "now.js"
 compatibility_date = "2026-09-01"
 workers_dev = true
 
-# Starts the listening Action every fifteen minutes (see scheduled() in
-# now.js); GitHub's own schedule for it runs hours late.
+# Looks in every five minutes; the sweep, and the listening Action after
+# it, only go when due (see sweepEvery() in now.js): every five minutes
+# while someone is looking and music plays, every half hour or hour
+# otherwise. GitHub's own schedule for the Action runs hours late.
 [triggers]
-crons = ["*/15 * * * *"]
+crons = ["*/5 * * * *"]
 
 # The one gate to Spotify (see NowPlaying in now.js): a single Durable
 # Object, so every copy of the Worker shares its limits.

@@ -7,9 +7,10 @@
 // instance however many copies of the Worker are running around the
 // world. It is the account's one gate, and it holds three limits:
 //
-//   - what's playing is asked for at most every 30 seconds, and the
-//     recent plays at most every 15 minutes, and only while someone is
-//     looking (no visitors, no calls);
+//   - what's playing is asked for at most every 30 seconds, and only
+//     while someone is looking (no visitors, no calls); the recent plays
+//     the page shows are the sweep's (below), read back from storage,
+//     never asked for on their own;
 //   - BUDGET calls in any 24 hours, counted by the hour in storage so a
 //     restart doesn't reset it, and paced rather than spent: the fewer
 //     are left, the less often what's playing is asked for, so the page
@@ -36,14 +37,24 @@
 // It also makes sure every play is kept. Spotify only ever reports the
 // last fifty, and GitHub's schedule for the listening Action is best
 // effort (in practice it ran every four to six hours), long enough for
-// plays to fall out of those fifty unrecorded. So every fifteen minutes
-// (the cron in wrangler.toml) the Worker itself asks Spotify for the
-// last fifty and keeps every play in the Object's storage for KEEP_DAYS,
-// then starts a run of the Action, which reads them back from /plays
-// (with LOG_KEY) along with Spotify's own fifty. However late or often
-// GitHub fails, nothing is lost as long as a run comes within KEEP_DAYS.
-// The sweep also stands in for the recent-plays call, so it costs
-// Spotify one call every fifteen minutes, inside the budget.
+// plays to fall out of those fifty unrecorded. So the Worker itself asks
+// Spotify for the last fifty (the sweep) and keeps every play in the
+// Object's storage for KEEP_DAYS, then starts a run of the Action, which
+// reads them back from /plays (with LOG_KEY) along with Spotify's own
+// fifty. However late or often GitHub fails, nothing is lost as long as
+// a run comes within KEEP_DAYS.
+//
+// How fresh the log is only matters while someone is looking, so that
+// is when the sweep is spent. The cron (wrangler.toml) looks in every
+// five minutes, but the sweep only goes when it is due: every
+// SWEEP_LOOK while someone has a page open and the music has moved
+// since the last one (and at once when they open it), and otherwise
+// every SWEEP_SOON in the hours after a play and every SWEEP_IDLE once
+// it has been quiet for longer: often enough that no play falls out of
+// Spotify's fifty unseen, and each finds what the Action needs. Until
+// 2026-10-21 it went every fifteen minutes round the clock, 96 calls a
+// day, mostly while nothing played and no one looked; it now spends no
+// more than that (SWEEPS) and fewer on most days.
 //
 // Deployed by .github/workflows/worker.yml on every change here, or from
 // this folder with `npx wrangler deploy`. Secrets:
@@ -57,7 +68,15 @@
 const ORIGINS = ['https://aniketh.net', 'https://www.aniketh.net', 'http://localhost:4599'];
 
 const NOW_EVERY = 30;        // seconds between "what's playing" calls
-const RECENT_EVERY = 900;    // seconds between "recent plays" calls (the sweep refreshes them too)
+const SWEEP_LOOK = 300;      // seconds between sweeps while someone looks and the music moves
+const SWEEP_SPARING = 900;   // ... the same, once the 24 hours are down to SWEEP_SPARE
+const SWEEP_SOON = 1800;     // ... otherwise, in the few hours after a play
+const SWEEP_IDLE = 3600;     // ... once it has been quiet longer than that
+const SOON = 3;              // hours after the last play that count as "after"
+const RUSH = 25;             // new plays in one sweep that mean songs are flying by: SWEEP_LOOK next
+const SWEEPS = 96;           // sweeps in any 24 hours, at most: the old fixed schedule's
+const SWEEP_SPARE = 24;      // of those, never spent at the SWEEP_LOOK pace
+const DISPATCH_EVERY = 1800; // seconds at most between runs of the Action, plays or not
 const BUDGET = 1500;         // Spotify Web API calls in any 24 hours, at most
 const SWEEP_RESERVE = 150;   // of those, kept for the fifteen-minute sweep
 const BACKOFF = 300;         // seconds to wait after a 429 with no Retry-After
@@ -103,6 +122,20 @@ const today = () => new Date().toISOString().slice(0, 10);
 const hour = (t = Date.now()) => new Date(t).toISOString().slice(0, 13);
 const HOUR = 3600e3;
 
+// Counts kept by UTC hour: the sum over this hour and the 23 before it,
+// and one more for this hour, with anything older dropped.
+function last24(hours) {
+  const since = hour(Date.now() - 23 * HOUR);
+  let n = 0;
+  for (const [h, c] of Object.entries(hours)) if (h >= since) n += c;
+  return n;
+}
+function count(hours) {
+  const since = hour(Date.now() - 23 * HOUR);
+  for (const h of Object.keys(hours)) if (h < since) delete hours[h];
+  hours[hour()] = (hours[hour()] || 0) + 1;
+}
+
 /* ---------------------------------------------------------------------
    The gate: one instance, everywhere.
    --------------------------------------------------------------------- */
@@ -114,18 +147,27 @@ export class NowPlaying {
     this.loaded = false;
     this.data = null;        // the last good answer
     this.dataAt = 0;
-    this.recent = null;
-    this.recentAt = 0;
+    this.recent = null;      // the last ten plays, as Spotify gives them
     this.quietUntil = 0;
     this.pausedFor = null;   // 'rate-limit' or 'budget' while quiet for one
     this.calls = {};         // Spotify calls by UTC hour, the last 24 of them
     this.token = null;       // { value, expires }
     this.pending = null;
+    // The sweep's own record: when it last went, the newest play it has
+    // seen, when it last started the Action, and its sweeps by UTC hour.
+    this.swept = { at: 0, play: 0, dispatched: 0, rush: false, hours: {} };
+    this.sweeping = null;
+    this.changedAt = 0;      // when Spotify says the playback last changed
   }
 
   async load() {
     if (this.loaded) return;
-    const saved = await this.state.storage.get(['data', 'quietUntil', 'pausedFor', 'calls', 'budget', 'token']);
+    const saved = await this.state.storage.get(['data', 'quietUntil', 'pausedFor', 'calls', 'budget', 'token', 'swept']);
+    if (saved.get('swept')) this.swept = saved.get('swept');
+    else {
+      const [newest] = (await this.lastPlays()).items;
+      if (newest) this.swept.play = Date.parse(newest.played_at);
+    }
     if (saved.get('data')) ({ data: this.data, at: this.dataAt } = saved.get('data'));
     // Kept so a restarted Object doesn't ask for a new one: every ask
     // counts against the same rate limit as the rest.
@@ -158,16 +200,12 @@ export class NowPlaying {
   // plays, and the Action after them, without waiting for the next cron.
   async alarm() {
     await this.load();
-    const swept = await (await this.sweep()).json();
-    if ('swept' in swept) await dispatch(this.env);
+    await this.sweep(true);
   }
 
   // Calls made in the last 24 hours: this hour and the 23 before it.
   used() {
-    const since = hour(Date.now() - 23 * HOUR);
-    let n = 0;
-    for (const [h, c] of Object.entries(this.calls)) if (h >= since) n += c;
-    return n;
+    return last24(this.calls);
   }
 
   // Seconds until the next hour, when the oldest of the 24 drops out.
@@ -190,9 +228,7 @@ export class NowPlaying {
     if (this.used() >= BUDGET) {
       throw new SpotifyError('24-hour budget spent', 'budget', 0);
     }
-    const since = hour(Date.now() - 23 * HOUR);
-    for (const h of Object.keys(this.calls)) if (h < since) delete this.calls[h];
-    this.calls[hour()] = (this.calls[hour()] || 0) + 1;
+    count(this.calls);
     await this.state.storage.put('calls', this.calls);
   }
 
@@ -231,14 +267,36 @@ export class NowPlaying {
     return res.json();
   }
 
+  // The plays kept after a time, newest first, fifty at most, as the
+  // answer gives them: for a page whose file from the Action is behind,
+  // so its log has no hole. From storage only, never from Spotify.
+  async since(after) {
+    const from = new Date(Math.max(Date.parse(after) || 0, Date.now() - 2 * 864e5)).toISOString();
+    const kept = await this.state.storage.list({ prefix: 'play:', start: 'play:' + from, reverse: true, limit: 400 });
+    return [...kept.values()]
+      .filter((p) => p.played_at > from && p.track)
+      .map((p) => ({ ...song(p.track), played_at: p.played_at }));
+  }
+
+  // The last ten plays the sweep kept, newest first, read from storage
+  // when this copy of the Object hasn't swept itself yet.
+  async lastPlays() {
+    if (!this.recent) {
+      const kept = await this.state.storage.list({ prefix: 'play:', reverse: true, limit: 10 });
+      this.recent = { items: [...kept.values()] };
+    }
+    return this.recent;
+  }
+
   async build() {
-    const recentDue = Date.now() - this.recentAt >= RECENT_EVERY * 1000;
     const [now, recent] = await Promise.all([
       this.spotify('/me/player/currently-playing'),
-      recentDue ? this.spotify('/me/player/recently-played?limit=10') : this.recent,
+      this.lastPlays(),
     ]);
-    if (recentDue) { this.recent = recent; this.recentAt = Date.now(); }
 
+    // Paused or playing, when it last changed: a page opening on music
+    // that stopped since the last sweep still sweeps (sweepEvery()).
+    this.changedAt = now?.timestamp || 0;
     // Only songs are shown; a podcast or an ad counts as nothing playing.
     const track = now && now.currently_playing_type === 'track' && now.item ? now.item : null;
     // Spotify keeps reporting the last song as playing, parked at its very
@@ -283,8 +341,15 @@ export class NowPlaying {
 
   async fetch(request) {
     const { pathname, searchParams } = new URL(request.url);
-    if (pathname === '/sweep') return this.sweep();
+    if (pathname === '/sweep') {
+      await this.load();
+      return Response.json(await this.sweep());
+    }
     if (pathname === '/plays') return this.plays(searchParams.get('after'));
+    if (pathname === '/since') {
+      await this.load();
+      return Response.json(await this.since(searchParams.get('after')));
+    }
     return this.now();
   }
 
@@ -310,19 +375,57 @@ export class NowPlaying {
     await this.wake();
   }
 
-  // Every fifteen minutes, from the cron: the last fifty plays, each kept
-  // under its time ("play:" + played_at, so they list in order) in the
-  // shape Spotify gives them, trimmed to what the Action reads.
-  async sweep() {
-    await this.load();
-    if (Date.now() < this.quietUntil) return Response.json({ skipped: 'quiet' });
+  // Seconds between sweeps just now: SWEEP_LOOK while someone is
+  // looking (the last answer is a few minutes old at most) and the music
+  // is playing or has changed since the last sweep, or SWEEP_SPARING once
+  // the 24 hours are down to their last SWEEP_SPARE; SWEEP_LOOK too after
+  // a sweep that found so many new plays that Spotify's fifty could run
+  // out before the next at a slower pace. Otherwise SWEEP_SOON or
+  // SWEEP_IDLE, by how long ago the last play was. Replayed over the log
+  // from 29 September to 21 October, this spent 38 to 64 sweeps a day
+  // and never more than 95 in any 24 hours, with a page open twelve
+  // hours a day; a page opened on music playing was a few seconds behind
+  // Spotify, where the old schedule left it three minutes behind, and
+  // eleven or more one time in ten.
+  sweepEvery() {
+    const now = Date.now();
+    const looking = now - this.dataAt < 180e3 &&
+      Boolean(this.data?.playing || this.changedAt > this.swept.at);
+    if (this.swept.rush) return SWEEP_LOOK;
+    if (looking) return last24(this.swept.hours) < SWEEPS - SWEEP_SPARE ? SWEEP_LOOK : SWEEP_SPARING;
+    return now - this.swept.play < SOON * HOUR ? SWEEP_SOON : SWEEP_IDLE;
+  }
+
+  // With a minute's slack, since the cron runs a little early or late.
+  sweepDue() {
+    return Date.now() - this.swept.at >= this.sweepEvery() * 1000 - 60e3;
+  }
+
+  // One sweep at a time: the cron and a page can both find one due.
+  sweep(force = false) {
+    this.sweeping ??= this.sweepOnce(force).finally(() => { this.sweeping = null; });
+    return this.sweeping;
+  }
+
+  // From the cron, when one is due, or at once (force) when a wait is
+  // over: the last fifty plays, each kept under its time ("play:" +
+  // played_at, so they list in order) in the shape Spotify gives them,
+  // trimmed to what the Action reads. Then a run of the Action, if there
+  // were new plays or it hasn't had one for DISPATCH_EVERY.
+  async sweepOnce(force) {
+    if (Date.now() < this.quietUntil) return { skipped: 'quiet' };
+    if (!force && !this.sweepDue()) return { skipped: 'not due', every: this.sweepEvery() };
+    // Counted as it is tried, so a failing sweep keeps the same pace.
+    this.swept.at = Date.now();
+    count(this.swept.hours);
+    await this.state.storage.put('swept', this.swept);
     let recent;
     try {
       recent = await this.spotify('/me/player/recently-played?limit=50');
     } catch (err) {
       console.error('sweep:', err.message);
       await this.quieten(err);
-      return Response.json({ error: err.message }, { status: 502 });
+      return { error: err.message };
     }
     const items = recent?.items || [];
     const plays = {};
@@ -344,15 +447,22 @@ export class NowPlaying {
     }
     // put() takes at most 128 keys at once; fifty is well inside.
     if (items.length) await this.state.storage.put(plays);
-    // These double as the page's recent plays, saving it a call.
-    this.recent = { items: items.slice(0, 10) };
-    this.recentAt = Date.now();
+    // These are the page's recent plays too, saving it a call.
+    if (items.length) this.recent = { items: items.slice(0, 10) };
 
     // Forget what's older than KEEP_DAYS.
     const cutoff = 'play:' + new Date(Date.now() - KEEP_DAYS * 864e5).toISOString();
     const old = await this.state.storage.list({ prefix: 'play:', end: cutoff, limit: 128 });
     if (old.size) await this.state.storage.delete([...old.keys()]);
-    return Response.json({ swept: items.length });
+
+    const fresh = items.filter((i) => Date.parse(i.played_at) > this.swept.play).length;
+    this.swept.rush = fresh >= RUSH;
+    if (fresh) this.swept.play = Date.parse(items[0].played_at);
+    const run = fresh || Date.now() - this.swept.dispatched >= DISPATCH_EVERY * 1000;
+    if (run) this.swept.dispatched = Date.now();
+    await this.state.storage.put('swept', this.swept);
+    if (run) await dispatch(this.env);
+    return { swept: items.length, fresh, dispatched: run };
   }
 
   // Every play kept after a time, oldest first, for the Action.
@@ -407,6 +517,11 @@ export class NowPlaying {
         await this.quieten(err);
       }
     }
+
+    // Someone is looking: a sweep that is due goes now rather than at the
+    // next cron, so the log catches up as they open the page. It isn't
+    // waited for; the next answer has its plays.
+    if (this.sweepDue()) this.sweep().catch(() => {});
 
     const body = this.answer();
     if (body) return Response.json(body);
@@ -490,6 +605,13 @@ export default {
       return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
     }
 
+    // The plays after a time, for a page whose file is behind (since()).
+    if (url.pathname === '/since') {
+      const gate = env.NOW.get(env.NOW.idFromName('spotify'));
+      const res = await gate.fetch('https://gate/since?after=' + encodeURIComponent(url.searchParams.get('after') || ''));
+      return new Response(res.body, { status: res.status, headers: headers(origin) });
+    }
+
     if (!edge || Date.now() - edge.at > EDGE * 1000) {
       const gate = env.NOW.get(env.NOW.idFromName('spotify'));
       const res = await gate.fetch('https://gate/now');
@@ -504,12 +626,12 @@ export default {
     return new Response(edge.body, { status: edge.status, headers: headers(origin, extra) });
   },
 
-  // Keep the last fifty plays, then start the listening Action. A failed
-  // sweep is only logged, like a failed dispatch.
+  // Every five minutes: a sweep, if one is due, and the listening Action
+  // after it (both decided by the gate). A failed sweep is only logged,
+  // like a failed dispatch.
   async scheduled(event, env) {
     const gate = env.NOW.get(env.NOW.idFromName('spotify'));
-    const swept = await gate.fetch('https://gate/sweep');
-    if (!swept.ok) console.error('sweep: ' + (await swept.text()).slice(0, 200));
-    await dispatch(env);
+    const swept = await (await gate.fetch('https://gate/sweep')).json();
+    if (swept.error) console.error('sweep: ' + swept.error.slice(0, 200));
   },
 };

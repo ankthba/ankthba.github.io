@@ -1467,3 +1467,58 @@
     .then(render)
     .catch(function () {});
 })();
+
+/* The Wrapped maps are typed into the page; this only names whichever
+   cover is pointed at, in a label beside it and in the line under the
+   map, as the maps above do. On a touch screen the first tap names a
+   cover and the second opens it. */
+(function () {
+  var maps = document.querySelectorAll('[data-wr-map]');
+  Array.prototype.forEach.call(maps, function (box) {
+    var note = box.parentNode.querySelector('[data-wr-note]');
+    var sum = note ? note.textContent : '';
+    var tip = document.createElement('span');
+    tip.className = 'tm__tip';
+    tip.setAttribute('aria-hidden', 'true');
+    var name = document.createElement('span'), sub = document.createElement('span');
+    name.className = 'tm__tip-name';
+    sub.className = 'tm__tip-by';
+    tip.appendChild(name);
+    tip.appendChild(sub);
+    var armed = null;
+    var hide = function () {
+      if (note) note.textContent = sum;
+      tip.classList.remove('is-on');
+    };
+    Array.prototype.forEach.call(box.querySelectorAll('.tm__tile'), function (tile) {
+      var show = function () {
+        if (note) note.textContent = tile.getAttribute('aria-label');
+        name.textContent = tile.getAttribute('data-name');
+        sub.textContent = tile.getAttribute('data-sub');
+        tip.classList.add('is-on');
+        var x = Math.min(tile.offsetLeft, box.clientWidth - tip.offsetWidth);
+        var y = tile.offsetTop - tip.offsetHeight - 6;
+        if (y < 0) y = tile.offsetTop + tile.offsetHeight + 6;
+        tip.style.transform = 'translate(' + Math.max(0, x) + 'px, ' + y + 'px)';
+      };
+      tile.addEventListener('mouseenter', show);
+      tile.addEventListener('focus', show);
+      tile.addEventListener('mouseleave', hide);
+      tile.addEventListener('blur', hide);
+      var touched = false;
+      tile.addEventListener('pointerdown', function (event) { touched = event.pointerType !== 'mouse'; });
+      tile.addEventListener('click', function (event) {
+        if (!touched) return;
+        if (armed !== tile) {
+          event.preventDefault();
+          armed = tile;
+          show();
+        }
+      });
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (armed && !box.contains(event.target)) { armed = null; hide(); }
+    });
+    box.appendChild(tip);
+  });
+})();

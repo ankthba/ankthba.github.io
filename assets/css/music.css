@@ -1099,18 +1099,49 @@ a.stop__song:hover {
 }
 
 /* ---------- The year, from Spotify Wrapped ----------
-   Typed into the page, not drawn from the log: three lists side by
-   side, five rows each with the rest folded away, then what else
-   Spotify said, as terms and lines. */
+   Typed into the page, not drawn from the log, but in the page's own
+   pieces: the figures, three market maps of covers side by side (the
+   first four cells square, the next seven two, the last twelve one),
+   each with its list folded under it, then standouts in rows, the
+   artists' faces, and the playlists by their covers. */
 .wrapped .figures {
-  margin-bottom: var(--s8);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-.wr__lists {
+.wr__share {
+  margin-top: var(--s6);
+}
+
+.wr__bar {
+  height: 3px;
+  background: var(--line);
+}
+
+.wr__bar i {
+  display: block;
+  width: 94%;
+  height: 100%;
+  background: var(--fg);
+}
+
+.wr__lists,
+.wr__pair {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--s8);
   align-items: start;
+  margin-top: var(--s12);
+}
+
+.wr__lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wr__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.wr__col {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.wr__map {
+  --cols: 8;
 }
 
 .wr__unit {
@@ -1118,32 +1149,25 @@ a.stop__song:hover {
   color: var(--color-quiet);
 }
 
-.wr__list {
+.wr__list,
+.wr__fans,
+.wr__pls {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .wr__row {
-  display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
-  column-gap: var(--s3);
-  align-items: baseline;
-  padding: 0.3rem 0;
+  padding-inline: 0;
 }
 
-.wr__more {
-  display: flex;
-  flex-direction: column;
-}
-
-.wr__more[open] {
-  flex-direction: column-reverse;
+.wr__round {
+  border-radius: 50%;
 }
 
 .wr__more summary {
   width: max-content;
-  margin-top: var(--s2);
+  margin-bottom: var(--s2);
   list-style: none;
   cursor: pointer;
   font-size: var(--small);
@@ -1164,11 +1188,83 @@ a.stop__song:hover {
   display: none;
 }
 
+.wrapped .stand {
+  grid-template-columns: 5.5rem 2.25rem minmax(0, 1fr) auto;
+}
+
+.wrapped .stand__value {
+  color: var(--gray);
+}
+
+.wr__fans {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s4);
+}
+
+.wr__pls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  max-width: 24rem;
+}
+
+.wr__fan a,
+.wr__pl > * {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wr__pl { display: flex; flex-direction: column; }
+
+.wr__face,
+.wr__cover {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--hover);
+  transition: opacity var(--fast);
+}
+
+.wr__face { border-radius: 50%; }
+.wr__cover { border-radius: 3px; }
+
+.wr__cover--type {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.5rem;
+  box-shadow: inset 0 0 0 0.5px var(--line);
+  font-size: var(--small);
+  color: var(--gray);
+}
+
+.wr__fan a:hover .wr__face,
+.wr__pl a:hover .wr__cover {
+  opacity: 0.75;
+}
+
+.wr__rank {
+  margin-top: var(--s2);
+}
+
+.wr__who {
+  overflow: hidden;
+  font-size: var(--small);
+  line-height: 1.35;
+  color: var(--gray);
+  text-overflow: ellipsis;
+}
+
+.wr__pl .wr__who { margin-top: var(--s2); }
+.wr__cover--type + .wr__who { display: none; }
+
 .wr__facts {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 36rem);
+  grid-template-columns: 8rem minmax(0, 1fr);
   row-gap: 0.6rem;
-  margin-top: var(--s8);
+  margin: 0;
 }
 
 .wr__facts dt {
@@ -1180,8 +1276,18 @@ a.stop__song:hover {
   margin: 0;
 }
 
+@media (max-width: 63.99rem) {
+  .wr__lists { grid-template-columns: minmax(0, 1fr); gap: var(--s12); }
+}
+
 @media (max-width: 47.99rem) {
-  .wr__lists { grid-template-columns: minmax(0, 1fr); }
+  .wrapped .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wrapped .figure:nth-child(3) { padding-left: var(--s4); border-left: 1px solid var(--line); }
+  .wrapped .figure:nth-child(4) { padding-left: 0; border-left: 0; }
+  .wr__pair { grid-template-columns: minmax(0, 1fr); }
   .wr__facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .wr__facts dd { margin-bottom: 0.7rem; }
+  .wrapped .stand { grid-template-columns: 4.5rem 2.25rem minmax(0, 1fr) auto; }
+  .wr__fans { gap: var(--s3); }
+  .wr__rank { font-size: var(--small); white-space: nowrap; }
 }

@@ -63,7 +63,7 @@
   </script>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <link rel="stylesheet" href="/assets/css/music.css?v=2">
+  <link rel="stylesheet" href="/assets/css/music.css?v=3">
   <link rel="stylesheet" href="/assets/css/dark.css?v=2">
 </head>
 <body class="p-music p-music">
@@ -79,6 +79,7 @@
 <a href="/writing/">Writing</a>
 <a href="/photos/">Photos</a>
 <a href="/music/" class="on" aria-current="page">Music</a>
+<div class="rail__sub"><a href="#songs">Top songs</a><a href="#artists">Top artists</a><a href="#standouts">Standouts</a><a href="#when">When</a><a href="#calendar">Calendar</a><a href="#today">Today</a><a href="#wrapped">2026 Wrapped</a></div>
 <a href="/press/">Press</a>
 <a href="/resume/">Resume</a>
 <a href="/contact/">Contact</a>
@@ -133,7 +134,7 @@
           <p class="figures__note" data-figures-note></p>
         </section>
 
-        <section class="block" aria-labelledby="songs-label">
+        <section id="songs" class="block" aria-labelledby="songs-label">
           <h2 class="label" id="songs-label">Top songs</h2>
           <div class="tm tm--songs" data-top-tracks></div>
           <p class="habit__note" data-top-tracks-note aria-live="polite"></p>
@@ -145,13 +146,13 @@
           <p class="habit__note" data-top-albums-note aria-live="polite"></p>
         </section>
 
-        <section class="block" aria-labelledby="artists-label">
+        <section id="artists" class="block" aria-labelledby="artists-label">
           <h2 class="label" id="artists-label">Top artists</h2>
           <div class="tm tm--artists" data-top-artists></div>
           <p class="habit__note" data-top-artists-note aria-live="polite"></p>
         </section>
 
-        <section class="block" aria-labelledby="standouts-label" data-standouts-block>
+        <section id="standouts" class="block" aria-labelledby="standouts-label" data-standouts-block>
           <h2 class="label" id="standouts-label">Standouts</h2>
           <ul class="stands" data-standouts></ul>
         </section>
@@ -162,7 +163,7 @@
         </section>
 
         <div class="habits" data-habits hidden>
-          <section class="block" aria-labelledby="when-label">
+          <section id="when" class="block" aria-labelledby="when-label">
             <h2 class="label" id="when-label">When</h2>
             <div class="habit">
               <h3 class="sub">Time of day</h3>
@@ -233,7 +234,7 @@
       </div>
 
       <!-- A month of days, each by the cover of its top album, and the day picked beside it. -->
-      <section class="block calendar" aria-labelledby="cal-label" data-cal hidden>
+      <section id="calendar" class="block calendar" aria-labelledby="cal-label" data-cal hidden>
         <div class="block__head">
           <h2 class="label" id="cal-label">Calendar</h2>
           <div class="cal__nav">
@@ -248,7 +249,7 @@
         </div>
       </section>
 
-      <section class="block" aria-labelledby="today-label">
+      <section id="today" class="block" aria-labelledby="today-label">
         <div class="block__head">
           <h2 class="label" id="today-label">Today</h2>
           <span class="block__meta" data-log-count></span>
@@ -256,7 +257,7 @@
         <div class="log" data-log></div>
       </section>
       <!-- The year, as Spotify counted it: typed in from Wrapped, not drawn by music.js. -->
-      <section class="block wrapped" aria-labelledby="wrapped-label">
+      <section id="wrapped" class="block wrapped" aria-labelledby="wrapped-label">
         <div class="block__head">
           <h2 class="label" id="wrapped-label">2026 Wrapped</h2>
           <span class="block__meta">Counted by Spotify, January 1 to November 15</span>
@@ -264,118 +265,212 @@
         <dl class="figures">
           <div class="figure"><dd class="figure__v">40,993</dd><dt class="figure__t">minutes</dt></div><div class="figure"><dd class="figure__v">1,323</dd><dt class="figure__t">songs</dt></div><div class="figure"><dd class="figure__v">593</dd><dt class="figure__t">artists</dt></div><div class="figure"><dd class="figure__v">32</dd><dt class="figure__t">albums</dt></div><div class="figure"><dd class="figure__v">241</dd><dt class="figure__t">genres</dt></div><div class="figure"><dd class="figure__v">34</dd><dt class="figure__t">playlists</dt></div>
         </dl>
+        <div class="wr__share">
+          <div class="wr__bar" role="img" aria-label="More minutes than 94% of Spotify&rsquo;s listeners"><i></i></div>
+          <p class="habit__note">More minutes than 94% of Spotify&rsquo;s listeners.</p>
+        </div>
         <div class="wr__lists">
           <div class="habit wr__col">
             <h3 class="sub">Top songs <span class="wr__unit">by plays</span></h3>
-            <ol class="wr__list">
-              <li class="wr__row"><span class="track__n">01</span><span class="track__text"><span class="track__name">A World Alone</span><span class="track__by">Lorde</span></span><span class="track__count">171 plays</span></li>
-              <li class="wr__row"><span class="track__n">02</span><span class="track__text"><span class="track__name">Champagne Coast</span><span class="track__by">Blood Orange</span></span><span class="track__count">167 plays</span></li>
-              <li class="wr__row"><span class="track__n">03</span><span class="track__text"><span class="track__name">The Dinner</span><span class="track__by">ROLE MODEL</span></span><span class="track__count">149 plays</span></li>
-              <li class="wr__row"><span class="track__n">04</span><span class="track__text"><span class="track__name">Walk to Class</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">125 plays</span></li>
-              <li class="wr__row"><span class="track__n">05</span><span class="track__text"><span class="track__name">Bags</span><span class="track__by">Clairo</span></span><span class="track__count">123 plays</span></li>
-            </ol>
+            <div class="tm wr__map" data-wr-map>
+              <a class="tm__tile k4" href="https://open.spotify.com/track/55N0YHhO55Q1lWsc4dDPcI" target="_blank" rel="noopener" data-name="A World Alone" data-sub="Lorde · 171 plays" aria-label="01. A World Alone, Lorde: 171 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d0000b273187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/2KufM8PiQY4i52XhRL96Fd" target="_blank" rel="noopener" data-name="Champagne Coast" data-sub="Blood Orange · 167 plays" aria-label="02. Champagne Coast, Blood Orange: 167 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02a790082aa893b1f841d7d545" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/6zV2BGpQFRcR3gV12j7j89" target="_blank" rel="noopener" data-name="The Dinner" data-sub="ROLE MODEL · 149 plays" aria-label="03. The Dinner, ROLE MODEL: 149 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e0217cb032bf1840aae7efa3859" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/6KBzft33aLJTLiTcAoJrKK" target="_blank" rel="noopener" data-name="Walk to Class" data-sub="Malcolm Todd · 125 plays" aria-label="04. Walk to Class, Malcolm Todd: 125 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/1wicceeNVtcnym2YjiOmyj" target="_blank" rel="noopener" data-name="Bags" data-sub="Clairo · 123 plays" aria-label="05. Bags, Clairo: 123 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/2TAKt1x0k9AltDJm31GhEu" target="_blank" rel="noopener" data-name="Bleed" data-sub="Malcolm Todd, Omar Apollo · 123 plays" aria-label="06. Bleed, Malcolm Todd, Omar Apollo: 123 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/37nwfPGR24VGbOUWvzbZs1" target="_blank" rel="noopener" data-name="Zip Up My Fly" data-sub="Malcolm Todd · 108 plays" aria-label="07. Zip Up My Fly, Malcolm Todd: 108 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02436145513f91113c10292b12" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/track/2Rv2EIpEmEi5fGVtr5KVgI" target="_blank" rel="noopener" data-name="BAD HONEY" data-sub="Justin Bieber · 106 plays" aria-label="08. BAD HONEY, Justin Bieber: 106 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02a958d093e94944dd0e7258b2" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/6K8VQ84MqhsoakN5MjrnVR" target="_blank" rel="noopener" data-name="Supercut" data-sub="Lorde · 102 plays" aria-label="09. Supercut, Lorde: 102 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02f8553e18a11209d4becd0336" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/0eAuGrXyGFYwur9ARUe7LJ" target="_blank" rel="noopener" data-name="Earrings" data-sub="Malcolm Todd · 99 plays" aria-label="10. Earrings, Malcolm Todd: 99 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e022c1f34ecc1929fb59908aad1" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/05G2VIleI3k1N3LULd19RK" target="_blank" rel="noopener" data-name="WHOLE ROOM / INTO U" data-sub="repeatthecycle · 98 plays" aria-label="11. WHOLE ROOM / INTO U, repeatthecycle: 98 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e029b52d70485359d4826133c23" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/0SLzbfio38k2vmWujFVIM6" target="_blank" rel="noopener" data-name="Florence" data-sub="Malcolm Todd · 95 plays" aria-label="12. Florence, Malcolm Todd: 95 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/22l7ocwYpEYGvYpM9T2C5K" target="_blank" rel="noopener" data-name="maggots for brains" data-sub="Olivia Rodrigo · 89 plays" aria-label="13. maggots for brains, Olivia Rodrigo: 89 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/6rjtB7KSIiJ6v9vrACMlqF" target="_blank" rel="noopener" data-name="400 Lux" data-sub="Lorde · 88 plays" aria-label="14. 400 Lux, Lorde: 88 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"></a>
+              <span class="tm__tile k1" tabindex="0" data-name="Roommates" data-sub="Malcolm Todd · 88 plays" aria-label="15. Roommates, Malcolm Todd: 88 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e022c1f34ecc1929fb59908aad1" alt="" loading="lazy" decoding="async"></span>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/2MvvoeRt8NcOXWESkxWn3g" target="_blank" rel="noopener" data-name="Ribs" data-sub="Lorde · 87 plays" aria-label="16. Ribs, Lorde: 87 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/6cEFXDnzk2tA1tG7RJiWNm" target="_blank" rel="noopener" data-name="Ain&rsquo;t That The Truth" data-sub="Malcolm Todd · 81 plays" aria-label="17. Ain&rsquo;t That The Truth, Malcolm Todd: 81 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e026ad1bfc5a6102f8e926a8c5f" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/0qkA0NU7cDKWkFXNGRcNaB" target="_blank" rel="noopener" data-name="Sandman" data-sub="A$AP Rocky · 78 plays" aria-label="18. Sandman, A$AP Rocky: 78 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02c8ced8a4d6b6b61eb592f3dd" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/2ZWlPOoWh0626oTaHrnl2a" target="_blank" rel="noopener" data-name="Ivy" data-sub="Frank Ocean · 77 plays" aria-label="19. Ivy, Frank Ocean: 77 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02c5649add07ed3720be9d5526" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/track/3B3eD9Mo22YTke9AuOirzn" target="_blank" rel="noopener" data-name="I Saw Your Face" data-sub="Malcolm Todd · 73 plays" aria-label="20. I Saw Your Face, Malcolm Todd: 73 plays."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e026ad1bfc5a6102f8e926a8c5f" alt="" loading="lazy" decoding="async"></a>
+            </div>
+            <p class="habit__note" data-wr-note>The 20 songs played most.</p>
             <details class="wr__more">
-              <summary><span class="wr__all">Show all 20</span><span class="wr__fewer">Show fewer</span></summary>
-              <ol class="wr__list" start="6">
-              <li class="wr__row"><span class="track__n">06</span><span class="track__text"><span class="track__name">Bleed</span><span class="track__by">Malcolm Todd, Omar Apollo</span></span><span class="track__count">123 plays</span></li>
-              <li class="wr__row"><span class="track__n">07</span><span class="track__text"><span class="track__name">Zip Up My Fly</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">108 plays</span></li>
-              <li class="wr__row"><span class="track__n">08</span><span class="track__text"><span class="track__name">BAD HONEY</span><span class="track__by">Justin Bieber</span></span><span class="track__count">106 plays</span></li>
-              <li class="wr__row"><span class="track__n">09</span><span class="track__text"><span class="track__name">Supercut</span><span class="track__by">Lorde</span></span><span class="track__count">102 plays</span></li>
-              <li class="wr__row"><span class="track__n">10</span><span class="track__text"><span class="track__name">Earrings</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">99 plays</span></li>
-              <li class="wr__row"><span class="track__n">11</span><span class="track__text"><span class="track__name">WHOLE ROOM / INTO U</span><span class="track__by">repeatthecycle</span></span><span class="track__count">98 plays</span></li>
-              <li class="wr__row"><span class="track__n">12</span><span class="track__text"><span class="track__name">Florence</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">95 plays</span></li>
-              <li class="wr__row"><span class="track__n">13</span><span class="track__text"><span class="track__name">maggots for brains</span><span class="track__by">Olivia Rodrigo</span></span><span class="track__count">89 plays</span></li>
-              <li class="wr__row"><span class="track__n">14</span><span class="track__text"><span class="track__name">400 Lux</span><span class="track__by">Lorde</span></span><span class="track__count">88 plays</span></li>
-              <li class="wr__row"><span class="track__n">15</span><span class="track__text"><span class="track__name">Roommates</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">88 plays</span></li>
-              <li class="wr__row"><span class="track__n">16</span><span class="track__text"><span class="track__name">Ribs</span><span class="track__by">Lorde</span></span><span class="track__count">87 plays</span></li>
-              <li class="wr__row"><span class="track__n">17</span><span class="track__text"><span class="track__name">Ain&rsquo;t That The Truth</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">81 plays</span></li>
-              <li class="wr__row"><span class="track__n">18</span><span class="track__text"><span class="track__name">Sandman</span><span class="track__by">A$AP Rocky</span></span><span class="track__count">78 plays</span></li>
-              <li class="wr__row"><span class="track__n">19</span><span class="track__text"><span class="track__name">Ivy</span><span class="track__by">Frank Ocean</span></span><span class="track__count">77 plays</span></li>
-              <li class="wr__row"><span class="track__n">20</span><span class="track__text"><span class="track__name">I Saw Your Face</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">73 plays</span></li>
+              <summary><span class="wr__all">Show the list</span><span class="wr__fewer">Hide the list</span></summary>
+              <ol class="wr__list">
+              <li class="track wr__row"><span class="track__n">01</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">A World Alone</span><span class="track__by">Lorde</span></span><span class="track__count">171 plays</span></li>
+              <li class="track wr__row"><span class="track__n">02</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02a790082aa893b1f841d7d545" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Champagne Coast</span><span class="track__by">Blood Orange</span></span><span class="track__count">167 plays</span></li>
+              <li class="track wr__row"><span class="track__n">03</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0217cb032bf1840aae7efa3859" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">The Dinner</span><span class="track__by">ROLE MODEL</span></span><span class="track__count">149 plays</span></li>
+              <li class="track wr__row"><span class="track__n">04</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Walk to Class</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">125 plays</span></li>
+              <li class="track wr__row"><span class="track__n">05</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e023e4fc846c2b52b9cb6ff2e1f" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Bags</span><span class="track__by">Clairo</span></span><span class="track__count">123 plays</span></li>
+              <li class="track wr__row"><span class="track__n">06</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Bleed</span><span class="track__by">Malcolm Todd, Omar Apollo</span></span><span class="track__count">123 plays</span></li>
+              <li class="track wr__row"><span class="track__n">07</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02436145513f91113c10292b12" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Zip Up My Fly</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">108 plays</span></li>
+              <li class="track wr__row"><span class="track__n">08</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02a958d093e94944dd0e7258b2" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">BAD HONEY</span><span class="track__by">Justin Bieber</span></span><span class="track__count">106 plays</span></li>
+              <li class="track wr__row"><span class="track__n">09</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02f8553e18a11209d4becd0336" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Supercut</span><span class="track__by">Lorde</span></span><span class="track__count">102 plays</span></li>
+              <li class="track wr__row"><span class="track__n">10</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e022c1f34ecc1929fb59908aad1" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Earrings</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">99 plays</span></li>
+              <li class="track wr__row"><span class="track__n">11</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e029b52d70485359d4826133c23" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">WHOLE ROOM / INTO U</span><span class="track__by">repeatthecycle</span></span><span class="track__count">98 plays</span></li>
+              <li class="track wr__row"><span class="track__n">12</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Florence</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">95 plays</span></li>
+              <li class="track wr__row"><span class="track__n">13</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">maggots for brains</span><span class="track__by">Olivia Rodrigo</span></span><span class="track__count">89 plays</span></li>
+              <li class="track wr__row"><span class="track__n">14</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">400 Lux</span><span class="track__by">Lorde</span></span><span class="track__count">88 plays</span></li>
+              <li class="track wr__row"><span class="track__n">15</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e022c1f34ecc1929fb59908aad1" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Roommates</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">88 plays</span></li>
+              <li class="track wr__row"><span class="track__n">16</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Ribs</span><span class="track__by">Lorde</span></span><span class="track__count">87 plays</span></li>
+              <li class="track wr__row"><span class="track__n">17</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e026ad1bfc5a6102f8e926a8c5f" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Ain&rsquo;t That The Truth</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">81 plays</span></li>
+              <li class="track wr__row"><span class="track__n">18</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02c8ced8a4d6b6b61eb592f3dd" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Sandman</span><span class="track__by">A$AP Rocky</span></span><span class="track__count">78 plays</span></li>
+              <li class="track wr__row"><span class="track__n">19</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02c5649add07ed3720be9d5526" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Ivy</span><span class="track__by">Frank Ocean</span></span><span class="track__count">77 plays</span></li>
+              <li class="track wr__row"><span class="track__n">20</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e026ad1bfc5a6102f8e926a8c5f" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">I Saw Your Face</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">73 plays</span></li>
               </ol>
             </details>
           </div>
           <div class="habit wr__col">
             <h3 class="sub">Top albums <span class="wr__unit">by Spotify&rsquo;s album score</span></h3>
-            <ol class="wr__list">
-              <li class="wr__row"><span class="track__n">01</span><span class="track__text"><span class="track__name">Malcolm Todd</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">857.2</span></li>
-              <li class="wr__row"><span class="track__n">02</span><span class="track__text"><span class="track__name">Blonde</span><span class="track__by">Frank Ocean</span></span><span class="track__count">729.8</span></li>
-              <li class="wr__row"><span class="track__n">03</span><span class="track__text"><span class="track__name">Do That Again</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">716.1</span></li>
-              <li class="wr__row"><span class="track__n">04</span><span class="track__text"><span class="track__name">MUSIC - SORRY 4 DA WAIT</span><span class="track__by">Playboi Carti</span></span><span class="track__count">705.1</span></li>
-              <li class="wr__row"><span class="track__n">05</span><span class="track__text"><span class="track__name">HALO</span><span class="track__by">Tiffany Day</span></span><span class="track__count">648</span></li>
-            </ol>
+            <div class="tm wr__map" data-wr-map>
+              <span class="tm__tile k4" tabindex="0" data-name="Malcolm Todd" data-sub="Malcolm Todd · 857.2 points" aria-label="01. Malcolm Todd, Malcolm Todd: 857.2 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d0000b27387607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="Blonde" data-sub="Frank Ocean · 729.8 points" aria-label="02. Blonde, Frank Ocean: 729.8 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02c5649add07ed3720be9d5526" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="Do That Again" data-sub="Malcolm Todd · 716.1 points" aria-label="03. Do That Again, Malcolm Todd: 716.1 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e026ad1bfc5a6102f8e926a8c5f" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="MUSIC - SORRY 4 DA WAIT" data-sub="Playboi Carti · 705.1 points" aria-label="04. MUSIC - SORRY 4 DA WAIT, Playboi Carti: 705.1 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e026da4ec0bce9baf42436db10a" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="HALO" data-sub="Tiffany Day · 648 points" aria-label="05. HALO, Tiffany Day: 648 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02b5b273ebd1632a05019cd75c" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="Pure Heroine" data-sub="Lorde · 629.4 points" aria-label="06. Pure Heroine, Lorde: 629.4 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="channel ORANGE" data-sub="Frank Ocean · 543.7 points" aria-label="07. channel ORANGE, Frank Ocean: 543.7 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e027aede4855f6d0d738012e2e5" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k2" tabindex="0" data-name="you seem pretty sad for a girl so in love" data-sub="Olivia Rodrigo · 525.7 points" aria-label="08. you seem pretty sad for a girl so in love, Olivia Rodrigo: 525.7 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="Die Lit" data-sub="Playboi Carti · 509.5 points" aria-label="09. Die Lit, Playboi Carti: 509.5 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02a1e867d40e7bb29ced5c0194" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="Malcolm Todd (still)" data-sub="Malcolm Todd · 441 points" aria-label="10. Malcolm Todd (still), Malcolm Todd: 441 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02436145513f91113c10292b12" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="Oh yeah?" data-sub="Steve Lacy · 401.9 points" aria-label="11. Oh yeah?, Steve Lacy: 401.9 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="The Secret of Us" data-sub="Gracie Abrams · 390.3 points" aria-label="12. The Secret of Us, Gracie Abrams: 390.3 points."><img class="tm__art" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/3a/f3/2a3af30e-04e3-37f0-0d2e-5303d72f7229/24UMGIM43488.rgb.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="bad pieces" data-sub="wave to earth · 373.4 points" aria-label="13. bad pieces, wave to earth: 373.4 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e029a03ff40f308fea55054aa68" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="CASE STUDY 01" data-sub="Daniel Caesar · 344.7 points" aria-label="14. CASE STUDY 01, Daniel Caesar: 344.7 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e02969c21ea34fe372a3e468947" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="Kansas Anymore" data-sub="ROLE MODEL · 329.8 points" aria-label="15. Kansas Anymore, ROLE MODEL: 329.8 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e0217cb032bf1840aae7efa3859" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="MUSIC" data-sub="Playboi Carti · 325.9 points" aria-label="16. MUSIC, Playboi Carti: 325.9 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e026b219c8d8462bfe254a20469" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="Freudian" data-sub="Daniel Caesar · 291.5 points" aria-label="17. Freudian, Daniel Caesar: 291.5 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e027aa8783ad8def37cc548a9cf" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1 is-type" tabindex="0" data-name="Rebel" data-sub="EsDeeKid · 291.3 points" aria-label="18. Rebel, EsDeeKid: 291.3 points."><span class="tm__type">Rebel</span></span>
+              <span class="tm__tile k1" tabindex="0" data-name="For Lovers" data-sub="Lamp · 285.5 points" aria-label="19. For Lovers, Lamp: 285.5 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e0258ebd661a51fcf2968db3ea1" alt="" loading="lazy" decoding="async"></span>
+              <span class="tm__tile k1" tabindex="0" data-name="Dream Fatigue" data-sub="Rex Orange County · 283.6 points" aria-label="20. Dream Fatigue, Rex Orange County: 283.6 points."><img class="tm__art" src="https://i.scdn.co/image/ab67616d00001e029227aad7e74dca81fa9ff0ba" alt="" loading="lazy" decoding="async"></span>
+            </div>
+            <p class="habit__note" data-wr-note>The 20 albums with the highest score.</p>
             <details class="wr__more">
-              <summary><span class="wr__all">Show all 20</span><span class="wr__fewer">Show fewer</span></summary>
-              <ol class="wr__list" start="6">
-              <li class="wr__row"><span class="track__n">06</span><span class="track__text"><span class="track__name">Pure Heroine</span><span class="track__by">Lorde</span></span><span class="track__count">629.4</span></li>
-              <li class="wr__row"><span class="track__n">07</span><span class="track__text"><span class="track__name">channel ORANGE</span><span class="track__by">Frank Ocean</span></span><span class="track__count">543.7</span></li>
-              <li class="wr__row"><span class="track__n">08</span><span class="track__text"><span class="track__name">you seem pretty sad for a girl so in love</span><span class="track__by">Olivia Rodrigo</span></span><span class="track__count">525.7</span></li>
-              <li class="wr__row"><span class="track__n">09</span><span class="track__text"><span class="track__name">Die Lit</span><span class="track__by">Playboi Carti</span></span><span class="track__count">509.5</span></li>
-              <li class="wr__row"><span class="track__n">10</span><span class="track__text"><span class="track__name">Malcolm Todd (still)</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">441</span></li>
-              <li class="wr__row"><span class="track__n">11</span><span class="track__text"><span class="track__name">Oh yeah?</span><span class="track__by">Steve Lacy</span></span><span class="track__count">401.9</span></li>
-              <li class="wr__row"><span class="track__n">12</span><span class="track__text"><span class="track__name">The Secret of Us</span><span class="track__by">Gracie Abrams</span></span><span class="track__count">390.3</span></li>
-              <li class="wr__row"><span class="track__n">13</span><span class="track__text"><span class="track__name">bad pieces</span><span class="track__by">wave to earth</span></span><span class="track__count">373.4</span></li>
-              <li class="wr__row"><span class="track__n">14</span><span class="track__text"><span class="track__name">CASE STUDY 01</span><span class="track__by">Daniel Caesar</span></span><span class="track__count">344.7</span></li>
-              <li class="wr__row"><span class="track__n">15</span><span class="track__text"><span class="track__name">Kansas Anymore</span><span class="track__by">ROLE MODEL</span></span><span class="track__count">329.8</span></li>
-              <li class="wr__row"><span class="track__n">16</span><span class="track__text"><span class="track__name">MUSIC</span><span class="track__by">Playboi Carti</span></span><span class="track__count">325.9</span></li>
-              <li class="wr__row"><span class="track__n">17</span><span class="track__text"><span class="track__name">Freudian</span><span class="track__by">Daniel Caesar</span></span><span class="track__count">291.5</span></li>
-              <li class="wr__row"><span class="track__n">18</span><span class="track__text"><span class="track__name">Rebel</span><span class="track__by">EsDeeKid</span></span><span class="track__count">291.3</span></li>
-              <li class="wr__row"><span class="track__n">19</span><span class="track__text"><span class="track__name">For Lovers</span><span class="track__by">Lamp</span></span><span class="track__count">285.5</span></li>
-              <li class="wr__row"><span class="track__n">20</span><span class="track__text"><span class="track__name">Dream Fatigue</span><span class="track__by">Rex Orange County</span></span><span class="track__count">283.6</span></li>
+              <summary><span class="wr__all">Show the list</span><span class="wr__fewer">Hide the list</span></summary>
+              <ol class="wr__list">
+              <li class="track wr__row"><span class="track__n">01</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Malcolm Todd</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">857.2</span></li>
+              <li class="track wr__row"><span class="track__n">02</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02c5649add07ed3720be9d5526" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Blonde</span><span class="track__by">Frank Ocean</span></span><span class="track__count">729.8</span></li>
+              <li class="track wr__row"><span class="track__n">03</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e026ad1bfc5a6102f8e926a8c5f" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Do That Again</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">716.1</span></li>
+              <li class="track wr__row"><span class="track__n">04</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e026da4ec0bce9baf42436db10a" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">MUSIC - SORRY 4 DA WAIT</span><span class="track__by">Playboi Carti</span></span><span class="track__count">705.1</span></li>
+              <li class="track wr__row"><span class="track__n">05</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02b5b273ebd1632a05019cd75c" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">HALO</span><span class="track__by">Tiffany Day</span></span><span class="track__count">648</span></li>
+              <li class="track wr__row"><span class="track__n">06</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Pure Heroine</span><span class="track__by">Lorde</span></span><span class="track__count">629.4</span></li>
+              <li class="track wr__row"><span class="track__n">07</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e027aede4855f6d0d738012e2e5" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">channel ORANGE</span><span class="track__by">Frank Ocean</span></span><span class="track__count">543.7</span></li>
+              <li class="track wr__row"><span class="track__n">08</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e025cf234eeb7a2edf44bf64a46" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">you seem pretty sad for a girl so in love</span><span class="track__by">Olivia Rodrigo</span></span><span class="track__count">525.7</span></li>
+              <li class="track wr__row"><span class="track__n">09</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02a1e867d40e7bb29ced5c0194" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Die Lit</span><span class="track__by">Playboi Carti</span></span><span class="track__count">509.5</span></li>
+              <li class="track wr__row"><span class="track__n">10</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02436145513f91113c10292b12" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Malcolm Todd (still)</span><span class="track__by">Malcolm Todd</span></span><span class="track__count">441</span></li>
+              <li class="track wr__row"><span class="track__n">11</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e024ea9ba86cd9506a004bab042" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Oh yeah?</span><span class="track__by">Steve Lacy</span></span><span class="track__count">401.9</span></li>
+              <li class="track wr__row"><span class="track__n">12</span><img class="track__art" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/3a/f3/2a3af30e-04e3-37f0-0d2e-5303d72f7229/24UMGIM43488.rgb.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">The Secret of Us</span><span class="track__by">Gracie Abrams</span></span><span class="track__count">390.3</span></li>
+              <li class="track wr__row"><span class="track__n">13</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e029a03ff40f308fea55054aa68" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">bad pieces</span><span class="track__by">wave to earth</span></span><span class="track__count">373.4</span></li>
+              <li class="track wr__row"><span class="track__n">14</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e02969c21ea34fe372a3e468947" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">CASE STUDY 01</span><span class="track__by">Daniel Caesar</span></span><span class="track__count">344.7</span></li>
+              <li class="track wr__row"><span class="track__n">15</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0217cb032bf1840aae7efa3859" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Kansas Anymore</span><span class="track__by">ROLE MODEL</span></span><span class="track__count">329.8</span></li>
+              <li class="track wr__row"><span class="track__n">16</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e026b219c8d8462bfe254a20469" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">MUSIC</span><span class="track__by">Playboi Carti</span></span><span class="track__count">325.9</span></li>
+              <li class="track wr__row"><span class="track__n">17</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e027aa8783ad8def37cc548a9cf" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Freudian</span><span class="track__by">Daniel Caesar</span></span><span class="track__count">291.5</span></li>
+              <li class="track wr__row"><span class="track__n">18</span><span class="track__art"></span><span class="track__text"><span class="track__name">Rebel</span><span class="track__by">EsDeeKid</span></span><span class="track__count">291.3</span></li>
+              <li class="track wr__row"><span class="track__n">19</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e0258ebd661a51fcf2968db3ea1" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">For Lovers</span><span class="track__by">Lamp</span></span><span class="track__count">285.5</span></li>
+              <li class="track wr__row"><span class="track__n">20</span><img class="track__art" src="https://i.scdn.co/image/ab67616d00001e029227aad7e74dca81fa9ff0ba" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Dream Fatigue</span><span class="track__by">Rex Orange County</span></span><span class="track__count">283.6</span></li>
               </ol>
             </details>
           </div>
           <div class="habit wr__col">
             <h3 class="sub">Top artists <span class="wr__unit">by weighted streams</span></h3>
-            <ol class="wr__list">
-              <li class="wr__row"><span class="track__n">01</span><span class="track__text"><span class="track__name">Malcolm Todd</span></span><span class="track__count">1,719</span></li>
-              <li class="wr__row"><span class="track__n">02</span><span class="track__text"><span class="track__name">Playboi Carti</span></span><span class="track__count">985.6</span></li>
-              <li class="wr__row"><span class="track__n">03</span><span class="track__text"><span class="track__name">Frank Ocean</span></span><span class="track__count">971.6</span></li>
-              <li class="wr__row"><span class="track__n">04</span><span class="track__text"><span class="track__name">Daniel Caesar</span></span><span class="track__count">661.6</span></li>
-              <li class="wr__row"><span class="track__n">05</span><span class="track__text"><span class="track__name">Lorde</span></span><span class="track__count">655.3</span></li>
-            </ol>
+            <div class="tm wr__map" data-wr-map>
+              <a class="tm__tile k4" href="https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz" target="_blank" rel="noopener" data-name="Malcolm Todd" data-sub="1,719 weighted streams" aria-label="01. Malcolm Todd: 1,719 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab6761610000e5eb9f6f7c2d12975d2a4b3a0fd8" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/699OTQXzgjhIYAHMy9RyPD" target="_blank" rel="noopener" data-name="Playboi Carti" data-sub="985.6 weighted streams" aria-label="02. Playboi Carti: 985.6 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ba50ca67ffc3097f6ea1710a" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM" target="_blank" rel="noopener" data-name="Frank Ocean" data-sub="971.6 weighted streams" aria-label="03. Frank Ocean: 971.6 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ee3123e593174208f9754fab" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA" target="_blank" rel="noopener" data-name="Daniel Caesar" data-sub="661.6 weighted streams" aria-label="04. Daniel Caesar: 661.6 weighted streams."><img class="tm__art" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174e4d94f7cbebb17504c25d419" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/163tK9Wjr9P9DmM0AVK7lm" target="_blank" rel="noopener" data-name="Lorde" data-sub="655.3 weighted streams" aria-label="05. Lorde: 655.3 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174678a3a4bc2d8a84074f22c71" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/3l0CmX0FuQjFxr8SK7Vqag" target="_blank" rel="noopener" data-name="Clairo" data-sub="433 weighted streams" aria-label="06. Clairo: 433 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051744804c4a44c85afea1a72d1bd" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/5D5Qbe1lf3aMnLsPSzXItu" target="_blank" rel="noopener" data-name="Tiffany Day" data-sub="410.3 weighted streams" aria-label="07. Tiffany Day: 410.3 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051741d3b285fae5233fdff9ae2dc" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k2" href="https://open.spotify.com/artist/13ubrt8QOOCPljQ2FL1Kca" target="_blank" rel="noopener" data-name="A$AP Rocky" data-sub="387.8 weighted streams" aria-label="08. A$AP Rocky: 387.8 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ad160b333f9a240f84aff7d7" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/3Sz7ZnJQBIHsXLUSo0OQtM" target="_blank" rel="noopener" data-name="Mac DeMarco" data-sub="381 weighted streams" aria-label="09. Mac DeMarco: 381 weighted streams."><img class="tm__art" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174c9aca5b6d4c528caf75e8a1d" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG" target="_blank" rel="noopener" data-name="Olivia Rodrigo" data-sub="332 weighted streams" aria-label="10. Olivia Rodrigo: 332 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174b14eb4dcfd2f3858bed06e44" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/4tuJ0bMpJh08umKkEXKUI5" target="_blank" rel="noopener" data-name="Gracie Abrams" data-sub="325 weighted streams" aria-label="11. Gracie Abrams: 325 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab6761610000517418e3675ebfda9c29cfb2b57e" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/7pbDxGE6nQSZVfiFdq9lOL" target="_blank" rel="noopener" data-name="Rex Orange County" data-sub="310 weighted streams" aria-label="12. Rex Orange County: 310 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051747f6cc3c192e15b0b402ee6c3" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/1dy5WNgIKQU6ezkpZs4y8z" target="_blank" rel="noopener" data-name="ROLE MODEL" data-sub="295 weighted streams" aria-label="13. ROLE MODEL: 295 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fe9486c9ef6d86b4f39805c8" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/5069JTmv5ZDyPeZaCCXiCg" target="_blank" rel="noopener" data-name="wave to earth" data-sub="290.5 weighted streams" aria-label="14. wave to earth: 290.5 weighted streams."><img class="tm__art" src="https://image-cdn-ak.spotifycdn.com/image/ab6761610000517411fa75d331351ecfc2e93faf" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/6LEeAFiJF8OuPx747e1wxR" target="_blank" rel="noopener" data-name="Blood Orange" data-sub="248 weighted streams" aria-label="15. Blood Orange: 248 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab6761610000517482a833d61eafc09c05c24882" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/57vWImR43h4CaDao012Ofp" target="_blank" rel="noopener" data-name="Steve Lacy" data-sub="245.6 weighted streams" aria-label="16. Steve Lacy: 245.6 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051747e3150cffbfda40c6eaf28dd" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/0NIPkIjTV8mB795yEIiPYL" target="_blank" rel="noopener" data-name="Wallows" data-sub="219 weighted streams" aria-label="17. Wallows: 219 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fde4e7d59f6d8868e2ffdaf5" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/0rFHElzeddB9ymDjgpBENX" target="_blank" rel="noopener" data-name="Lamp" data-sub="191.5 weighted streams" aria-label="18. Lamp: 191.5 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051740200ae3b8094a3b795e51f59" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb" target="_blank" rel="noopener" data-name="Tame Impala" data-sub="190.5 weighted streams" aria-label="19. Tame Impala: 190.5 weighted streams."><img class="tm__art" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174e412a782245eb20d9626c601" alt="" loading="lazy" decoding="async"></a>
+              <a class="tm__tile k1" href="https://open.spotify.com/artist/0Y6dVaC9DZtPNH4591M42W" target="_blank" rel="noopener" data-name="TV Girl" data-sub="157.5 weighted streams" aria-label="20. TV Girl: 157.5 weighted streams."><img class="tm__art" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174d80695211689a9c8c3fee3b0" alt="" loading="lazy" decoding="async"></a>
+            </div>
+            <p class="habit__note" data-wr-note>The 20 artists streamed most.</p>
             <details class="wr__more">
-              <summary><span class="wr__all">Show all 20</span><span class="wr__fewer">Show fewer</span></summary>
-              <ol class="wr__list" start="6">
-              <li class="wr__row"><span class="track__n">06</span><span class="track__text"><span class="track__name">Clairo</span></span><span class="track__count">433</span></li>
-              <li class="wr__row"><span class="track__n">07</span><span class="track__text"><span class="track__name">Tiffany Day</span></span><span class="track__count">410.3</span></li>
-              <li class="wr__row"><span class="track__n">08</span><span class="track__text"><span class="track__name">A$AP Rocky</span></span><span class="track__count">387.8</span></li>
-              <li class="wr__row"><span class="track__n">09</span><span class="track__text"><span class="track__name">Mac DeMarco</span></span><span class="track__count">381</span></li>
-              <li class="wr__row"><span class="track__n">10</span><span class="track__text"><span class="track__name">Olivia Rodrigo</span></span><span class="track__count">332</span></li>
-              <li class="wr__row"><span class="track__n">11</span><span class="track__text"><span class="track__name">Gracie Abrams</span></span><span class="track__count">325</span></li>
-              <li class="wr__row"><span class="track__n">12</span><span class="track__text"><span class="track__name">Rex Orange County</span></span><span class="track__count">310</span></li>
-              <li class="wr__row"><span class="track__n">13</span><span class="track__text"><span class="track__name">ROLE MODEL</span></span><span class="track__count">295</span></li>
-              <li class="wr__row"><span class="track__n">14</span><span class="track__text"><span class="track__name">wave to earth</span></span><span class="track__count">290.5</span></li>
-              <li class="wr__row"><span class="track__n">15</span><span class="track__text"><span class="track__name">Blood Orange</span></span><span class="track__count">248</span></li>
-              <li class="wr__row"><span class="track__n">16</span><span class="track__text"><span class="track__name">Steve Lacy</span></span><span class="track__count">245.6</span></li>
-              <li class="wr__row"><span class="track__n">17</span><span class="track__text"><span class="track__name">Wallows</span></span><span class="track__count">219</span></li>
-              <li class="wr__row"><span class="track__n">18</span><span class="track__text"><span class="track__name">Lamp</span></span><span class="track__count">191.5</span></li>
-              <li class="wr__row"><span class="track__n">19</span><span class="track__text"><span class="track__name">Tame Impala</span></span><span class="track__count">190.5</span></li>
-              <li class="wr__row"><span class="track__n">20</span><span class="track__text"><span class="track__name">TV Girl</span></span><span class="track__count">157.5</span></li>
+              <summary><span class="wr__all">Show the list</span><span class="wr__fewer">Hide the list</span></summary>
+              <ol class="wr__list">
+              <li class="track wr__row"><span class="track__n">01</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051749f6f7c2d12975d2a4b3a0fd8" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Malcolm Todd</span></span><span class="track__count">1,719</span></li>
+              <li class="track wr__row"><span class="track__n">02</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ba50ca67ffc3097f6ea1710a" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Playboi Carti</span></span><span class="track__count">985.6</span></li>
+              <li class="track wr__row"><span class="track__n">03</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ee3123e593174208f9754fab" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Frank Ocean</span></span><span class="track__count">971.6</span></li>
+              <li class="track wr__row"><span class="track__n">04</span><img class="track__art wr__round" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174e4d94f7cbebb17504c25d419" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Daniel Caesar</span></span><span class="track__count">661.6</span></li>
+              <li class="track wr__row"><span class="track__n">05</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174678a3a4bc2d8a84074f22c71" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Lorde</span></span><span class="track__count">655.3</span></li>
+              <li class="track wr__row"><span class="track__n">06</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051744804c4a44c85afea1a72d1bd" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Clairo</span></span><span class="track__count">433</span></li>
+              <li class="track wr__row"><span class="track__n">07</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051741d3b285fae5233fdff9ae2dc" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Tiffany Day</span></span><span class="track__count">410.3</span></li>
+              <li class="track wr__row"><span class="track__n">08</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ad160b333f9a240f84aff7d7" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">A$AP Rocky</span></span><span class="track__count">387.8</span></li>
+              <li class="track wr__row"><span class="track__n">09</span><img class="track__art wr__round" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174c9aca5b6d4c528caf75e8a1d" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Mac DeMarco</span></span><span class="track__count">381</span></li>
+              <li class="track wr__row"><span class="track__n">10</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174b14eb4dcfd2f3858bed06e44" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Olivia Rodrigo</span></span><span class="track__count">332</span></li>
+              <li class="track wr__row"><span class="track__n">11</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab6761610000517418e3675ebfda9c29cfb2b57e" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Gracie Abrams</span></span><span class="track__count">325</span></li>
+              <li class="track wr__row"><span class="track__n">12</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051747f6cc3c192e15b0b402ee6c3" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Rex Orange County</span></span><span class="track__count">310</span></li>
+              <li class="track wr__row"><span class="track__n">13</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fe9486c9ef6d86b4f39805c8" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">ROLE MODEL</span></span><span class="track__count">295</span></li>
+              <li class="track wr__row"><span class="track__n">14</span><img class="track__art wr__round" src="https://image-cdn-ak.spotifycdn.com/image/ab6761610000517411fa75d331351ecfc2e93faf" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">wave to earth</span></span><span class="track__count">290.5</span></li>
+              <li class="track wr__row"><span class="track__n">15</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab6761610000517482a833d61eafc09c05c24882" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Blood Orange</span></span><span class="track__count">248</span></li>
+              <li class="track wr__row"><span class="track__n">16</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051747e3150cffbfda40c6eaf28dd" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Steve Lacy</span></span><span class="track__count">245.6</span></li>
+              <li class="track wr__row"><span class="track__n">17</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fde4e7d59f6d8868e2ffdaf5" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Wallows</span></span><span class="track__count">219</span></li>
+              <li class="track wr__row"><span class="track__n">18</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051740200ae3b8094a3b795e51f59" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Lamp</span></span><span class="track__count">191.5</span></li>
+              <li class="track wr__row"><span class="track__n">19</span><img class="track__art wr__round" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174e412a782245eb20d9626c601" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">Tame Impala</span></span><span class="track__count">190.5</span></li>
+              <li class="track wr__row"><span class="track__n">20</span><img class="track__art wr__round" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174d80695211689a9c8c3fee3b0" alt="" loading="lazy" decoding="async"><span class="track__text"><span class="track__name">TV Girl</span></span><span class="track__count">157.5</span></li>
               </ol>
             </details>
           </div>
         </div>
-        <dl class="wr__facts">
-          <dt>First song of the year</dt><dd>NOT CUTE ANYMORE by ILLIT, on January 2 at 4:55 PM.</dd>
-          <dt>Top song</dt><dd>A World Alone by Lorde, 171 plays, the first of them in January.</dd>
-          <dt>Top artist</dt><dd>Malcolm Todd: 4,775 minutes over 208 days, across 47 of his songs.</dd>
-          <dt>Top album</dt><dd>Malcolm Todd by Malcolm Todd, 1,880 minutes.</dd>
-          <dt>Minutes</dt><dd>More than 94% of Spotify’s listeners.</dd>
-          <dt>Fan rank</dt><dd>In the top 0.1% of Lorde’s listeners, and the top 0.5% of Malcolm Todd’s, Playboi Carti’s, Frank Ocean’s and Daniel Caesar’s.</dd>
-          <dt>Top genres</dt><dd>Bedroom pop, art pop, pop rap, neo soul and electropop.</dd>
-          <dt>Top playlists</dt><dd>bittersweet, godspeed, supercut, 🏎️ and wassup.</dd>
-          <dt>Listening age</dt><dd>31, for all the music from the early 2010s.</dd>
-          <dt>Podcasts</dt><dd>65 minutes, 63 of them TBPN.</dd>
-          <dt>Listening place</dt><dd>A city street as the rain lets up.</dd>
-          <dt>Audio twin</dt><dd>Someone near Sevilla, Spain, with 22 of the same top artists.</dd>
-        </dl>
+        <div class="wr__pair">
+          <div class="habit">
+            <h3 class="sub">Standouts</h3>
+            <div class="stands">
+              <div class="stand"><span class="stand__label">First song</span><img class="stand__art" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/de/95/a5de954b-4e07-975b-1621-7681fd218e15/198704763106_Cover.jpg/300x300bb.jpg" alt="" loading="lazy" decoding="async"><span class="stand__text"><span class="stand__name">NOT CUTE ANYMORE</span><span class="stand__by">ILLIT</span></span><span class="stand__value">Jan 2, 4:55 PM</span></div>
+              <a class="stand" href="https://open.spotify.com/track/55N0YHhO55Q1lWsc4dDPcI" target="_blank" rel="noopener"><span class="stand__label">Top song</span><img class="stand__art" src="https://i.scdn.co/image/ab67616d00001e02187331e276c898d39764cc98" alt="" loading="lazy" decoding="async"><span class="stand__text"><span class="stand__name">A World Alone</span><span class="stand__by">Lorde</span></span><span class="stand__value">171 plays</span></a>
+              <a class="stand stand--artist" href="https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz" target="_blank" rel="noopener"><span class="stand__label">Top artist</span><img class="stand__art" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051749f6f7c2d12975d2a4b3a0fd8" alt="" loading="lazy" decoding="async"><span class="stand__text"><span class="stand__name">Malcolm Todd</span><span class="stand__by">208 days, 47 of his songs</span></span><span class="stand__value">4,775 minutes</span></a>
+              <div class="stand"><span class="stand__label">Top album</span><img class="stand__art" src="https://i.scdn.co/image/ab67616d00001e0287607b2c8f5f52f1f057be0d" alt="" loading="lazy" decoding="async"><span class="stand__text"><span class="stand__name">Malcolm Todd</span><span class="stand__by">Malcolm Todd</span></span><span class="stand__value">1,880 minutes</span></div>
+            </div>
+          </div>
+          <div class="habit">
+            <h3 class="sub">Fan rank <span class="wr__unit">among each artist&rsquo;s listeners</span></h3>
+            <ul class="wr__fans">
+              <li class="wr__fan"><a href="https://open.spotify.com/artist/163tK9Wjr9P9DmM0AVK7lm" target="_blank" rel="noopener"><img class="wr__face" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174678a3a4bc2d8a84074f22c71" alt="" loading="lazy" decoding="async"><span class="wr__rank">Top 0.1%</span><span class="wr__who">Lorde</span></a></li>
+              <li class="wr__fan"><a href="https://open.spotify.com/artist/7eKkW1zo5uzW8kUntiiBvz" target="_blank" rel="noopener"><img class="wr__face" src="https://image-cdn-fa.spotifycdn.com/image/ab676161000051749f6f7c2d12975d2a4b3a0fd8" alt="" loading="lazy" decoding="async"><span class="wr__rank">Top 0.5%</span><span class="wr__who">Malcolm Todd</span></a></li>
+              <li class="wr__fan"><a href="https://open.spotify.com/artist/699OTQXzgjhIYAHMy9RyPD" target="_blank" rel="noopener"><img class="wr__face" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ba50ca67ffc3097f6ea1710a" alt="" loading="lazy" decoding="async"><span class="wr__rank">Top 0.5%</span><span class="wr__who">Playboi Carti</span></a></li>
+              <li class="wr__fan"><a href="https://open.spotify.com/artist/2h93pZq0e7k5yf4dywlkpM" target="_blank" rel="noopener"><img class="wr__face" src="https://image-cdn-fa.spotifycdn.com/image/ab67616100005174ee3123e593174208f9754fab" alt="" loading="lazy" decoding="async"><span class="wr__rank">Top 0.5%</span><span class="wr__who">Frank Ocean</span></a></li>
+              <li class="wr__fan"><a href="https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA" target="_blank" rel="noopener"><img class="wr__face" src="https://image-cdn-ak.spotifycdn.com/image/ab67616100005174e4d94f7cbebb17504c25d419" alt="" loading="lazy" decoding="async"><span class="wr__rank">Top 0.5%</span><span class="wr__who">Daniel Caesar</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="wr__pair">
+          <div class="habit">
+            <h3 class="sub">Top playlists</h3>
+            <ul class="wr__pls">
+              <li class="wr__pl"><a href="https://open.spotify.com/playlist/2ekG07VOsTCDN5mYyfvjVe" target="_blank" rel="noopener"><img class="wr__cover" src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8435a61d4c6fcfb9b243f74a33" alt="" loading="lazy" decoding="async"><span class="wr__who">bittersweet</span></a></li>
+              <li class="wr__pl"><a href="https://open.spotify.com/playlist/0R6MvPtxMYugsFT64B7EG3" target="_blank" rel="noopener"><img class="wr__cover" src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8421d293011ac1cc59763173a5" alt="" loading="lazy" decoding="async"><span class="wr__who">godspeed</span></a></li>
+              <li class="wr__pl"><span class="wr__cover wr__cover--type">supercut</span><span class="wr__who">supercut</span></li>
+            </ul>
+          </div>
+          <div class="habit">
+            <h3 class="sub">Also</h3>
+            <dl class="wr__facts">
+              <dt>Top genres</dt><dd>Bedroom pop, art pop, pop rap, neo soul and electropop.</dd>
+              <dt>Listening age</dt><dd>31, for all the music from the early 2010s.</dd>
+              <dt>Podcasts</dt><dd>65 minutes, 63 of them TBPN.</dd>
+              <dt>Listening place</dt><dd>A city street as the rain lets up.</dd>
+              <dt>Audio twin</dt><dd>Someone near Sevilla, Spain, with 22 of the same top artists.</dd>
+            </dl>
+          </div>
+        </div>
       </section>
       </div>
     </main>
 </div>
 <script src="/assets/js/site.js"></script>
-<script src="/assets/js/music.js?v=2"></script>
+<script src="/assets/js/music.js?v=3"></script>
 <script src="/assets/js/quiet.js?v=5"></script>
 <script src="/assets/js/dark.js?v=2"></script>
 </body>

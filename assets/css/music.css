@@ -1097,3 +1097,91 @@ a.stop__song:hover {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* ---------- The year, from Spotify Wrapped ----------
+   Typed into the page, not drawn from the log: three lists side by
+   side, five rows each with the rest folded away, then what else
+   Spotify said, as terms and lines. */
+.wrapped .figures {
+  margin-bottom: var(--s8);
+}
+
+.wr__lists {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s8);
+  align-items: start;
+}
+
+.wr__unit {
+  font-size: var(--small);
+  color: var(--color-quiet);
+}
+
+.wr__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wr__row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  column-gap: var(--s3);
+  align-items: baseline;
+  padding: 0.3rem 0;
+}
+
+.wr__more {
+  display: flex;
+  flex-direction: column;
+}
+
+.wr__more[open] {
+  flex-direction: column-reverse;
+}
+
+.wr__more summary {
+  width: max-content;
+  margin-top: var(--s2);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--small);
+  color: var(--gray);
+  transition: color var(--fast);
+}
+
+.wr__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.wr__more summary:hover {
+  color: var(--fg);
+}
+
+.wr__more[open] .wr__all,
+.wr__more:not([open]) .wr__fewer {
+  display: none;
+}
+
+.wr__facts {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 36rem);
+  row-gap: 0.6rem;
+  margin-top: var(--s8);
+}
+
+.wr__facts dt {
+  font-size: var(--small);
+  color: var(--color-quiet);
+}
+
+.wr__facts dd {
+  margin: 0;
+}
+
+@media (max-width: 47.99rem) {
+  .wr__lists { grid-template-columns: minmax(0, 1fr); }
+  .wr__facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .wr__facts dd { margin-bottom: 0.7rem; }
+}

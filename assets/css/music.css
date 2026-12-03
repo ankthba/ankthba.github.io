@@ -329,8 +329,10 @@
 }
 
 .tm__tile.is-type.k1 .tm__type {
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: 0.5rem;
+  letter-spacing: 0;
+  overflow-wrap: normal;
+  white-space: nowrap;
   color: var(--gray);
 }
 
@@ -1133,7 +1135,8 @@ a.stop__song:hover {
 }
 
 .wr__lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.wr__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* One to a row: the text column is too narrow for two side by side. */
+.wr__pair { grid-template-columns: minmax(0, 1fr); }
 
 .wr__col {
   container-type: inline-size;
@@ -1284,10 +1287,21 @@ a.stop__song:hover {
   .wrapped .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wrapped .figure:nth-child(3) { padding-left: var(--s4); border-left: 1px solid var(--line); }
   .wrapped .figure:nth-child(4) { padding-left: 0; border-left: 0; }
-  .wr__pair { grid-template-columns: minmax(0, 1fr); }
   .wr__facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .wr__facts dd { margin-bottom: 0.7rem; }
   .wrapped .stand { grid-template-columns: 4.5rem 2.25rem minmax(0, 1fr) auto; }
   .wr__fans { gap: var(--s3); }
   .wr__rank { font-size: var(--small); white-space: nowrap; }
+}
+
+/* ---------- The year, carried on ----------
+   Wrapped's own pieces; the plays added since November 15 follow a
+   song's total in grey. */
+.year__since {
+  color: var(--faint);
+}
+
+.year .figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: var(--s6);
 }

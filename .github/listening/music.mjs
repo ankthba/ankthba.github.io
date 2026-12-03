@@ -194,7 +194,7 @@ const artistOf = (p) => known.artists[p.artists[0]?.id] || null;
 
 // How mainstream an artist is, by their fans on Deezer.
 const MAINSTREAM = 1000000;
-const NICHE = 10000;
+const NICHE = 100000;
 
 // What the music itself was, from details.json: genres, how popular and
 // how widely followed, how old, how explicit, and how spread across

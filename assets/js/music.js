@@ -148,7 +148,7 @@
 
   /* ---------- The last 7 days, or the last 30 ---------- */
   var data = null;
-  var range = 'week'; // the range shown, the past 7 days to begin with, kept when the file is read again
+  var range = 'month'; // the range shown, the past 30 days to begin with, kept when the file is read again
 
   function rangeOf(which) {
     var r = data.ranges && data.ranges[which];
@@ -470,6 +470,92 @@
       if (!a.image) a.image = Object.keys(a.covers).sort(function (x, y) { return a.covers[y] - a.covers[x]; })[0] || null;
     });
     return all;
+  }
+
+  /* ---------- The year, carried on ----------
+     Spotify's Wrapped stops counting on November 15. This adds the
+     page's own log from the 16th to today, and stops for good on
+     December 31: the minutes of the whole year, Wrapped's 20 songs with
+     the plays since added (a song outside the 20 has only the plays
+     since, as its earlier ones were never listed), and the artists and
+     albums of the days since, which Wrapped ranks by scores of its own
+     that plays can't be added to. */
+  var YEAR = { from: '2026-11-16', to: '2026-12-31', minutes: 40993 };
+
+  function yearOn() {
+    var box = $('[data-year]');
+    if (!box) return;
+    var today = dayOf(new Date());
+    var r = { from: YEAR.from, to: today < YEAR.to ? today : YEAR.to };
+    if (r.to < r.from) return;
+    var cal = data.calendar || {}, minutes = 0, count = 0;
+    for (var d = r.from; d <= r.to; d = shiftDay(d, 1)) {
+      if (!cal[d]) continue;
+      minutes += cal[d].minutes || 0;
+      count += cal[d].plays || 0;
+    }
+    var keyOfSong = function (name, by) {
+      return (name + '\u0000' + String(by || '').split(', ')[0]).toLowerCase().replace(/[‘’]/g, "'");
+    };
+    /* Wrapped's 20 songs, read from the map typed into the page */
+    var songs = {};
+    var first = page.querySelector('#wrapped [data-wr-map]');
+    Array.prototype.forEach.call(first ? first.querySelectorAll('.tm__tile') : [], function (t) {
+      var sub = (t.getAttribute('data-sub') || '').split(' · ');
+      var img = t.querySelector('img');
+      var name = t.getAttribute('data-name');
+      songs[keyOfSong(name, sub[0])] = { name: name, artists: sub[0], url: t.getAttribute('href'),
+        image: img && img.getAttribute('src'), was: parseInt((sub[1] || '').replace(/,/g, ''), 10) || 0, since: 0 };
+    });
+    var draw = function (mins, n, all) {
+      var figs = $('[data-year-figures]');
+      figs.textContent = '';
+      var left = Math.round((noonOf(YEAR.to) - noonOf(r.to)) / 864e5);
+      [
+        [num(YEAR.minutes + mins), 'minutes all year'],
+        [num(mins), 'minutes since Nov 15'],
+        [num(n), n === 1 ? 'play since' : 'plays since'],
+        all ? [num(all.songs.length), all.songs.length === 1 ? 'song since' : 'songs since'] : null,
+        all ? [num(all.artists.length), all.artists.length === 1 ? 'artist since' : 'artists since'] : null,
+        [num(left), left === 1 ? 'day to go' : 'days to go']
+      ].filter(Boolean).forEach(function (f) {
+        var item = el('div', 'figure');
+        item.appendChild(el('dd', 'figure__v', f[0]));
+        item.appendChild(el('dt', 'figure__t', f[1]));
+        figs.appendChild(item);
+      });
+      $('[data-year-meta]').textContent = left > 0
+        ? 'Through ' + fmtDay(r.to, { month: 'long', day: 'numeric' }) + ', closes December 31' : 'January 1 to December 31';
+      box.hidden = false;
+    };
+    draw(minutes, count, null);
+    var rank = function (i) { return el('span', 'track__n', pad(i + 1)); };
+    Promise.all([playsOf(r), photos(), names()]).then(function (got) {
+      var all = tally(got[0], r, got[1], got[2]);
+      Object.keys(songs).forEach(function (k) { songs[k].since = 0; });
+      all.songs.forEach(function (sg) {
+        var k = keyOfSong(sg.name, sg.artists);
+        if (songs[k]) songs[k].since += sg.plays;
+        else songs[k] = { name: sg.name, artists: sg.artists, url: sg.url, image: sg.image, was: 0, since: sg.plays };
+      });
+      var top = Object.keys(songs).map(function (k) { return songs[k]; })
+        .sort(function (a, b) { return (b.was + b.since) - (a.was + a.since) || b.since - a.since; }).slice(0, 20);
+      var list = $('[data-year-songs]');
+      list.textContent = '';
+      top.forEach(function (sg, i) {
+        var tail = el('span', 'track__count', plural(sg.was + sg.since, 'play', 'plays'));
+        if (sg.since) tail.appendChild(el('span', 'year__since', ' +' + num(sg.since)));
+        list.appendChild(track(sg, rank(i), tail));
+      });
+      [['[data-year-artists]', all.artists], ['[data-year-albums]', all.albums]].forEach(function (x) {
+        var ol = $(x[0]);
+        ol.textContent = '';
+        x[1].slice(0, 10).forEach(function (item, i) {
+          ol.appendChild(track(item, rank(i), el('span', 'track__count', plural(item.plays, 'play', 'plays'))));
+        });
+      });
+      draw(minutes, Math.max(count, got[0].length), all);
+    });
   }
 
   function maps(r, which) {
@@ -835,7 +921,7 @@
     figures(r);
     topAlbums([]);
     standouts(null);
-    rising([]);
+    risingNow();
     $('[data-habits]').hidden = true;
     Promise.all([playsOf(r), photos(), names()]).then(function (got) {
       var plays = got[0];
@@ -881,8 +967,15 @@
     topArtists(r.topArtists);
     maps(r, which);
     standouts(r.stats);
-    rising(r.rising);
+    risingNow();
     habits(r);
+  }
+
+  /* Rising is always the past 7 days against the 7 before, whichever
+     range is shown: what is climbing now, not over a month. */
+  function risingNow() {
+    var w = rangeOf('week');
+    rising((w && w.rising) || []);
   }
 
   /* ---------- The calendar ----------
@@ -1451,8 +1544,9 @@
     });
     /* Before the calendar, whose today is drawn from the same plays. */
     logged = data.recent;
-    showRange('week');
+    showRange(range);
     calendar();
+    yearOn();
 
     log(logged);
     live();

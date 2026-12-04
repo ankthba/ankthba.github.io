@@ -529,6 +529,331 @@ html.quiet .photo-item {
   border-radius: 2px;
 }
 
+/* ---------- The wide page ----------
+   From a laptop up, every page takes one wide frame instead of the
+   narrow column (the user, 2026-12-04: "whole page wide ... for all
+   pages"). The frame's left edge holds the name, the menu and what a
+   thing is called; running text keeps its reading measure, set down
+   the right; pages of pictures and figures use the whole width.
+   Below 72rem the single column above stands; from 120rem the type
+   and the frame step up together. */
+
+@media (min-width: 72rem) {
+  :root:root:root.quiet {
+    --qu-wide: min(1216px, 100vw - 96px);
+    --qu-gutter: 48px;
+    --qu-side: calc(var(--qu-wide) - var(--qu-col) - var(--qu-gutter));
+  }
+
+  /* the type pages' reading measure is theirs; the frame is everyone's */
+  :root:root:root.quiet:is(.qu-lagunita, .qu-design) {
+    --qu-side: calc(var(--qu-wide) - var(--qu-col) - var(--qu-gutter));
+  }
+
+  html.quiet .sheet,
+  html.quiet .sheet--home {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  html.quiet .sheet__page,
+  html.quiet .sheet--home .sheet__page,
+  html.quiet .sheet--specimen .sheet__page {
+    max-width: var(--qu-wide);
+  }
+
+  /* the menu on one line */
+  html.quiet .masthead__nav {
+    text-wrap: nowrap;
+  }
+
+  /* --- lists of things: three across, each under a fine rule --- */
+  html.quiet .projects__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.75rem var(--qu-gutter);
+    align-items: start;
+    margin: 0;
+  }
+
+  html.quiet .project-item {
+    display: block;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--qu-rule);
+    border-radius: 0;
+    background: none;
+  }
+
+  html.quiet .project-item__header {
+    display: block;
+    margin-bottom: 0.55rem;
+  }
+
+  html.quiet .project-item__role {
+    display: block;
+    text-wrap: pretty;
+  }
+
+  html.quiet .project-item .project-item__links {
+    margin-top: 0.5rem;
+  }
+
+  html.quiet .project-item > .project-item__link {
+    display: inline-block;
+    margin-top: 0.5rem;
+  }
+
+  html.quiet .project-item__description + .project-item__description {
+    margin-top: 0.55rem;
+  }
+
+  /* facts inside an entry: the label above what it names */
+  html.quiet .project-item .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0;
+  }
+
+  html.quiet .project-item .facts dt {
+    margin-top: 0.7rem;
+    font-size: var(--small);
+    color: var(--qu-soft);
+  }
+
+  html.quiet .project-item .facts dt:first-child {
+    margin-top: 0;
+  }
+
+  /* a paper's facts and the scents: label on the left, text on the right */
+  html.quiet :is(.paper .facts, .scent .play__text, .scent__info) {
+    column-gap: 1.5rem;
+  }
+
+  /* /hi is a card: it keeps the reading measure */
+  html.quiet .page.hi {
+    max-width: var(--qu-col);
+  }
+
+  /* an essay or a paper: its heading stays in view down the left */
+  html.quiet :is(.essay, .paper) {
+    display: grid;
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    column-gap: var(--qu-gutter);
+    align-items: start;
+  }
+
+  html.quiet .essay > *,
+  html.quiet .paper > * {
+    grid-column: 2;
+  }
+
+  html.quiet :is(.essay__head, .paper__row) {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 3rem;
+    max-width: 28rem;
+  }
+
+  /* its name large, as the home page sets mine */
+  html.quiet.pencil :is(.essay__title, .paper__name) {
+    margin: -0.12em 0 0.9rem -0.04em;
+    font-size: clamp(2.9rem, 5vw, 4.6rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.014em;
+    text-wrap: balance;
+  }
+
+  html.quiet .paper .facts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  html.quiet .paper .facts dt {
+    font-size: var(--small);
+    color: var(--qu-soft);
+  }
+
+  html.quiet .essay__body,
+  html.quiet .essay__foot {
+    margin-left: 0;
+  }
+
+  html.quiet .essay__body {
+    margin-top: 0;
+  }
+
+  /* --- home: the name and the lists on the left, the text on the right --- */
+  html.quiet .sheet--home .sheet__page {
+    display: grid;
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    grid-template-rows: auto auto auto auto auto auto 1fr auto;
+    column-gap: var(--qu-gutter);
+    align-content: start;
+  }
+
+  html.quiet .page--home {
+    display: contents;
+  }
+
+  html.quiet .sheet--home .masthead--home {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 2.6rem;
+  }
+
+  html.quiet .page--home .about__text {
+    grid-column: 2;
+    grid-row: 1 / span 7;
+    padding-top: 0.55rem;
+  }
+
+  html.quiet .page--home > :not(.about__text) {
+    grid-column: 1;
+    max-width: 24rem;
+  }
+
+  /* down the left: the pages, where else, then what's lately */
+  html.quiet .page--home .qu-h--pages { grid-row: 2; margin-top: 0; }
+  html.quiet .page--home .index[aria-label="Pages"] { grid-row: 3; }
+  html.quiet .page--home .qu-h--else { grid-row: 4; margin-top: 2rem; }
+  html.quiet .page--home .qu-elsewhere--home { grid-row: 5; }
+  html.quiet .page--home .index[aria-label="Lately"] { grid-row: 6; margin-top: 2rem; }
+
+  html.quiet .sheet--home .colophon {
+    grid-column: 1 / -1;
+    grid-row: 8;
+  }
+
+  /* --- contact: the address large, then where else, five across --- */
+  html.quiet .page.contact .contact__text {
+    max-width: var(--qu-col);
+  }
+
+  html.quiet .contact__mail {
+    align-items: baseline;
+    gap: 0.3rem 1.5rem;
+    margin: 0.4rem 0 4.5rem -0.04em;
+  }
+
+  html.quiet .contact__address {
+    font-size: clamp(3.4rem, 7.6vw, 6.4rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.018em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+
+  html.quiet .contact__elsewhere .reach {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--qu-gutter);
+    margin: 0;
+  }
+
+  html.quiet .contact__elsewhere .reach__row {
+    display: block;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--qu-rule);
+    border-radius: 0;
+    background: none;
+  }
+
+  html.quiet .contact__elsewhere :is(.reach__name, .reach__handle) {
+    display: block;
+  }
+
+  /* --- the resume: its name large on the left, as an essay's is,
+     and the sheet down the right --- */
+  html.quiet .page--resume {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50rem);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--qu-gutter);
+    align-items: start;
+  }
+
+  html.quiet.pencil .page--resume .page-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    grid-column: 1;
+    grid-row: 1;
+    margin: -0.12em 0 0.9rem -0.04em;
+    font-size: clamp(2.9rem, 5vw, 4.6rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.014em;
+  }
+
+  html.quiet .page--resume .resume__download {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    margin: 0;
+  }
+
+  html.quiet .page--resume .resume__sheet {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+
+  /* --- scents: two columns of them --- */
+  html.quiet .plays--scents {
+    columns: 2;
+    column-gap: var(--qu-gutter);
+  }
+
+  html.quiet .plays--scents > li {
+    break-inside: avoid;
+  }
+
+  /* --- photographs: the whole frame --- */
+  html.quiet .photos__grid {
+    width: auto;
+    margin-left: 0;
+    columns: 4;
+  }
+
+  /* --- the foot of the page, flush left like the rest --- */
+  html.quiet .colophon__inner,
+  html.quiet .sheet--home .colophon__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    text-align: left;
+  }
+
+  html.quiet .colophon .qu-elsewhere {
+    justify-content: flex-start;
+  }
+}
+
+/* large displays: the type and the frame a step larger */
+@media (min-width: 120rem) {
+  :root:root:root.quiet {
+    --size: 20px;
+    --head: 20px;
+    --small: 16.5px;
+    --qu-col: 664px;
+    --qu-wide: 1376px;
+    --qu-gutter: 56px;
+  }
+
+  :root:root:root.quiet:is(.qu-lagunita, .qu-design) {
+    --qu-col: 46rem;
+  }
+
+  html.quiet .essay__body {
+    font-size: 21.5px;
+  }
+}
+
 /* ---------- Phones ---------- */
 
 @media (max-width: 34rem) {

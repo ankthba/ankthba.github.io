@@ -1305,3 +1305,97 @@ a.stop__song:hover {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   row-gap: var(--s6);
 }
+
+/* ---------- The wide page ----------
+   From 72rem the site sets every page in one wide frame: a side column
+   on the left, the reading column on the right (quiet.css). Here the
+   covers run three across, and each pair of blocks takes those same
+   two columns, so the page lines up with the others. */
+@media (min-width: 72rem) {
+  html.quiet .range {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--s12) var(--qu-gutter);
+  }
+
+  html.quiet .range > * {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+
+  /* bases wide enough that each row of blocks fills its line and the
+     next block wraps under it */
+  html.quiet .range > .block:has(> .tm) {
+    flex: 1 1 30%;
+  }
+
+  html.quiet .range > [data-rising-block] {
+    order: 1;
+    flex: 1 1 40%;
+  }
+
+  html.quiet .range > #standouts {
+    order: 2;
+    flex: 1 1 40%;
+  }
+
+  html.quiet .range > .habits {
+    order: 3;
+  }
+
+  html.quiet .wr__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--qu-gutter);
+  }
+
+  html.quiet .wr__lists {
+    column-gap: var(--qu-gutter);
+  }
+
+  html.quiet .wrapped .figures {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  html.quiet .range > [data-rising-block] {
+    flex: 0 0 var(--qu-side);
+  }
+
+  html.quiet .range > #standouts {
+    flex: 0 0 var(--qu-col);
+  }
+
+  html.quiet .habits {
+    display: grid;
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    gap: var(--s12) var(--qu-gutter);
+    align-items: start;
+  }
+
+  html.quiet .habits > [data-how-block] {
+    grid-column: 1 / -1;
+  }
+
+  html.quiet .cal,
+  html.quiet .wr__pair {
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    gap: var(--s12) var(--qu-gutter);
+  }
+
+  /* today: its name on the left, the day's songs down the right */
+  html.quiet #today {
+    display: grid;
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    column-gap: var(--qu-gutter);
+    align-items: start;
+  }
+
+  html.quiet #today > .block__head {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+}

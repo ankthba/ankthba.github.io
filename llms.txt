@@ -24,7 +24,7 @@ This is his personal site, aniketh.net. The facts below are taken from its pages
 - [About](https://aniketh.net/): short bio, latest writing, what he is listening to, recent photos
 - [Work](https://aniketh.net/work/): Pragmatic, Alarm.com, OCRadar, Oakton Robotics
 - [Education](https://aniketh.net/education/): University of Virginia, Y Combinator AI Startup School, Oakton High School
-- [Projects](https://aniketh.net/projects/): a Rust runtime for AI agents, Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify, IllumiSign and more
+- [Projects](https://aniketh.net/projects/): Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify, IllumiSign and more
 - [Design](https://aniketh.net/design/): Lagunita, a variable typeface, with its drawings and a tester
 - [Research](https://aniketh.net/research/): a pre-registered test for memory replay in a whole-brain Drosophila connectome model; provably sound replay, crash recovery, and noninterference for LLM agents; CNN for oral squamous cell carcinoma detection (arXiv:2510.16235)
 - [Writing](https://aniketh.net/writing/): "What You Owe" (August 2026), an essay on purpose, public benefit and building OCRadar; also on Substack
@@ -36,7 +36,6 @@ This is his personal site, aniketh.net. The facts below are taken from its pages
 
 ## Things he made
 
-- Rust runtime for AI agents: durable execution runtime that journals every model call and tool call, so a crashed run resumes where it stopped and any run can be replayed exactly
 - [Haze](https://aniketh.net/haze/): weather app for iPhone, iPad, Mac and Apple Watch; free on the [App Store](https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735)
 - [OCRadar](https://ocradar.com/): AI-powered mobile platform for early oral cancer detection
 - [Lagunita](https://aniketh.net/lagunita/): a variable Garamond typeface for screens, built from EB Garamond; free under the SIL Open Font License

@@ -305,7 +305,10 @@
     { group: 'Elsewhere', title: 'Haze', sub: 'Weather for iPhone, iPad, Mac and Apple Watch', url: '/haze/' },
     { group: 'Do', title: 'Copy email address', sub: 'me@aniketh.net', url: 'copy:me@aniketh.net' },
     { group: 'Do', title: 'Email me', sub: 'me@aniketh.net', url: 'mailto:me@aniketh.net' },
-    { group: 'Do', title: 'Download resume', sub: 'PDF', url: '/assets/media/Aniketh-Bandlamudi-Resume.pdf' }
+    { group: 'Do', title: 'Download resume', sub: 'PDF', url: '/assets/media/Aniketh-Bandlamudi-Resume.pdf' },
+    { group: 'Do', title: 'Follow the system theme', sub: '', url: 'theme:system' },
+    { group: 'Do', title: 'Light theme', sub: '', url: 'theme:light' },
+    { group: 'Do', title: 'Dark theme', sub: '', url: 'theme:dark' }
   ];
 
   var STORE = 'search-index-v1';
@@ -603,6 +606,11 @@
   function go(item) {
     var target = item.url;
     close();
+    if (/^theme:/.test(target)) {
+      var choice = document.querySelector('[data-theme-choice="' + target.slice(6) + '"]');
+      if (choice) choice.click();
+      return;
+    }
     if (/^copy:/.test(target)) {
       if (navigator.clipboard) navigator.clipboard.writeText(target.slice(5));
       return;

@@ -315,3 +315,9 @@
   .dg-about__cols { grid-template-columns: 1fr; }
   .dg-draw__grid { grid-template-columns: 1fr; }
 }
+
+/* dark: the drawings' red and blue lifted for a black ground */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sheet--design { --dw-pt: #e7838a; --dw-dim: #8fb4dc; }
+}
+:root[data-theme="dark"] .sheet--design { --dw-pt: #e7838a; --dw-dim: #8fb4dc; }

@@ -13,23 +13,33 @@
    with the name large (2026-11-26: "extremely minimal barebones but
    have some soul").
 
-   Light only: off-white paper whatever the system is set to (the user,
-   2026-11-23: "remove dark and system only light").
+   Light and dark (back 2026-12-04): the same page on off-white paper
+   or on near-black. It follows the system unless Light or Dark is
+   picked in the footer (theme.js sets data-theme on <html>).
+
+   The two palettes are one ladder. Neither end is pure: the paper is
+   a hair off white, the night a hair off black, and every grey carries
+   the same trace of warmth, so ink and paper read as one material. The
+   steps are set by contrast against the ground, not by eye, and match
+   across the themes: names about 16:1, running text about 10.5:1, what
+   is said about a thing a little over 5:1, small labels 3:1 to 4:1.
+   On dark the ink stops short of white, since thin serifs glare on a
+   black ground at full contrast.
 
    The Lagunita and Design pages keep the wider measure their
    specimens were set for.
    ========================================================= */
 
 :root:root:root.quiet {
-  color-scheme: light;
-  --qu-ink: #171717;
-  --qu-text: #3b3b3b;
-  --qu-mid: #6f6f6f;
-  --qu-soft: #a3a3a3;
+  color-scheme: light dark;
+  --qu-ink: #191918;
+  --qu-text: #3a3a38;
+  --qu-mid: #6b6b68;
+  --qu-soft: #8f8f8b;
   --qu-bg: #fafaf9;
-  --qu-hover: #f0f0ee;
-  --qu-line: #cfcfcc;
-  --qu-rule: #e6e6e3;
+  --qu-hover: #f1f1ee;
+  --qu-line: #c9c9c5;
+  --qu-rule: #e7e7e3;
   --qu-rule-hover: #d6d6d2;
   --qu-scrim: rgba(250, 250, 249, 0.94);
   --qu-cardinal: #8c1515;
@@ -61,6 +71,46 @@
   --col: 8.25rem;
   --row-pad: 0.6rem;
   --gap: 3.5rem;
+}
+
+/* Dark: the same ladder on a near-black ground */
+@media (prefers-color-scheme: dark) {
+  :root:root:root.quiet:not([data-theme="light"]) {
+    --qu-ink: #e9e8e4;
+    --qu-text: #c3c2bd;
+    --qu-mid: #908f8a;
+    --qu-soft: #74736f;
+    --qu-bg: #111110;
+    --qu-hover: #1c1c1a;
+    --qu-line: #4b4a47;
+    --qu-rule: #262624;
+    --qu-rule-hover: #383836;
+    --qu-scrim: rgba(17, 17, 16, 0.94);
+    --qu-cardinal: #e7838a;
+    --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+  }
+}
+
+:root:root:root.quiet[data-theme="dark"] {
+  color-scheme: dark;
+  --qu-ink: #e9e8e4;
+  --qu-text: #c3c2bd;
+  --qu-mid: #908f8a;
+  --qu-soft: #74736f;
+  --qu-bg: #111110;
+  --qu-hover: #1c1c1a;
+  --qu-line: #4b4a47;
+  --qu-rule: #262624;
+  --qu-rule-hover: #383836;
+  --qu-scrim: rgba(17, 17, 16, 0.94);
+  --qu-cardinal: #e7838a;
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+}
+
+:root:root:root.quiet[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* the type pages, at the size their specimens were set for */
@@ -473,6 +523,45 @@ html.quiet .colophon__meta {
   color: var(--qu-soft);
 }
 
+/* System, Light, Dark: three words in the footer's grey, the one in
+   use in ink. Only where the script is there to make them work. */
+html.quiet .theme-toggle {
+  display: none;
+}
+
+html.quiet.js .theme-toggle {
+  display: inline-flex;
+  gap: 0.9rem;
+}
+
+html.quiet .theme-toggle__option {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--qu-soft);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+html.quiet .theme-toggle__option:hover {
+  color: var(--qu-mid);
+}
+
+html.quiet .theme-toggle__option[aria-pressed="true"] {
+  color: var(--qu-ink);
+}
+
+/* the home page's foot is the switch alone */
+html.quiet .sheet--home .colophon--home {
+  margin-top: 3rem;
+}
+
+html.quiet .sheet--home .colophon--home .colophon__inner {
+  align-items: flex-start;
+  text-align: left;
+}
+
 /* typing "stanford" in a specimen: the cardinal, lighter on dark */
 html.quiet :is(.sp-sample, .dg-sample).is-cardinal {
   color: var(--qu-cardinal);
@@ -831,6 +920,20 @@ html.quiet .photo-item {
 
   html.quiet .colophon .qu-elsewhere {
     justify-content: flex-start;
+    margin-left: auto;
+  }
+
+  html.quiet .colophon__inner {
+    justify-content: flex-start;
+    gap: 0.5rem 1.75rem;
+  }
+
+  /* home: the switch closes the left column */
+  html.quiet .sheet--home .colophon--home {
+    grid-column: 1;
+    grid-row: 7;
+    align-self: start;
+    margin-top: 2.5rem;
   }
 }
 
@@ -861,4 +964,21 @@ html.quiet .photo-item {
   html.quiet .sheet--home {
     padding-top: 5rem;
   }
+}
+
+/* The resume is a drawing of a white sheet. At night it is turned over,
+   dark sheet and light type, so it does not glare out of the page. */
+@media (prefers-color-scheme: dark) {
+  html.quiet:not([data-theme="light"]) .resume__frame {
+    filter: invert(0.93) hue-rotate(180deg);
+    background: none;
+    box-shadow: none;
+    outline: 1px solid rgba(0, 0, 0, 0.14);
+  }
+}
+html.quiet[data-theme="dark"] .resume__frame {
+  filter: invert(0.93) hue-rotate(180deg);
+  background: none;
+  box-shadow: none;
+  outline: 1px solid rgba(0, 0, 0, 0.14);
 }

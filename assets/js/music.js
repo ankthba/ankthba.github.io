@@ -651,7 +651,7 @@
     box.textContent = '';
     var max = 0;
     rows.forEach(function (r) { r.hours.forEach(function (n) { max = Math.max(max, n); }); });
-    var sum = 'Darker is more plays; the busiest hour had ' + plural(max, 'play', 'plays') + '.';
+    var sum = 'The stronger the square, the more plays; the busiest hour had ' + plural(max, 'play', 'plays') + '.';
     var grid = el('div', 'heat__grid');
     grid.setAttribute('role', 'img');
     grid.setAttribute('aria-label', 'Plays by hour on each day. ' + sum);

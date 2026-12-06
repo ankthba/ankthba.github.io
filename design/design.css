@@ -307,6 +307,120 @@
 }
 .dg-about__cols p { margin: 0 0 1em; }
 
+/* ---------- Haze: its sky set out like a specimen, then screenshots
+   on the drawings' frame ---------- */
+
+/* both works at the top of the page, side by side: two lines of type,
+   two rows of sky */
+.dg-index { display: grid; gap: 0 clamp(2rem, 5vw, 4.5rem); }
+@media (min-width: 60rem) {
+  .dg-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --dg-big: clamp(2.5rem, 5.6vw, 5rem);
+  }
+  .dg-index .dg-hero {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+  .dg-index .dg-hero > :first-child { align-self: end; }
+  .dg-index .dg-haze { margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .dg-index .dg-spec { white-space: nowrap; }
+}
+
+/* the day: two rows of sky, the hours under them */
+.hz-day {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+.hz-day--index {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+}
+.dg-index .dg-haze { margin-top: clamp(3rem, 8vw, 4rem); }
+.hz-day img,
+.hz-cond img,
+.hz-seeds img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.hz-day__t {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin: 0.55rem 0 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--dw-dim);
+}
+
+/* every condition: a row each, an hour to a column */
+.hz-cond {
+  display: grid;
+  grid-template-columns: 10.5rem repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+}
+.hz-cond__h,
+.hz-cond__l {
+  font-size: 0.875rem;
+  color: var(--color-quiet);
+}
+.hz-cond__h { padding-bottom: 0.5rem; }
+.hz-cond__l { color: var(--color-fg); }
+
+.hz-seeds {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.hz-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hz-fig--wide { grid-column: 1 / -1; }
+.hz-fig--half { grid-column: span 2; }
+
+/* each figure lends its picture and caption to the grid's rows, so a
+   row's pictures share a foot and its captions a first line */
+@supports (grid-template-rows: subgrid) {
+  .hz-fig {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .hz-fig > :first-child { align-self: end; }
+}
+
+.hz-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* on phones the day's figure scrolls sideways in its own frame like the drawings,
+   each condition's name sits over its row, and the pages go two across */
+@media (max-width: 40rem) {
+  .hz-fig--day { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hz-fig--day .hz-day { min-width: 46rem; }
+  .hz-cond { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  .hz-cond__h:first-child { display: none; }
+  .hz-cond__h { font-size: 0.75rem; }
+  .hz-cond__l { grid-column: 1 / -1; padding-top: 0.6rem; }
+  .hz-seeds { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .hz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- Phones ---------- */
 
 @media (max-width: 40rem) {

@@ -157,20 +157,6 @@ html.quiet .pl-label {
   color: var(--qu-soft);
 }
 
-@media (min-width: 72rem) {
-  .pl-row {
-    display: grid;
-    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
-    column-gap: var(--qu-gutter);
-    align-items: start;
-  }
-
-  html.quiet .pl-label {
-    margin: 0;
-    padding-top: 0.45rem;
-  }
-}
-
 /* About: the first paragraph the lede, larger and lighter, in ink */
 .pl-home .about__text {
   color: var(--qu-text);
@@ -380,4 +366,63 @@ html.qu-enter .plate__bar {
 
 html.qu-enter .plate__foot {
   animation: pl-rise 1.4s var(--pl-ease) 0.75s both;
+}
+
+/* On a wide window the page reads from the left edge of the frame, as
+   the plate does: each section's name above it, the first paragraph
+   set wide and large, the other two side by side at reading measure,
+   the index across the whole frame, and what's lately beside where
+   else (2026-12-06: "why is everything right aligned"). */
+@media (min-width: 72rem) {
+  /* the pages along the top on one line */
+  .plate__nav {
+    flex-wrap: nowrap;
+    gap: 0 1.15rem;
+  }
+
+  .pl-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--qu-gutter);
+  }
+
+  .pl-row {
+    grid-column: 1 / -1;
+  }
+
+  .pl-row--half {
+    grid-column: auto;
+  }
+
+  html.quiet .pl-label {
+    margin-bottom: 2rem;
+  }
+
+  html.quiet .pl-row--about .about__text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 var(--qu-gutter);
+  }
+
+  html.quiet .pl-row--about .about__text p {
+    max-width: var(--qu-col);
+  }
+
+  html.quiet .pl-row--about .about__text p:first-child {
+    grid-column: 1 / -1;
+    max-width: 52rem;
+    margin-bottom: 2.75rem;
+    font-size: clamp(1.7rem, 1.1rem + 0.95vw, 2.2rem);
+    line-height: 1.3;
+    letter-spacing: -0.008em;
+  }
+
+  html.quiet .pl-index .index__row {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    padding: 1.05rem 0;
+  }
+
+  html.quiet .pl-index .index__name {
+    font-size: clamp(1.7rem, 1.2rem + 0.9vw, 2.3rem);
+  }
 }

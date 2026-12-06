@@ -1,0 +1,383 @@
+/* =========================================================
+   plate.css: the home page as a plate (2026-12-06). The user, of
+   three directions: "the red coat one is nice", with "all the nav
+   links ... and social links and content too".
+
+   The photograph fills the first screen, the name set over it; under
+   it, on the paper, the same frame as every other page: what a thing
+   is called down the left, the text down the reading column on the
+   right (About, the index of pages, what's lately, elsewhere).
+   ========================================================= */
+
+:root:root:root.qu-plate {
+  --pl-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pl-w: min(var(--qu-col), 100% - 3rem);
+  --pl-pad: 1.5rem;
+  --pl-light: #f6f3ec;
+}
+
+@media (min-width: 72rem) {
+  :root:root:root.qu-plate {
+    --pl-w: var(--qu-wide);
+    --pl-pad: max(48px, (100% - var(--qu-wide)) / 2);
+  }
+}
+
+html.qu-plate body {
+  margin: 0;
+}
+
+/* small spaced capitals, the labels' voice (html.quiet: quiet.css sets
+   p, h2 and button to inherit their spacing, and must be outweighed) */
+html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button, .plate__cap,
+  .pl-label, .pl-n, .pl-lately .index__name, .pl-foot) {
+  font-family: var(--qu-font);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- The plate ---------- */
+
+.plate {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  background: #1a1917;
+  color: var(--pl-light);
+}
+
+.plate__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+/* a shade at the head and the foot, so the words hold on the picture */
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.42));
+}
+
+.plate__bar,
+.plate__foot {
+  position: absolute;
+  z-index: 1;
+  left: var(--pl-pad);
+  right: var(--pl-pad);
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.plate__bar {
+  top: 2rem;
+  align-items: baseline;
+}
+
+.plate__foot {
+  bottom: 2.25rem;
+  align-items: flex-end;
+}
+
+.plate__mark {
+  flex: none;
+  color: var(--pl-light);
+}
+
+.plate__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem 1.35rem;
+}
+
+.plate__nav a,
+.plate__nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(246, 243, 236, 0.8);
+  cursor: pointer;
+  transition: color 0.4s var(--pl-ease);
+}
+
+.plate__nav a:hover,
+.plate__nav button:hover,
+.plate__mark:hover {
+  color: #fff;
+}
+
+html.quiet .plate__name {
+  margin: 0 0 0 -0.04em;
+  font-size: clamp(3rem, 6.2vw, 6rem);
+  font-weight: 340;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--pl-light);
+}
+
+.plate__cap {
+  margin: 0;
+  color: rgba(246, 243, 236, 0.72);
+  text-align: right;
+}
+
+/* ---------- Under the plate: the frame ---------- */
+
+.pl-home {
+  width: var(--pl-w);
+  margin: 0 auto;
+  padding-top: clamp(5rem, 13vh, 8.5rem);
+}
+
+.pl-row {
+  padding: 1.6rem 0 4.5rem;
+  border-top: 1px solid var(--qu-rule);
+}
+
+.pl-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+html.quiet .pl-label {
+  margin: 0 0 1.25rem;
+  font-family: var(--qu-font);
+  color: var(--qu-soft);
+}
+
+@media (min-width: 72rem) {
+  .pl-row {
+    display: grid;
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    column-gap: var(--qu-gutter);
+    align-items: start;
+  }
+
+  html.quiet .pl-label {
+    margin: 0;
+    padding-top: 0.45rem;
+  }
+}
+
+/* About: the first paragraph the lede, larger and lighter, in ink */
+.pl-home .about__text {
+  color: var(--qu-text);
+}
+
+/* (a flex column with its own gap, so the paragraphs keep no margins) */
+html.quiet .pl-home .about__text {
+  gap: 1.1rem;
+}
+
+html.quiet .pl-home .about__text p {
+  margin: 0;
+}
+
+html.quiet .pl-home .about__text p:first-child {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.3rem, 1.05rem + 0.6vw, 1.6rem);
+  font-weight: 380;
+  line-height: 1.38;
+  color: var(--qu-ink);
+}
+
+/* the index: every page, numbered, one to a line under a fine rule */
+html.quiet .pl-index {
+  display: block;
+  margin: 0;
+  border-top: 1px solid var(--qu-rule);
+}
+
+.pl-index li {
+  border-bottom: 1px solid var(--qu-rule);
+}
+
+html.quiet .pl-index .index__row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+  width: 100%;
+  padding: 0.95rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: var(--qu-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: padding-left 0.6s var(--pl-ease);
+}
+
+html.quiet .pl-index .index__row:is(:hover, :focus-visible) {
+  padding-left: 0.6rem;
+  background: none;
+}
+
+.pl-n {
+  color: var(--qu-soft);
+}
+
+html.quiet .pl-index .index__name {
+  font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem);
+  font-weight: 380;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+}
+
+html.quiet .pl-index .index__note {
+  font-size: var(--small);
+  color: var(--qu-mid);
+  text-align: right;
+}
+
+/* on a phone the notes would crowd the names */
+@media (max-width: 34rem) {
+  html.quiet .pl-index .index__row {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  html.quiet .pl-index .index__note {
+    display: none;
+  }
+}
+
+/* lately: each label on a line of its own above what it names */
+html.quiet .pl-lately {
+  display: block;
+  margin: 0;
+}
+
+html.quiet .pl-lately .index__row {
+  display: block;
+  padding: 0;
+  background: none;
+}
+
+.pl-lately li + li {
+  margin-top: 1.4rem;
+}
+
+html.quiet .pl-lately .index__name {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--qu-soft);
+}
+
+html.quiet .pl-lately .index__note {
+  color: var(--qu-ink);
+}
+
+html.quiet .pl-lately .index__by {
+  color: var(--qu-mid);
+}
+
+html.quiet .pl-lately [data-listening].qu-live .qu-wave {
+  display: inline-block;
+}
+
+/* elsewhere: the profiles as words */
+.pl-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin: 0;
+}
+
+.pl-social a {
+  color: var(--qu-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--qu-line);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.3s var(--pl-ease);
+}
+
+.pl-social a:hover {
+  text-decoration-color: var(--qu-ink);
+}
+
+/* the foot */
+.pl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  width: var(--pl-w);
+  margin: 3rem auto 0;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--qu-rule);
+  color: var(--qu-soft);
+}
+
+html.quiet .pl-foot .theme-toggle__option {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+/* ---------- Phones: the menu under the name, over a deeper shade ---------- */
+
+@media (max-width: 48rem) {
+  .plate__bar {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .plate__nav {
+    justify-content: flex-start;
+    gap: 0.55rem 1.1rem;
+  }
+
+  .plate::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.12) 32%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45));
+  }
+
+  .plate__foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .plate__cap {
+    text-align: left;
+  }
+}
+
+/* ---------- Arriving: the first time in a visit ---------- */
+
+@keyframes pl-in {
+  from { opacity: 0; }
+}
+
+@keyframes pl-settle {
+  from { transform: scale(1.06); }
+}
+
+@keyframes pl-rise {
+  from { opacity: 0; transform: translateY(0.8rem); }
+}
+
+html.qu-enter .plate__img {
+  animation: pl-in 1.8s ease both, pl-settle 7s var(--pl-ease) both;
+}
+
+html.qu-enter .plate__bar {
+  animation: pl-rise 1.4s var(--pl-ease) 0.5s both;
+}
+
+html.qu-enter .plate__foot {
+  animation: pl-rise 1.4s var(--pl-ease) 0.75s both;
+}

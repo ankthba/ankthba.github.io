@@ -3,7 +3,7 @@
    the home page's section names, and the waveform beside a song that is
    playing (home page and music page). */
 (function () {
-  var home = document.querySelector('.sheet--home');
+  var home = document.querySelector('.sheet--home, .pl-home');
   var social = document.querySelector('.masthead .social') || document.querySelector('.colophon .social');
   function words() {
     var p = document.createElement('p');

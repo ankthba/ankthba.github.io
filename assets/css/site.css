@@ -1008,6 +1008,103 @@ a.play:hover .play__name {
 }
 
 /* ---------------------------------------------------------
+   11c. Things
+   The things I use, as a plain grid of squares: each one's picture,
+   cut from its background, centred in its square and scaled so they
+   all carry the same visual weight (the pipeline's process.py), not
+   the same height. No words until the pointer is on a square (or a
+   tap or a tab reaches it): then the picture steps aside and the
+   thing's name stands in its place. Five across on a computer, four
+   on a tablet, three on a phone, in a new order on every visit (the
+   script under the list). A thing with no picture yet shows its name.
+   --------------------------------------------------------- */
+
+.things__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 40em) {
+  .things__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64em) {
+  .things__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.thing {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.thing:focus {
+  outline: none;
+}
+
+.thing__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity var(--transition-fast);
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* the name lies over the middle of the square, unseen until the
+   picture steps aside for it */
+.thing__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.thing__name {
+  display: block;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.thing:has(.thing__art) .thing__text {
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.thing:hover .thing__text,
+.thing:focus .thing__text,
+.thing:focus-within .thing__text {
+  opacity: 1;
+}
+
+.thing:hover .thing__art,
+.thing:focus .thing__art,
+.thing:focus-within .thing__art {
+  opacity: 0;
+}
+
+a.thing__name {
+  width: fit-content;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+a.thing__name:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------------------------------------------------------
    12. Search
    --------------------------------------------------------- */
 

@@ -1090,7 +1090,7 @@ html.quiet .page--home .about__text p:first-child + p {
   /* the list pages open with their name large, as the home page opens
      with mine */
   html.quiet:is(.qu-work, .qu-projects, .qu-education, .qu-research,
-    .qu-press, .qu-photos, .qu-music, .qu-fragrance) .page:not(:has(.paper)) .page-title {
+    .qu-press, .qu-photos, .qu-music, .qu-fragrance, .qu-things) .page:not(:has(.paper)) .page-title {
     position: static;
     width: auto;
     height: auto;
@@ -1267,7 +1267,7 @@ html.quiet .masthead:not(.masthead--home) .kbar-open kbd {
 /* the list pages' names large on a phone too */
 @media not (min-width: 72rem) {
   html.quiet:is(.qu-work, .qu-projects, .qu-education, .qu-research,
-    .qu-press, .qu-photos, .qu-music, .qu-fragrance) .page:not(:has(.paper)) .page-title {
+    .qu-press, .qu-photos, .qu-music, .qu-fragrance, .qu-things) .page:not(:has(.paper)) .page-title {
     position: static;
     width: auto;
     height: auto;

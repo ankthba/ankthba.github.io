@@ -251,6 +251,10 @@
     var name = item.querySelector('.play__name');
     if (name && !item.id) item.id = slug(name.textContent);
   });
+  document.querySelectorAll('.thing').forEach(function (item) {
+    var name = item.querySelector('.thing__name');
+    if (name && !item.id) item.id = slug(name.textContent);
+  });
 
   function arrive() {
     var hash = decodeURIComponent(location.hash.slice(1));
@@ -289,7 +293,7 @@
   var SOURCES = [
     ['/', 'Pages'], ['/work/', 'Work'], ['/education/', 'Education'],
     ['/projects/', 'Projects'], ['/design/', 'Design'], ['/research/', 'Research'], ['/research/agentical/', 'Research'], ['/research/hypnagogia/', 'Research'], ['/writing/', 'Writing'], ['/press/', 'Press'],
-    ['/photos/', 'Photos'], ['/fragrance/', 'Fragrance'], ['/contact/', 'Pages'],
+    ['/photos/', 'Photos'], ['/fragrance/', 'Fragrance'], ['/things/', 'Things'], ['/contact/', 'Pages'],
     ['/resume/', 'Pages'], ['/music/', 'Pages']
   ];
 
@@ -369,6 +373,14 @@
         text: clean(Array.prototype.map.call(item.querySelectorAll('dd'), function (d) { return d.textContent; }).join(' · ')),
         url: '/fragrance/#' + slug(title)
       });
+    });
+
+    /* a thing whose name links to its own entry elsewhere (a scent) is
+       found there, so it isn't listed twice */
+    doc.querySelectorAll('.thing').forEach(function (item) {
+      var title = clean((item.querySelector('.thing__name') || {}).textContent);
+      if (!title || item.querySelector('a.thing__name')) return;
+      items.push({ group: 'Things', title: title, sub: '', text: '', url: '/things/#' + slug(title) });
     });
     return items;
   }

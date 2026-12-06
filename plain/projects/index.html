@@ -40,29 +40,29 @@ Projects
 
 <p>Coming soon</p>
 
-<p>A film camera for iPhone that develops single-frame Bayer RAW through five original film looks.</p>
+<p>A film camera for iPhone that shoots single-frame Bayer RAW, with none of the phone&rsquo;s multi-frame fusion, and develops it through its own color pipeline. Frames are decoded with Core Image into scene-linear Rec. 2020 and rendered by a parametric look model: an AgX-style display transform, per-hue shifts in OKLab, grain and clarity, baked into 3D LUTs and calibrated with a &Delta;E2000 fitting harness. The same graph drives a live 30 fps Metal viewfinder. Five original film looks, with the original DNG kept so any frame can be developed again. Written in Swift 6 and SwiftUI.</p>
 
 <h3>Meridian</h3>
 
-<p>A fast, native market terminal for the Mac, with an AI analyst built on Claude.</p>
+<p>A native market terminal for the Mac. A Rust core of 22 crates and about 68,000 lines does the work, bridged to SwiftUI with UniFFI; quotes cross as packed 128-byte rows, polled once a frame. The streaming grid is a custom layer-backed view that holds 2,000 live symbols at 60 fps, and charts decimate per pixel column, so a million bars pan at 7 to 9 ms a frame. Cold launch takes about half a second. It imports a broker&rsquo;s CSV without linking an account and tracks SEC filings for what you own. The analyst, built on Claude, checks every number it writes against the data it pulled and flags any it cannot match.</p>
 
 <p><a href="https://github.com/ankthba/meridian/releases/latest">Download</a> <a href="https://github.com/ankthba/meridian">View repo</a></p>
 
 <h3>Haze</h3>
 
-<p>A weather app built for fast, accurate daily decisions, on iPhone, iPad, Mac and Apple Watch.</p>
+<p>A weather app for iPhone, iPad, Mac and Apple Watch, written solo in Swift. Forecasts blend the ECMWF, GFS and ICON models, splice in the National Blend of Models across the US, and correct the current reading against the nearest National Weather Service station. The sky is two Metal shaders running at up to 120 frames a second: five-octave fractal noise, domain-warped and seeded by an FNV-1a hash of the place and the date. A particle simulation collides the weather with the interface, so snow settles into height fields that slump past a slope limit and shear off as slabs, rain beads and drips, and hail bounces with a restitution of 0.26 to 0.40. The page is set like a magazine in EB Garamond, under Liquid Glass controls.</p>
 
-<p><a href="/haze/">Learn more</a> <a href="https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735">App Store</a></p>
+<p><a href="/haze/">Learn more</a> <a href="/design/#haze">Design</a> <a href="https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735">App Store</a></p>
 
 <h3>Lagunita</h3>
 
-<p>A variable Garamond for screens, with flared stems and chisel-cut terminals.</p>
+<p>A variable Garamond for screens, built from EB Garamond, with flared stems, chisel-cut terminals and a taller t. Weights run from 300 to 800 in roman and italic, and an optical-size axis goes from a sturdy Text cut at 10 point to a sharp Display cut at 72. This site is set in it. Free under the SIL Open Font License.</p>
 
 <p><a href="/lagunita/">Try it</a> <a href="/lagunita/Lagunita.zip">Download</a></p>
 
 <h3>Hypnagogia</h3>
 
-<p>A whole-brain <em>Drosophila</em> simulation that tests whether a learned memory comes back on its own during sleep.</p>
+<p>A whole-brain <em>Drosophila</em> simulation: 144,209 leaky integrate-and-fire neurons and 21,868,062 connections from the male CNS connectome, run in Brian2. It is a pre-registered test of whether a learned memory comes back on its own during sleep, scored against shuffled-connectome and unlearned-weights controls. Correcting two mushroom-body cells against direct measurements brought the odour code from 52.6% to 4.5% of Kenyon cells. It found no replay, and the paper reports the negative result in full.</p>
 
 <p><a href="/hypnagogia/">Open it</a> <a href="/plain/research/hypnagogia/">Read the paper</a> <a href="https://github.com/ankthba/hypnagogia">View repo</a></p>
 
@@ -70,7 +70,7 @@ Projects
 
 <p>Co-creator</p>
 
-<p>Turns a clinical discharge note into something the patient understands at home. Built at VTHacks 14.</p>
+<p>Turns a clinical discharge note into something the patient understands at home. Built at VTHacks 14. Nothing clinical is generated: a deterministic parser checks each drug against RxNorm and openFDA in the page, and a library of 205 conditions with ICD-10 codes, about 90 drug classes and 18 hand-drawn anatomy views picks every sentence and drawing. It reads in English, Spanish, Vietnamese, Simplified Chinese and Arabic, and never translates a drug name.</p>
 
 <p><a href="https://aperta.health/">Open it</a> <a href="https://github.com/ankthba/VTHacks14">View repo</a></p>
 
@@ -78,31 +78,31 @@ Projects
 
 <p>Co-developer</p>
 
-<p>A privacy-first system monitor for macOS, with companion iPhone and Apple Watch apps.</p>
+<p>A privacy-first system monitor for macOS, with companion iPhone and Apple Watch apps, built with Malek Swilam. It reads the IOReport energy counters that powermetrics uses and fan speeds straight from the SMC, alongside CPU, GPU, Neural Engine, memory, thermals and battery. No cloud, no accounts, no telemetry: devices sync over Bonjour on the local network, or over a TLS link paired by QR code. An MCP server lets a coding agent check the machine&rsquo;s headroom before it starts a heavy job. About 104,000 lines of Swift.</p>
 
 <p><a href="https://github.com/malekTheCoder/Sentry">View repo</a></p>
 
 <h3>Graphite</h3>
 
-<p>A 3D graphing calculator that runs entirely in the browser.</p>
+<p>A 3D graphing calculator for multivariable calculus that runs entirely in the browser. The math engine is written from scratch with no dependencies: a parser that compiles expressions to JavaScript, symbolic differentiation, and marching cubes for implicit surfaces. It plots surfaces, space curves and vector fields, then inspects them with tangent planes, gradients, the second-derivative test, Taylor patches, divergence and curl, and Frenet frames with osculating circles. Rendered with three.js.</p>
 
 <p><a href="/graphite/">Use it</a> <a href="https://github.com/ankthba/graphite">View repo</a></p>
 
 <h3>Splatify</h3>
 
-<p>Turns ordinary phone videos of a place into a 3D Gaussian splat scene, fully local on a Mac.</p>
+<p>Turns ordinary phone videos of a place into a 3D Gaussian splat scene, fully local on a Mac. One Python script on the standard library runs three stages: ffmpeg pulls 200 to 700 frames, keeping the sharpest of each group and tone-mapping HDR iPhone footage to SDR; COLMAP solves the camera poses; and Brush trains the splats on the Apple GPU, up to five million of them at the high preset.</p>
 
 <p><a href="https://github.com/ankthba/Splatify">View repo</a></p>
 
 <h3>Ejector</h3>
 
-<p>A tiny menu bar app for ejecting drives on the Mac, all in a single Swift file.</p>
+<p>A tiny menu bar app for ejecting drives on the Mac, all in a single 271-line Swift file. It lists mounted volumes, classifies them through DiskArbitration and ejects them from the menu, with launch at login. Compiled with swiftc alone: no Xcode project, no packages, nothing beyond the system frameworks.</p>
 
 <p><a href="https://github.com/ankthba/ejector">View repo</a></p>
 
 <h3>EdgeFabric</h3>
 
-<p>Distributed inference across the edge devices around you.</p>
+<p>A proof of concept for spreading inference across the edge devices around you. A FastAPI control plane tracks each agent&rsquo;s health and routes requests to agents running MobileNetV2 on ONNX Runtime, by one of four strategies: least loaded (scored 60% CPU, 40% memory), lowest latency, round robin or random.</p>
 
 <p><a href="https://github.com/ankthba/EdgeFabric">View repo</a></p>
 
@@ -110,7 +110,7 @@ Projects
 
 <p>Hack The Nest 2025 Winner</p>
 
-<p>Lets people with ALS speak by choosing letters with their eyes, in the browser.</p>
+<p>Lets people with ALS speak with their eyes, in the browser. A webcam tracks gaze through WebGazer.js, smoothed so the pointer holds steady, and resting on a word for a moment selects it. Gemini expands the chosen words into a full sentence and the browser speaks it aloud. A scanning mode covers people who use a single switch. Built by a team of three; winner of the Social Justice track.</p>
 
 <p><a href="https://devpost.com/software/illumisign">View project</a></p>
 

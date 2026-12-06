@@ -29,7 +29,7 @@ html.qu-plate body {
 
 /* small spaced capitals, the labels' voice (html.quiet: quiet.css sets
    p, h2 and button to inherit their spacing, and must be outweighed) */
-html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button,
+html.quiet :is(.plate__nav a, .plate__nav button,
   .pl-label, .pl-lately .index__name, .pl-foot) {
   font-family: var(--qu-font);
   font-size: 0.75rem;
@@ -90,15 +90,10 @@ html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button,
   align-items: flex-end;
 }
 
-.plate__mark {
-  flex: none;
-  color: var(--pl-light);
-}
-
 .plate__nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 0.5rem 1.35rem;
 }
 
@@ -113,8 +108,7 @@ html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button,
 }
 
 .plate__nav a:hover,
-.plate__nav button:hover,
-.plate__mark:hover {
+.plate__nav button:hover {
   color: #fff;
 }
 

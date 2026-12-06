@@ -668,7 +668,6 @@ html.quiet .photo-item {
   html.quiet .project-item {
     display: block;
     padding: 0.85rem 0 0;
-    border-top: 1px solid var(--qu-rule);
     border-radius: 0;
     background: none;
   }
@@ -846,7 +845,6 @@ html.quiet .photo-item {
   html.quiet .contact__elsewhere .reach__row {
     display: block;
     padding: 0.85rem 0 0;
-    border-top: 1px solid var(--qu-rule);
     border-radius: 0;
     background: none;
   }
@@ -1092,7 +1090,7 @@ html.quiet .page--home .about__text p:first-child + p {
   /* the list pages open with their name large, as the home page opens
      with mine */
   html.quiet:is(.qu-work, .qu-projects, .qu-education, .qu-research,
-    .qu-press, .qu-photos, .qu-music, .qu-fragrance) .page-title {
+    .qu-press, .qu-photos, .qu-music, .qu-fragrance) .page:not(:has(.paper)) .page-title {
     position: static;
     width: auto;
     height: auto;
@@ -1138,46 +1136,37 @@ html.quiet .page--home .index[aria-label="Lately"] .index__name {
     display: block;
   }
 
+  /* each entry from the left edge: its name and what it was, then the
+     text at a reading measure under it; space between, no rules
+     (2026-12-06: "big blank areas on the left ... way too many hairline
+     lines") */
   html.quiet .project-item {
-    display: grid;
-    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
-    column-gap: var(--qu-gutter);
-    align-items: start;
-    padding: 1.75rem 0 3.5rem;
+    display: block;
+    max-width: 42rem;
+    padding: 0;
   }
 
-  html.quiet .project-item > * {
-    grid-column: 2;
+  html.quiet .project-item + .project-item {
+    margin-top: 4.5rem;
   }
 
-  /* the name and what it was, held at the top of the row on the left */
   html.quiet .project-item > .project-item__header {
-    grid-column: 1;
-    grid-row: 1 / span 20;
-    position: sticky;
-    top: 2.5rem;
-    max-width: 26rem;
-    margin: 0;
+    margin: 0 0 1rem;
   }
 
   html.quiet.pencil .project-item__title {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.3rem;
     font-size: 1.6rem;
     font-weight: 420;
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
 
-  html.quiet .project-item > .project-item__description:first-of-type {
-    margin-top: 0.3rem;
-  }
-
   html.quiet .project-item > :is(.project-item__links, .project-item__link) {
     margin-top: 1rem;
   }
 
-  /* facts inside an entry: the label beside what it names again, now
-     that the column has the room */
+  /* facts inside an entry: the label beside what it names */
   html.quiet .project-item .facts {
     grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 1rem 1.5rem;
@@ -1211,5 +1200,106 @@ html.quiet .page--home .index[aria-label="Lately"] .index__name {
 
   html.quiet .project-item .facts dd {
     margin-top: 0.3rem;
+  }
+}
+
+/* ---------- One site (2026-12-06) ----------
+   Every page under the home page's bar: one row of small spaced
+   capitals from the left edge, the name first (on the home page the
+   name is on the plate, so the bar there is the pages alone), then the
+   pages, the one you're on in ink. The page's name large under it. */
+
+html.quiet .sheet {
+  padding-top: 2rem;
+}
+
+html.quiet .masthead:not(.masthead--home) {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 2.75rem;
+}
+
+:root:root.quiet.pencil .masthead:not(.masthead--home) :is(.masthead__name, .masthead__nav-link) {
+  font-size: 0.75rem;
+  font-weight: 450;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+}
+
+html.quiet .masthead:not(.masthead--home) .masthead__name {
+  flex: none;
+  color: var(--qu-ink);
+}
+
+html.quiet .masthead:not(.masthead--home) .masthead__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+  text-wrap: wrap;
+}
+
+html.quiet .masthead:not(.masthead--home) .masthead__nav-link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+html.quiet .masthead:not(.masthead--home) .kbar-open kbd {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  html.quiet .masthead:not(.masthead--home) .masthead__nav {
+    flex-wrap: nowrap;
+    gap: 0 1.15rem;
+  }
+
+  html.quiet .page {
+    padding-top: clamp(5rem, 13vh, 8rem);
+  }
+}
+
+/* the list pages' names large on a phone too */
+@media not (min-width: 72rem) {
+  html.quiet:is(.qu-work, .qu-projects, .qu-education, .qu-research,
+    .qu-press, .qu-photos, .qu-music, .qu-fragrance) .page:not(:has(.paper)) .page-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin: 0 0 2.5rem -0.03em;
+    font-size: clamp(2.6rem, 11vw, 3.4rem);
+    font-weight: 420;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--qu-ink);
+  }
+
+  html.quiet .page {
+    padding-top: 3.5rem;
+  }
+}
+
+/* a phone: room between entries, and under each one's name */
+@media not (min-width: 72rem) {
+  html.quiet .project-item + .project-item {
+    margin-top: 2.75rem;
+  }
+
+  /* (the header is display: contents here, so the space goes under
+     its last line) */
+  :root:root.quiet .project-item > .project-item__header > :last-child {
+    margin-bottom: 0.7rem;
+  }
+
+  html.quiet .project-item > :is(.project-item__links, .project-item__link) {
+    margin-top: 0.8rem;
   }
 }

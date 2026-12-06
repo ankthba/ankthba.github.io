@@ -1,18 +1,19 @@
-/* Haze, a day in the app. The page keeps the hour the way the app does:
-   its sky starts at night and moves through dawn, noon and dusk as you
-   read, under a single fixed layer (haze.js). Type is the app's own:
-   Lagunita for every word, from the oversized hours to the footnotes.
-   White on the sky, hairline rules, no capitals for decoration, and the
-   devices in Apple's own frames. */
+/* Haze, laid out as the app lays out its own page: one centred column on
+   a sky, the place and the number at the top, then a card for each part
+   of the day under a small label and a hairline. The sky is one fixed
+   layer (haze.js) that moves from night through dawn, noon and dusk as
+   you read. The round buttons at the top and the bar at the foot are
+   Liquid Glass (glass.js, built from the glisse library); without the
+   script they are plain frosted pills. Type is Lagunita throughout. */
 
 :root {
   --ink: rgba(255, 255, 255, 0.97);
-  --ink-2: rgba(255, 255, 255, 0.78);
-  --ink-3: rgba(255, 255, 255, 0.55);
+  --ink-2: rgba(255, 255, 255, 0.8);
+  --ink-3: rgba(255, 255, 255, 0.58);
   --hairline: rgba(255, 255, 255, 0.2);
   --serif: 'Lagunita', Georgia, 'Times New Roman', serif;
-  --display: 'Lagunita', Georgia, 'Times New Roman', serif;
-  --page: 1180px;
+  --page: 50rem;
+  --column: 34rem;
   --gutter: clamp(1.15rem, 4.2vw, 2.6rem);
   --device-shadow: drop-shadow(0 1.8rem 2.6rem rgba(8, 10, 24, 0.34)) drop-shadow(0 0.4rem 0.8rem rgba(8, 10, 24, 0.2));
 
@@ -24,15 +25,16 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 body {
   margin: 0;
   font-family: var(--serif);
-  font-size: 17px;
-  line-height: 1.62;
+  font-size: 18px;
+  line-height: 1.6;
   color: var(--ink);
   background: #1f2740;
+  text-align: center;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -53,7 +55,7 @@ body {
 
 a { color: inherit; }
 
-img { display: block; max-width: 100%; height: auto; }
+img, video { display: block; max-width: 100%; height: auto; }
 
 figure { margin: 0; }
 
@@ -63,417 +65,353 @@ h1, h2, h3, p { margin: 0; }
   html { scroll-behavior: auto; }
 }
 
-/* ---------- Masthead ---------- */
+/* ---------- Glass: the top buttons and the bar at the foot ---------- */
 
-.masthead {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: baseline;
-  gap: 1rem;
-  max-width: var(--page);
-  margin: 0 auto;
-  padding: 1.3rem var(--gutter) 1.1rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.masthead__name {
-  font-family: var(--display);
-  font-size: 1.9rem;
+.glass {
+  --lg-glass: rgb(255 255 255 / 0.13);
+  --lg-glass-clear: rgb(255 255 255 / 0.06);
+  display: inline-flex;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 1rem;
   line-height: 1;
-  text-decoration: none;
 }
 
-.masthead__name span,
-.colophon__name span { margin-left: 0.01em; }
-
-.masthead__issue {
-  font-style: italic;
-  font-size: 0.98rem;
-  color: var(--ink-2);
-  text-align: center;
+/* until glass.js has made it glass, a frosted pill */
+.glass:not(.lg-glass) {
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
-.masthead__nav {
+.glass a {
   display: flex;
-  justify-content: flex-end;
-  gap: 1.4rem;
-  font-size: 0.96rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: inherit;
+  text-decoration: none;
+  color: inherit;
 }
 
-.masthead__nav a { text-decoration: none; color: var(--ink-2); }
-.masthead__nav a:hover { color: var(--ink); }
+.glass--round a { width: 2.75rem; padding: 0; }
 
-/* ---------- Buttons ---------- */
+.glass a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+.top {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(0.9rem, env(safe-area-inset-top)) var(--gutter) 0;
+  pointer-events: none;
+}
+.top > * { pointer-events: auto; }
+.top__nav { display: flex; gap: 0.6rem; }
+
+.bar {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(26rem, calc(100vw - 2 * var(--gutter)));
+}
+.bar a {
+  width: 100%;
+  min-height: 3.6rem;
+  justify-content: space-between;
+  padding: 0 1.6rem;
+  font-size: 1.12rem;
+}
+.bar strong { font-weight: 600; }
+.bar em { color: var(--ink-2); }
+
+/* the bar does the cover's job once the script runs */
 .btn {
   display: inline-block;
   padding: 0.76rem 1.75rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.1);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
   text-decoration: none;
   font-size: 1.08rem;
-  transition: background 0.15s ease;
 }
-
 .btn:hover { background: rgba(255, 255, 255, 0.18); }
 
-/* ---------- Cover ---------- */
+/* ---------- Cover: the page as the app sets it ---------- */
+
+main { padding-bottom: 6rem; }
 
 .cover {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(2rem, 6vw, 5.5rem);
-  align-items: center;
   max-width: var(--page);
-  min-height: calc(100vh - 5rem);
   margin: 0 auto;
-  padding: clamp(2.5rem, 7vh, 5rem) var(--gutter) clamp(3rem, 8vh, 5rem);
-  position: relative;
+  padding: clamp(5.5rem, 13vh, 8rem) var(--gutter) clamp(3rem, 8vh, 5rem);
 }
+
+.cover__date { font-size: 0.98rem; color: var(--ink-2); }
+
+.cover__name {
+  margin-top: 0.4rem;
+  font-size: clamp(5.5rem, 17vw, 10.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 72;
+}
+.cover__name a { text-decoration: none; }
+.cover__name span,
+.colophon__name span { margin-left: 0.01em; }
 
 .cover__kicker,
 .chapter__kicker,
 .hour__place {
   font-style: italic;
-  font-size: 1.1rem;
   color: var(--ink-2);
 }
+.cover__kicker { margin-top: 0.9rem; font-size: 1.3rem; }
 
 .cover__title {
-  margin-top: 1rem;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(3.1rem, 7.4vw, 6.4rem);
-  line-height: 0.98;
-  letter-spacing: -0.012em;
+  max-width: 24ch;
+  margin: 0.9rem auto 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .cover__standfirst {
-  max-width: 32rem;
-  margin-top: 1.7rem;
-  font-size: 1.22rem;
-  line-height: 1.58;
+  max-width: var(--column);
+  margin: 0.8rem auto 0;
+  font-style: italic;
   color: var(--ink-2);
 }
 
 .cover__cta {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 1.2rem;
-  margin-top: 2.2rem;
+  gap: 1rem;
+  margin-top: 1.6rem;
 }
+.cover__fine { font-style: italic; color: var(--ink-2); }
+.js-glass .cover__cta { display: none; }
 
-.cover__fine { font-style: italic; color: var(--ink-3); }
+/* the hours: the app's hourly row, with its own sky under each */
+.hours {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 0.5rem;
+  justify-items: center;
+  margin: clamp(2.5rem, 6vw, 4rem) auto 0;
+  padding: 1.1rem 0 0;
+  border-top: 1px solid var(--hairline);
+  list-style: none;
+  font-size: 0.86rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-2);
+}
+.hours li { display: grid; gap: 0.7rem; justify-items: center; }
+.hours img { width: 2.4rem; border-radius: 50%; }
 
-.cover__phone {
-  justify-self: center;
-  width: min(100%, 330px);
+.reel {
+  width: min(100%, 21rem);
+  margin: clamp(3rem, 8vw, 5rem) auto 0;
   filter: var(--device-shadow);
+}
+/* the reel is cut to the phone's own outline, buttons and all */
+.reel video {
+  width: 100%;
+  -webkit-mask: url(/assets/img/haze/v4/demo-mask.png) center / 100% 100% no-repeat;
+  mask: url(/assets/img/haze/v4/demo-mask.png) center / 100% 100% no-repeat;
 }
 
 .cover__scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 1.4rem;
-  transform: translateX(-50%);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
   font-style: italic;
-  font-size: 0.98rem;
   color: var(--ink-3);
-  white-space: nowrap;
 }
 
-/* ---------- The hours ---------- */
+/* ---------- The hours: a card each, under a label and a hairline ---------- */
 
-.hour {
-  max-width: var(--page);
-  margin: 0 auto;
-  padding: clamp(4.5rem, 12vh, 8rem) var(--gutter) clamp(3rem, 8vh, 5rem);
-}
-
-/* The hour is the headline, oversized like the app's numeral, set on a rule. */
-.hour__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-bottom: 0.8rem;
-  margin-bottom: clamp(2.2rem, 5vw, 3.6rem);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.hour__time {
-  font-family: var(--display);
-  font-size: clamp(5rem, 13.5vw, 11.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.015em;
-}
-
-.hour__time small {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 0.17em;
-  letter-spacing: 0;
-  margin-left: 0.25em;
-  color: var(--ink-2);
-}
-
-.hour__place { text-align: right; }
-
-.hour__text h2,
-.chapter h2 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.008em;
-}
-
-.hour__text h3 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
-  line-height: 1.06;
-}
-
-.hour__text p {
-  margin-top: 1rem;
-  font-size: 1.14rem;
-  line-height: 1.64;
-  color: var(--ink-2);
-}
-
-.hour__text h2 + p,
-.hour__text h3 + p { margin-top: 1.1rem; }
-
-.hour__aside {
-  padding-top: 1rem;
-  border-top: 1px solid var(--hairline);
-  font-style: italic;
-}
-
-.hour__body {
-  display: grid;
-  gap: clamp(2rem, 6vw, 5.5rem);
-  align-items: center;
-}
-
-.hour__body--phone { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-
-.hour__body--two-phones {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.55fr) minmax(0, 0.55fr);
-  gap: clamp(1.4rem, 3.5vw, 3rem);
-}
-
-.hour__body--watch { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
-
-.hour__text--lead { max-width: 46rem; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
-
-.hour__pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-  margin-top: clamp(3.5rem, 9vw, 6.5rem);
-}
-
-.hour__pair--flip { grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr); }
-
-/* Devices, in their frames. */
-.phone,
-.window,
-.watches img { filter: var(--device-shadow); }
-
-.phone { justify-self: center; width: min(100%, 360px); }
-
-.phone--raised { transform: translateY(-2.4rem); }
-
-.window--mac { margin: 0 calc(var(--gutter) * -0.5); }
-
-.watches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.6rem, 2vw, 1.6rem);
-  align-items: end;
-}
-
-.watches img:nth-child(2) { transform: translateY(-1.6rem); }
-
-/* ---------- Chapters after the day ---------- */
-
+.hour,
 .record,
 .index {
   max-width: var(--page);
   margin: 0 auto;
-  padding: clamp(4rem, 10vh, 6.5rem) var(--gutter) clamp(2rem, 6vh, 3.5rem);
+  padding: clamp(4rem, 10vw, 7rem) var(--gutter) 0;
 }
 
+.hour__head,
 .chapter {
-  padding-bottom: 1.2rem;
-  margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.7rem;
+  margin-bottom: clamp(2.2rem, 6vw, 3.6rem);
   border-bottom: 1px solid var(--hairline);
+  font-size: 1rem;
+  text-align: left;
 }
+.hour__time { color: var(--ink); }
 
-.chapter h2 { margin-top: 0.5rem; max-width: 40rem; }
-
-/* The record: a ledger, the claim on the left and the evidence beside it. */
-.ledger { margin: 0; }
-
-.ledger__row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
-  gap: clamp(1rem, 4vw, 3.5rem);
-  padding: 1.25rem 0 1.35rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.ledger dt {
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
-  line-height: 1.12;
-}
-
-.ledger dd {
-  margin: 0;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-/* The index: numbered like a magazine's contents. */
-.index__list {
-  list-style: none;
-  counter-reset: entry;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(1.8rem, 4vw, 3.5rem);
-}
-
-.index__list li {
-  counter-increment: entry;
-  position: relative;
-  padding: 1.05rem 0 1.15rem 2.6rem;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.index__list li::before {
-  content: counter(entry, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 0.95rem;
-  font-family: var(--display);
-  font-size: 1.35rem;
-  line-height: 1;
-  color: var(--ink-3);
-}
-
-.index__list h3 {
-  font-size: 1.14rem;
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.index__list p {
-  margin-top: 0.2rem;
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-/* ---------- Colophon ---------- */
-
-.colophon {
-  max-width: 640px;
+.hour__text {
+  max-width: var(--column);
   margin: 0 auto;
-  padding: clamp(5rem, 12vh, 8rem) 1.25rem clamp(4rem, 10vh, 6rem);
-  text-align: center;
 }
-
-.colophon__name {
-  font-family: var(--display);
-  font-size: clamp(6rem, 18vw, 10rem);
-  line-height: 0.9;
+.hour__text h2,
+.chapter h2 {
+  font-size: clamp(1.9rem, 4.6vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.15;
   letter-spacing: -0.01em;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 72;
+  text-wrap: balance;
 }
+.hour__text h3 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.hour__text p { margin-top: 0.9rem; color: var(--ink-2); }
+.hour__aside { font-style: italic; color: var(--ink-3) !important; }
 
-.colophon__line {
-  margin: 1.4rem 0 2rem;
-  font-size: 1.22rem;
+.hour__body { display: grid; gap: clamp(2rem, 5vw, 3rem); justify-items: center; }
+.hour__body > .hour__text { order: -1; }
+
+.hour__body--two-phones {
+  grid-template-columns: repeat(2, minmax(0, 17rem));
+  justify-content: center;
+}
+.hour__body--two-phones > .hour__text { grid-column: 1 / -1; }
+
+.hour__text--lead { margin-bottom: clamp(2rem, 5vw, 3rem); }
+
+.hour__pair {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 2.4rem);
+  justify-items: center;
+  margin-top: clamp(3.5rem, 9vw, 6rem);
+}
+.hour__pair > .hour__text { order: -1; }
+
+.phone { width: min(100%, 19rem); filter: var(--device-shadow); }
+.window { width: 100%; filter: var(--device-shadow); }
+.window--ipad,
+.window--duo { max-width: 40rem; }
+
+.watches {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.6rem, 2.5vw, 1.6rem);
+  filter: var(--device-shadow);
+}
+.watches img { width: min(30%, 11rem); }
+
+/* the new screenshots: bare screens, rounded like the screen they are */
+.shots {
+  display: grid;
+  gap: clamp(1.8rem, 4vw, 2.6rem) clamp(0.8rem, 2.4vw, 1.6rem);
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+.shots--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shots--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.shot { display: grid; grid-template-rows: 1fr auto; }
+.shot img { align-self: end; width: 100%; border-radius: 14px; }
+.shot--page img { border-radius: 9% / 4.2%; }
+.shot figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
   font-style: italic;
   color: var(--ink-2);
 }
 
-.colophon__fine {
-  margin-top: 1rem;
-  font-size: 0.98rem;
-  color: var(--ink-3);
+/* ---------- The record ---------- */
+
+.chapter { display: block; text-align: center; border-bottom: 0; padding-bottom: 0; }
+.chapter__kicker {
+  padding-bottom: 0.7rem;
+  margin-bottom: clamp(2.2rem, 6vw, 3.6rem);
+  border-bottom: 1px solid var(--hairline);
+  font-style: normal;
+  color: var(--ink);
+  text-align: left;
 }
 
-/* ---------- Footer ---------- */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 4vw, 2.6rem) clamp(1.5rem, 4vw, 3rem);
+  margin: 0 auto;
+}
+.ledger dt { font-size: 1.25rem; }
+.ledger dd { margin: 0.4rem 0 0; color: var(--ink-2); }
+
+/* ---------- The index ---------- */
+
+.index__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+.index__list li {
+  padding: 1.3rem 1rem 1.4rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.index__list h3 { font-size: 1.2rem; font-weight: 400; }
+.index__list p { margin-top: 0.3rem; font-size: 0.96rem; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- Colophon and foot ---------- */
+
+.colophon {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vw, 8rem) var(--gutter) clamp(3rem, 8vw, 5rem);
+}
+.colophon__name {
+  font-size: clamp(4rem, 12vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.colophon__line { margin: 1rem 0 1.6rem; font-style: italic; color: var(--ink-2); }
+.colophon__fine { margin-top: 1rem; font-size: 0.95rem; color: var(--ink-3); }
 
 .foot {
   max-width: var(--page);
   margin: 0 auto;
-  padding: 2.4rem var(--gutter) 3rem;
+  padding: 1.6rem var(--gutter) 7rem;
   border-top: 1px solid var(--hairline);
-  color: var(--ink-2);
   font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.foot__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-bottom: 1.1rem; }
+.foot__links a { text-decoration: none; }
+.foot__links a:hover { text-decoration: underline; }
+.foot__fine { max-width: 46rem; margin: 0.6rem auto 0; font-size: 0.85rem; color: var(--ink-3); }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .hours { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 1.3rem; }
+  .shots--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ledger { grid-template-columns: 1fr; }
 }
 
-.foot__links { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-bottom: 1.1rem; }
-.foot__links a { text-decoration: none; color: var(--ink-2); }
-.foot__links a:hover { color: var(--ink); }
-.foot p { margin: 0.3rem 0; }
-.foot a { color: var(--ink-2); }
-.foot__fine { font-size: 0.85rem; color: var(--ink-3); }
-.foot__fine a { color: var(--ink-3); }
-
-/* ---------- Narrower pages ---------- */
-
-@media (max-width: 980px) {
-  .index__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 860px) {
-  .masthead { grid-template-columns: 1fr auto; }
-  .masthead__issue { display: none; }
-
-  .cover {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    text-align: center;
-  }
-  .cover__standfirst { margin-left: auto; margin-right: auto; }
-  .cover__cta { justify-content: center; }
-  .cover__phone { width: min(78%, 300px); }
-  .cover__scroll { position: static; transform: none; text-align: center; margin-top: 0.5rem; }
-
-  .hour__body--phone,
-  .hour__body--watch,
-  .hour__pair,
-  .hour__pair--flip { grid-template-columns: 1fr; }
-
-  .hour__pair--flip .window { order: -1; }
-  .hour__body--watch .watches { order: -1; }
-
-  .hour__body--two-phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hour__body--two-phones .hour__text { grid-column: 1 / -1; }
-  .phone--raised { transform: none; }
-
-  .phone { width: min(100%, 320px); }
-  .window--mac { margin: 0; }
-
-  .ledger__row { grid-template-columns: 1fr; gap: 0.4rem; }
-}
-
-@media (max-width: 600px) {
-  .masthead__nav { gap: 1rem; font-size: 0.9rem; }
-  .masthead__nav a:last-child { display: none; }
+@media (max-width: 480px) {
+  .shots--two { grid-template-columns: 1fr; }
   .index__list { grid-template-columns: 1fr; }
-  .hour__head { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
-  .hour__place { text-align: left; }
+  .glass a { padding: 0 0.95rem; }
 }

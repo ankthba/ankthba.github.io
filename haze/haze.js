@@ -68,9 +68,21 @@
     }
   }
 
+  // The reel plays while it is on screen, and not at all with Reduce Motion.
+  function reel() {
+    var video = document.querySelector('.reel video');
+    if (!video) return;
+    if (reduce.matches || !('IntersectionObserver' in window)) { video.controls = true; return; }
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () { video.controls = true; }); }
+      else video.pause();
+    }, { threshold: 0.25 }).observe(video);
+  }
+
   function start() {
     sections = Array.prototype.slice.call(document.querySelectorAll('[data-sky]'));
     if (!sections.length) return;
+    reel();
     update();
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);

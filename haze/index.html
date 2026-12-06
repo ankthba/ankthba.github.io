@@ -26,10 +26,10 @@
 
   <link rel="preload" href="/assets/fonts/lagunita/Lagunita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/lagunita/lagunita.css">
-  <link rel="stylesheet" href="/haze/haze.css">
+  <link rel="stylesheet" href="/haze/haze.css?v=7">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/assets/img/haze-icon.png">
-  <script src="/haze/haze.js" defer></script>
+  <script src="/haze/haze.js?v=5" defer></script>
 
   <script type="application/ld+json">
   {
@@ -48,36 +48,35 @@
   }
   </script>
 </head>
-<body>
+<body data-theme="dark">
 
-  <!-- The page's own sky: it moves from night through the day as you read. -->
+  <!-- One sky for the whole page, moved through the day by haze.js. -->
   <div class="sky" aria-hidden="true"></div>
 
-  <header class="masthead">
-    <a class="masthead__name" href="/haze/">haze<span>°</span></a>
-    <p class="masthead__issue">Version 3.0, October 2026</p>
-    <nav class="masthead__nav">
-      <a href="/haze/support/">Support</a>
-      <a href="/haze/privacy/">Privacy</a>
-      <a href="https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735" target="_blank" rel="noopener">App Store</a>
+  <header class="top">
+    <div class="glass glass--round" data-glass><a href="#inside" aria-label="Everything inside"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11"/><circle cx="4.5" cy="7" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="17" r=".6"/></svg></a></div>
+    <nav class="top__nav">
+      <div class="glass" data-glass><a href="/haze/support/">Support</a></div>
+      <div class="glass" data-glass><a href="/haze/privacy/">Privacy</a></div>
     </nav>
   </header>
 
   <main>
 
-    <!-- ===== Cover ===== -->
+    <!-- ===== Cover: the app's own page ===== -->
     <section class="cover" data-sky="night">
-      <div class="cover__text">
-        <p class="cover__kicker">A weather app, set like a magazine</p>
-        <h1 class="cover__title">Beautiful, accurate weather, on every screen you own.</h1>
-        <p class="cover__standfirst">Big serif numerals, a sky that keeps the hour, and forecasts checked against real weather stations. Now for iPhone, iPad, Mac and Apple Watch. No ads, no accounts.</p>
-        <div class="cover__cta">
-          <a class="btn" href="https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735" target="_blank" rel="noopener">Download on the App&nbsp;Store</a>
-          <span class="cover__fine">Free</span>
-        </div>
+      <p class="cover__date">Version 3.0, October 2026</p>
+      <p class="cover__name"><a href="/haze/">haze<span>°</span></a></p>
+      <p class="cover__kicker">A weather app, set like a magazine</p>
+      <h1 class="cover__title">Beautiful, accurate weather, on every screen you own.</h1>
+      <p class="cover__standfirst">Big serif numerals, a sky that keeps the hour, and forecasts checked against real weather stations. Now for iPhone, iPad, Mac and Apple Watch. No ads, no accounts.</p>
+      <div class="cover__cta">
+        <a class="btn" href="https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735" target="_blank" rel="noopener">Download on the App&nbsp;Store</a>
+        <span class="cover__fine">Free</span>
       </div>
-      <figure class="cover__phone">
-        <img src="/assets/img/haze/v3/framed-phone-night.webp" alt="Haze on iPhone at night in Sydney: 57 degrees under a clear sky" width="720" height="1470">
+      <ol class="hours" aria-label="The sky through one partly cloudy day"><li><span>&minus;35 min</span><img src="/assets/img/haze/v4/sky/35-min-before-sunrise.webp" alt="The sky in Haze, partly cloudy, 35 min before sunrise" width="200" height="200"></li><li><span>Sunrise</span><img src="/assets/img/haze/v4/sky/sunrise.webp" alt="The sky in Haze, partly cloudy, sunrise" width="200" height="200"></li><li><span>+80 min</span><img src="/assets/img/haze/v4/sky/80-min-after-sunrise.webp" alt="The sky in Haze, partly cloudy, 80 min after sunrise" width="200" height="200"></li><li><span>Midday</span><img src="/assets/img/haze/v4/sky/midday.webp" alt="The sky in Haze, partly cloudy, midday" width="200" height="200"></li><li><span>&minus;110 min</span><img src="/assets/img/haze/v4/sky/110-min-before-sunset.webp" alt="The sky in Haze, partly cloudy, 110 min before sunset" width="200" height="200"></li><li><span>&minus;28 min</span><img src="/assets/img/haze/v4/sky/28-min-before-sunset.webp" alt="The sky in Haze, partly cloudy, 28 min before sunset" width="200" height="200"></li><li><span>Sunset</span><img src="/assets/img/haze/v4/sky/sunset.webp" alt="The sky in Haze, partly cloudy, sunset" width="200" height="200"></li><li><span>+22 min</span><img src="/assets/img/haze/v4/sky/22-min-after-sunset.webp" alt="The sky in Haze, partly cloudy, 22 min after sunset" width="200" height="200"></li><li><span>+55 min</span><img src="/assets/img/haze/v4/sky/55-min-after-sunset.webp" alt="The sky in Haze, partly cloudy, 55 min after sunset" width="200" height="200"></li><li><span>Night</span><img src="/assets/img/haze/v4/sky/night.webp" alt="The sky in Haze, partly cloudy, night" width="200" height="200"></li></ol>
+      <figure class="reel">
+        <video src="/assets/media/haze/demo.mp4?v=2" poster="/assets/img/haze/v4/demo-poster.webp" width="828" height="1706" muted loop playsinline preload="none" aria-label="Haze on iPhone, moving through Honolulu, San Francisco, Denver, S&atilde;o Paulo, Montreal, Juneau and Bangkok"></video>
       </figure>
       <p class="cover__scroll">Read on, and the day breaks.</p>
     </section>
@@ -174,6 +173,54 @@
       </div>
     </section>
 
+    <!-- ===== Weather ===== -->
+    <section class="hour" data-sky="night" aria-labelledby="weather-title">
+      <header class="hour__head">
+        <p class="hour__time">Weather</p>
+        <p class="hour__place">Denver, 34°</p>
+      </header>
+      <div class="hour__text hour__text--lead">
+        <h2 id="weather-title">Weather that reaches the controls</h2>
+        <p>Snow settles on the glass in uneven drifts, with a cap on each round button, until a drift breaks loose and lands on the bar below. Rain beads on the glass and drips from under it, hailstones come to rest on top of it, and the rain nearest the screen is lit in step with the lightning.</p>
+      </div>
+      <div class="shots shots--two">
+        <figure class="shot ">
+          <img src="/assets/img/haze/design/snow-drift.webp" alt="Snow lying in uneven drifts along the top of an advisory banner and the sun bar in Haze, with a small cap on each round button" width="1206" height="630" loading="lazy">
+          <figcaption>Snow, settled on the controls.</figcaption>
+        </figure>
+        <figure class="shot ">
+          <img src="/assets/img/haze/design/snow-slide.webp" alt="Two frames: a drift on the advisory banner breaking into loose snow, and the snow landing on the bar at the bottom of the page" width="1400" height="732" loading="lazy">
+          <figcaption>A drift breaking loose, then landing on the bar.</figcaption>
+        </figure>
+        <figure class="shot ">
+          <img src="/assets/img/haze/design/rain-drips.webp" alt="Rain in Denver: drops hang under the advisory banner and the sun bar and fall from them" width="1206" height="880" loading="lazy">
+          <figcaption>Rain, dripping from under the glass.</figcaption>
+        </figure>
+        <figure class="shot ">
+          <img src="/assets/img/haze/design/hail-resting.webp" alt="Hailstones resting along the tops of the buttons, the advisory banner and the sun bar" width="1206" height="880" loading="lazy">
+          <figcaption>Hail, at rest on top of it.</figcaption>
+        </figure>
+      </div>
+      <div class="shots shots--four">
+        <figure class="shot shot--page">
+          <img src="/assets/img/haze/design/page-snow-denver.webp" alt="Haze in Denver: 34 degrees and light snow, with snow on the controls" width="804" height="1748" loading="lazy">
+          <figcaption>Denver, in light snow.</figcaption>
+        </figure>
+        <figure class="shot shot--page">
+          <img src="/assets/img/haze/design/page-drizzle-sao-paulo.webp" alt="Haze in S&atilde;o Paulo at night: 63 degrees and light drizzle" width="804" height="1748" loading="lazy">
+          <figcaption>S&atilde;o Paulo at night, in drizzle.</figcaption>
+        </figure>
+        <figure class="shot shot--page">
+          <img src="/assets/img/haze/design/page-fog-juneau.webp" alt="Haze in Juneau with pale fog across the page" width="598" height="1300" loading="lazy">
+          <figcaption>Juneau, with fog in front of the page.</figcaption>
+        </figure>
+        <figure class="shot shot--page">
+          <img src="/assets/img/haze/design/advisory-sheet.webp" alt="A Winter Weather Advisory in Haze, set out under the headings What, Where, When and Impacts, with a What to do box" width="804" height="1748" loading="lazy">
+          <figcaption>An advisory, reflowed into What, Where, When and Impacts.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ===== The record ===== -->
     <section class="record" data-sky="night" aria-labelledby="record-title">
       <header class="chapter">
@@ -201,7 +248,7 @@
     </section>
 
     <!-- ===== The index ===== -->
-    <section class="index" data-sky="night" aria-labelledby="index-title">
+    <section class="index" id="inside" data-sky="night" aria-labelledby="index-title">
       <header class="chapter">
         <p class="chapter__kicker">The index</p>
         <h2 id="index-title">Everything inside</h2>
@@ -249,5 +296,8 @@
     <p class="foot__fine">Weather data by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, calibrated in the US against the National Blend of Models. Radar imagery from the Iowa Environmental Mesonet and RainViewer. Alerts and station observations from the National Weather Service. &copy; 2026 Aniketh Bandlamudi.</p>
   </footer>
 
+  <div class="bar glass" data-glass="regular"><a href="https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735" target="_blank" rel="noopener"><strong>Download on the App&nbsp;Store</strong><em>Free</em></a></div>
+
+  <script src="/haze/glass.js" defer></script>
 </body>
 </html>

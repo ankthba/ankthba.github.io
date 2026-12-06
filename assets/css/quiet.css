@@ -1190,3 +1190,26 @@ html.quiet .page--home .index[aria-label="Lately"] .index__name {
     margin-top: 0;
   }
 }
+
+/* below the wide frame, an entry's facts stack: the label on a line of
+   its own above what it names (spaced capitals don't fit the narrow
+   label column a phone has room for) */
+@media not (min-width: 72rem) {
+  html.quiet .project-item .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 1rem;
+  }
+
+  html.quiet .project-item .facts dt {
+    margin-top: 1.1rem;
+  }
+
+  html.quiet .project-item .facts dt:first-child {
+    margin-top: 0;
+  }
+
+  html.quiet .project-item .facts dd {
+    margin-top: 0.3rem;
+  }
+}

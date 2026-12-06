@@ -1110,8 +1110,83 @@ html.quiet .page--home .about__text p:first-child + p {
   html.quiet .page {
     padding-top: 4.5rem;
   }
+}
 
+/* ---------- Layouts (2026-12-06) ----------
+   The inner pages on the home page's grid: instead of three columns of
+   cards of uneven heights, each entry is one row across the frame, its
+   name on the left where the home page has mine, its text down the
+   same reading column as the home page's. One grid, every page. */
+
+/* home: what's lately, the label on a line of its own above the title */
+html.quiet .page--home .index[aria-label="Lately"] .index__row {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html.quiet .page--home .index[aria-label="Lately"] li + li {
+  margin-top: 1.1rem;
+}
+
+html.quiet .page--home .index[aria-label="Lately"] .index__name {
+  display: block;
+  margin: 0 0 0.3rem;
+}
+
+@media (min-width: 72rem) {
   html.quiet .projects__list {
-    row-gap: 4rem;
+    display: block;
+  }
+
+  html.quiet .project-item {
+    display: grid;
+    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+    column-gap: var(--qu-gutter);
+    align-items: start;
+    padding: 1.75rem 0 3.5rem;
+  }
+
+  html.quiet .project-item > * {
+    grid-column: 2;
+  }
+
+  /* the name and what it was, held at the top of the row on the left */
+  html.quiet .project-item > .project-item__header {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 2.5rem;
+    max-width: 26rem;
+    margin: 0;
+  }
+
+  html.quiet.pencil .project-item__title {
+    margin-bottom: 0.45rem;
+    font-size: 1.6rem;
+    font-weight: 420;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  html.quiet .project-item > .project-item__description:first-of-type {
+    margin-top: 0.3rem;
+  }
+
+  html.quiet .project-item > :is(.project-item__links, .project-item__link) {
+    margin-top: 1rem;
+  }
+
+  /* facts inside an entry: the label beside what it names again, now
+     that the column has the room */
+  html.quiet .project-item .facts {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    margin-top: 0.3rem;
+    align-items: baseline;
+  }
+
+  html.quiet .project-item .facts dt,
+  html.quiet .project-item .facts dt:first-child {
+    margin-top: 0;
   }
 }

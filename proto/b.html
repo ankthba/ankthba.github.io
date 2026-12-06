@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · Plate</title><link rel="stylesheet" href="base.css"><style>
+.hero{position:relative;height:100svh;overflow:hidden;background:#1b1a18}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:fade 2.2s ease both, zoom 9s var(--ease) both}
+@keyframes zoom{from{transform:scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 65%,rgba(0,0,0,.38))}
+.hero header,.hero .foot{position:absolute;left:clamp(1.5rem,4vw,4rem);right:clamp(1.5rem,4vw,4rem);z-index:1;color:#f4f1ea;display:flex;justify-content:space-between}
+.hero header{top:2rem}
+.hero .foot{bottom:2.25rem;align-items:end}
+.hero .name{font-size:clamp(2.4rem,5.6vw,5.4rem);font-weight:340;letter-spacing:-.025em;line-height:.95}
+.hero .cap{opacity:.8}
+main{padding:clamp(6rem,16vh,11rem) clamp(1.5rem,4vw,4rem) 0;display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.lede{font-size:clamp(1.35rem,2vw,1.85rem);font-weight:360;line-height:1.35;max-width:32rem}
+.lede em{font-style:italic}
+.label{color:var(--soft);margin-bottom:1.5rem}
+footer{display:flex;justify-content:space-between;padding:7rem clamp(1.5rem,4vw,4rem) 2.5rem;color:var(--soft)}
+@media(max-width:48rem){.hero header span+span,.hero .cap{display:none}main{grid-template-columns:1fr}.idx .d{display:none}.idx a{grid-template-columns:2.2rem 1fr}}
+</style></head><body>
+<section class="hero"><img src="/assets/photos/landscape26.webp" alt="Figure in a red poncho walking on a black sand beach">
+<header class="caps rise" style="animation-delay:.6s"><span>Aniketh Bandlamudi</span><span>Work &nbsp; Projects &nbsp; Research &nbsp; Photographs &nbsp; Contact</span></header>
+<div class="foot rise" style="animation-delay:.9s"><div class="name">Aniketh<br>Bandlamudi</div><div class="caps cap">Photograph by the author</div></div></section>
+<main><div><p class="label caps">About</p><p class="lede">Building <em>Pragmatic</em>, the system of record for AI&nbsp;agents. Leading <em>OCRadar</em>, catching oral cancer early. Studying computer science, applied math and philosophy at the University of&nbsp;Virginia.</p></div><div><p class="label caps">Index</p><ul class="idx">
+<li><a href="/work/"><span class="n caps">01</span><span class="t">Work</span><span class="d">Pragmatic, OCRadar, Alarm.com</span></a></li>
+<li><a href="/projects/"><span class="n caps">02</span><span class="t">Projects</span><span class="d">Things I&rsquo;ve designed and built</span></a></li>
+<li><a href="/research/"><span class="n caps">03</span><span class="t">Research</span><span class="d">Fly memory, AI agents, oral cancer</span></a></li>
+<li><a href="/design/"><span class="n caps">04</span><span class="t">Design</span><span class="d">Lagunita, a typeface</span></a></li>
+<li><a href="/photos/"><span class="n caps">05</span><span class="t">Photographs</span><span class="d">Aviation and landscape</span></a></li>
+<li><a href="/writing/"><span class="n caps">06</span><span class="t">Writing</span><span class="d">Essays</span></a></li>
+<li><a href="/contact/"><span class="n caps">07</span><span class="t">Contact</span><span class="d">me@aniketh.net</span></a></li>
+</ul></div></main>
+<footer class="caps"><span>&copy; 2026</span><span>LinkedIn &nbsp;&nbsp; GitHub &nbsp;&nbsp; Instagram &nbsp;&nbsp; Substack</span></footer>
+</body></html>

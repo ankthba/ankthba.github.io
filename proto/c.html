@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Split</title><link rel="stylesheet" href="base.css"><style>
+:root{--bg:#0f0e0c;--ink:#ece7dd;--text:#c9c2b5;--mid:#968f83;--soft:#777065;--rule:#2a2823}
+body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100svh}
+.plate{position:sticky;top:0;height:100svh;padding:clamp(1rem,2vw,1.75rem);}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;animation:fade 2s ease both;filter:saturate(.9)}
+.col{padding:clamp(2rem,6vh,4rem) clamp(2rem,5vw,6rem) 2.5rem clamp(1.5rem,3vw,3rem);display:flex;flex-direction:column;min-height:100svh}
+.top{display:flex;justify-content:space-between;color:var(--mid)}
+h1{font-size:clamp(2.8rem,5vw,5rem);font-weight:330;letter-spacing:-.028em;line-height:.95;margin:auto 0 2.25rem -.04em;padding-top:5rem}
+.lede{font-size:clamp(1.2rem,1.55vw,1.5rem);font-weight:360;line-height:1.42;color:var(--text);max-width:30rem;margin-bottom:4.5rem}
+.lede em{font-style:italic;color:var(--ink)}
+.idx .t{font-size:clamp(1.35rem,1.9vw,1.75rem)}
+.idx a{padding:.95rem 0}
+footer{display:flex;justify-content:space-between;color:var(--soft);margin-top:3.5rem}
+@media(max-width:48rem){body{grid-template-columns:1fr}.plate{position:relative;height:62svh}.idx .d{display:none}.idx a{grid-template-columns:2.2rem 1fr}}
+</style></head><body>
+<div class="plate"><img src="/assets/photos/landscape27.webp" alt="Black and white sea stack rising from a grey sea"></div>
+<div class="col"><div class="top caps rise"><span>Aniketh Bandlamudi</span><span>Index</span></div>
+<h1 class="rise" style="animation-delay:.15s">Aniketh<br>Bandlamudi</h1>
+<p class="lede rise" style="animation-delay:.3s">Building <em>Pragmatic</em>, the system of record for AI&nbsp;agents. Leading <em>OCRadar</em>, catching oral cancer early. Studying computer science, applied math and philosophy at the University of&nbsp;Virginia.</p>
+<div class="rise" style="animation-delay:.45s"><ul class="idx">
+<li><a href="/work/"><span class="n caps">01</span><span class="t">Work</span><span class="d">Pragmatic, OCRadar, Alarm.com</span></a></li>
+<li><a href="/projects/"><span class="n caps">02</span><span class="t">Projects</span><span class="d">Things I&rsquo;ve designed and built</span></a></li>
+<li><a href="/research/"><span class="n caps">03</span><span class="t">Research</span><span class="d">Fly memory, AI agents, oral cancer</span></a></li>
+<li><a href="/design/"><span class="n caps">04</span><span class="t">Design</span><span class="d">Lagunita, a typeface</span></a></li>
+<li><a href="/photos/"><span class="n caps">05</span><span class="t">Photographs</span><span class="d">Aviation and landscape</span></a></li>
+<li><a href="/writing/"><span class="n caps">06</span><span class="t">Writing</span><span class="d">Essays</span></a></li>
+<li><a href="/contact/"><span class="n caps">07</span><span class="t">Contact</span><span class="d">me@aniketh.net</span></a></li>
+</ul></div>
+<footer class="caps"><span>&copy; 2026</span><span>LinkedIn &nbsp; GitHub &nbsp; Instagram</span></footer></div>
+</body></html>

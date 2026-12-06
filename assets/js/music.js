@@ -335,7 +335,7 @@
   function playsOf(r) {
     var key = r.from + '/' + r.to;
     var today = dayOf(new Date());
-    if (everyPlay[key] && r.to !== today) return everyPlay[key];
+    if (everyPlay[key] && !openDay(r.to)) return everyPlay[key];
     var days = [];
     for (var d = r.from; d <= r.to; d = shiftDay(d, 1)) days.push(d);
     everyPlay[key] = Promise.all(days.map(function (day) {
@@ -345,13 +345,11 @@
         .then(function (list) { return (dayFiles[day] = list); })
         .catch(function () { return []; });
     })).then(function (lists) {
-      var all = [].concat.apply([], lists);
-      if (r.to === today) {
-        var file = dayFiles[today] || [];
-        var last = file.length ? Date.parse(file[file.length - 1].played_at) : 0;
-        all = all.concat(todaysPlays().filter(function (p) { return Date.parse(p.played_at) > last; }));
-      }
-      return all;
+      return [].concat.apply([], lists.map(function (list, i) {
+        if (!openDay(days[i])) return list;
+        var last = list.length ? Date.parse(list[list.length - 1].played_at) : 0;
+        return list.concat(playsOn(days[i]).filter(function (p) { return Date.parse(p.played_at) > last; }));
+      }));
     });
     return everyPlay[key];
   }
@@ -990,9 +988,18 @@
 
   /* Today's plays as the page knows them, oldest first: the file's, and
      any the live answers have brought since, less the song playing now. */
-  function todaysPlays() {
-    var today = dayOf(new Date());
-    return merged([]).filter(function (p) { return dayOf(new Date(p.played_at)) === today; }).reverse();
+  function playsOn(day) {
+    return merged([]).filter(function (p) { return dayOf(new Date(p.played_at)) === day; }).reverse();
+  }
+  function todaysPlays() { return playsOn(dayOf(new Date())); }
+
+  /* A day is open while the file may not have all of it: today, and any
+     day from the file's last play on. The Action can run hours late, so
+     after midnight that is yesterday too, and its evening is filled in
+     from the page's own plays like today's. */
+  function openDay(day) {
+    var last = data && newest(data);
+    return day === dayOf(new Date()) || (!!last && day >= dayOf(new Date(last)));
   }
 
   /* The file sums today up to its last play, and any the page has had
@@ -1048,7 +1055,8 @@
       minutes: Math.round(from.minutes + ms / 60000),
       tracks: from.tracks + extras.filter(firstHeard(song)).length,
       artists: from.artists + extras.filter(firstHeard(artist)).length,
-      top: top
+      /* Counted again only with the whole day in hand. */
+      top: info && info.top && earlier.length < info.plays ? info.top : top
     });
   }
 
@@ -1127,8 +1135,8 @@
       var box = $('[data-cal-day]');
       box.textContent = '';
       var info = days()[picked];
-      if (picked === today) {
-        var plays = todaysPlays();
+      if (openDay(picked)) {
+        var plays = playsOn(picked);
         info = liveDay(info, plays);
         sign = signOf(plays);
       }
@@ -1194,7 +1202,7 @@
         body.appendChild(el('p', 'day__line', 'Loading…'));
         fetch(base + 'days/' + day + '.json', { cache: 'no-cache' })
           /* Today has no file until the Action has logged a play from it. */
-          .then(function (r) { return r.ok ? r.json() : r.status === 404 && day === today ? [] : Promise.reject(r.status); })
+          .then(function (r) { return r.ok ? r.json() : r.status === 404 && openDay(day) ? [] : Promise.reject(r.status); })
           .then(function (plays) { fill(dayFiles[day] = plays); })
           .catch(function () {
             body.textContent = '';
@@ -1203,9 +1211,9 @@
       }
       function fill(plays) {
         loaded = true;
-        if (day === today) {
+        if (openDay(day)) {
           var last = plays.length ? Date.parse(plays[plays.length - 1].played_at) : 0;
-          plays = plays.concat(todaysPlays().filter(function (p) { return Date.parse(p.played_at) > last; }));
+          plays = plays.concat(playsOn(day).filter(function (p) { return Date.parse(p.played_at) > last; }));
         }
         body.textContent = '';
         body.appendChild(el('p', 'day__span', '12 AM to 11:59 PM · ' + plural(plays.length, 'play', 'plays')));
@@ -1229,7 +1237,7 @@
       /* At each live answer, today's panel again, if today is the day
          picked and its plays have changed. */
       live: function () {
-        if (picked === today && signOf(todaysPlays()) !== sign) panel();
+        if (openDay(picked) && signOf(playsOn(picked)) !== sign) panel();
       }
     };
   }

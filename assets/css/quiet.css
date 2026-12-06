@@ -32,16 +32,16 @@
 
 :root:root:root.quiet {
   color-scheme: light dark;
-  --qu-ink: #191918;
-  --qu-text: #3a3a38;
-  --qu-mid: #6b6b68;
-  --qu-soft: #8f8f8b;
-  --qu-bg: #fafaf9;
-  --qu-hover: #f1f1ee;
-  --qu-line: #c9c9c5;
-  --qu-rule: #e7e7e3;
-  --qu-rule-hover: #d6d6d2;
-  --qu-scrim: rgba(250, 250, 249, 0.94);
+  --qu-ink: #171513;
+  --qu-text: #36332f;
+  --qu-mid: #67625b;
+  --qu-soft: #89837a;
+  --qu-bg: #f6f4ef;
+  --qu-hover: #eeebe4;
+  --qu-line: #c6c0b6;
+  --qu-rule: #e3dfd6;
+  --qu-rule-hover: #d2cdc3;
+  --qu-scrim: rgba(246, 244, 239, 0.94);
   --qu-cardinal: #8c1515;
   --qu-col: 38.5rem;          /* about 75 characters a line */
   --qu-font: "Lagunita", "Iowan Old Style", Georgia, serif;
@@ -76,16 +76,16 @@
 /* Dark: the same ladder on a near-black ground */
 @media (prefers-color-scheme: dark) {
   :root:root:root.quiet:not([data-theme="light"]) {
-    --qu-ink: #e9e8e4;
-    --qu-text: #c3c2bd;
-    --qu-mid: #908f8a;
-    --qu-soft: #74736f;
-    --qu-bg: #111110;
-    --qu-hover: #1c1c1a;
-    --qu-line: #4b4a47;
-    --qu-rule: #262624;
-    --qu-rule-hover: #383836;
-    --qu-scrim: rgba(17, 17, 16, 0.94);
+    --qu-ink: #ebe7df;
+    --qu-text: #c5c0b6;
+    --qu-mid: #928c82;
+    --qu-soft: #76716a;
+    --qu-bg: #100f0d;
+    --qu-hover: #1b1a17;
+    --qu-line: #4c4842;
+    --qu-rule: #262420;
+    --qu-rule-hover: #393631;
+    --qu-scrim: rgba(16, 15, 13, 0.94);
     --qu-cardinal: #e7838a;
     --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
@@ -94,16 +94,16 @@
 
 :root:root:root.quiet[data-theme="dark"] {
   color-scheme: dark;
-  --qu-ink: #e9e8e4;
-  --qu-text: #c3c2bd;
-  --qu-mid: #908f8a;
-  --qu-soft: #74736f;
-  --qu-bg: #111110;
-  --qu-hover: #1c1c1a;
-  --qu-line: #4b4a47;
-  --qu-rule: #262624;
-  --qu-rule-hover: #383836;
-  --qu-scrim: rgba(17, 17, 16, 0.94);
+  --qu-ink: #ebe7df;
+  --qu-text: #c5c0b6;
+  --qu-mid: #928c82;
+  --qu-soft: #76716a;
+  --qu-bg: #100f0d;
+  --qu-hover: #1b1a17;
+  --qu-line: #4c4842;
+  --qu-rule: #262420;
+  --qu-rule-hover: #393631;
+  --qu-scrim: rgba(16, 15, 13, 0.94);
   --qu-cardinal: #e7838a;
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
@@ -989,15 +989,17 @@ html.quiet[data-theme="dark"] .resume__frame {
 
 /* large names a touch lighter and closer set: a heavy serif at display
    size reads loud, a lighter one reads composed */
-html.quiet .masthead--home .masthead__name {
+/* (:root:root: the rule that sets names at 500 counts two classes in
+   its :is(), so this must outweigh it) */
+:root:root.quiet.pencil .masthead--home .masthead__name {
   font-weight: 420;
   letter-spacing: -0.02em;
 }
 
 @media (min-width: 72rem) {
-  html.quiet.pencil :is(.essay__title, .paper__name),
-  html.quiet .contact__elsewhere .reach,
-  html.quiet .contact__address {
+  :root:root.quiet.pencil :is(.essay__title, .paper__name),
+  :root:root.quiet .contact__elsewhere .reach,
+  :root:root.quiet .contact__address {
     font-weight: 420;
     letter-spacing: -0.02em;
   }
@@ -1011,15 +1013,6 @@ html.quiet :is(.page p a, .about__text a, .contact__text a, .qu-elsewhere a,
   .reach__row, .page--home .index--run .index__name) {
   transition-duration: 0.3s;
   transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* on sharp screens the rules are true hairlines, a step darker so they
-   hold the same weight on the page */
-@media (min-resolution: 2dppx) and (min-width: 72rem) {
-  html.quiet :is(.project-item, .contact__elsewhere .reach__row) {
-    border-top-width: 0.5px;
-    border-top-color: var(--qu-rule-hover);
-  }
 }
 
 /* the home page, the first time in a visit: the name, then what I do,
@@ -1043,4 +1036,82 @@ html.quiet.qu-enter .page--home > :not(.about__text) {
 
 html.quiet.qu-enter .colophon--home {
   animation: qu-settle 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+/* ---------- Finish, second pass (2026-12-06) ----------
+   "Still doesn't feel expensive": the paper warmed to an ivory (the
+   ladder above, same contrast steps), and the type given a hierarchy
+   it didn't have: labels in small spaced capitals, the first thing I
+   say set as a lede, each page opened with its name large, and more
+   room between things. */
+
+/* labels: small capitals, spaced, in the label grey */
+html.quiet :is(.section-label, .writing__heading, .qu-h),
+html.quiet .page--home .index[aria-label="Lately"] .index__name,
+html.quiet .project-item .facts dt {
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 450;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+  color: var(--qu-soft);
+}
+
+html.quiet :is(.section-label, .writing__heading, .qu-h) {
+  margin-bottom: 1.1rem;
+}
+
+html.quiet .page--home .index[aria-label="Lately"] .index__name {
+  margin-right: 0.9em;
+}
+
+/* the home page's first paragraph is the lede: larger, lighter, in ink */
+html.quiet .page--home .about__text p:first-child {
+  margin-bottom: 1.5em;
+  font-size: clamp(1.3rem, 1.05rem + 0.6vw, 1.6rem);
+  font-weight: 380;
+  line-height: 1.38;
+  letter-spacing: -0.004em;
+  color: var(--qu-ink);
+}
+
+html.quiet .page--home .about__text p:first-child + p {
+  margin-top: 0;
+}
+
+@media (min-width: 72rem) {
+  html.quiet .sheet--home {
+    padding-top: clamp(5.5rem, 16vh, 10rem);
+  }
+
+  html.quiet .page--home .about__text {
+    padding-top: 0.2rem;
+  }
+
+  /* the list pages open with their name large, as the home page opens
+     with mine */
+  html.quiet:is(.qu-work, .qu-projects, .qu-education, .qu-research,
+    .qu-press, .qu-photos, .qu-music, .qu-fragrance) .page-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin: 0 0 4rem -0.04em;
+    font-size: clamp(2.9rem, 5vw, 4.6rem);
+    font-weight: 420;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--qu-ink);
+  }
+
+  html.quiet .page {
+    padding-top: 4.5rem;
+  }
+
+  html.quiet .projects__list {
+    row-gap: 4rem;
+  }
 }

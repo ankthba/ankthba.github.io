@@ -29,7 +29,7 @@ html.qu-plate body {
 
 /* small spaced capitals, the labels' voice (html.quiet: quiet.css sets
    p, h2 and button to inherit their spacing, and must be outweighed) */
-html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button, .plate__cap,
+html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button,
   .pl-label, .pl-lately .index__name, .pl-foot) {
   font-family: var(--qu-font);
   font-size: 0.75rem;
@@ -125,12 +125,6 @@ html.quiet .plate__name {
   line-height: 0.95;
   letter-spacing: -0.025em;
   color: var(--pl-light);
-}
-
-.plate__cap {
-  margin: 0;
-  color: rgba(246, 243, 236, 0.72);
-  text-align: right;
 }
 
 /* ---------- Under the plate ----------
@@ -280,10 +274,6 @@ html.quiet .pl-foot .theme-toggle__option {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.9rem;
-  }
-
-  .plate__cap {
-    text-align: left;
   }
 }
 

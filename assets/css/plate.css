@@ -30,7 +30,7 @@ html.qu-plate body {
 /* small spaced capitals, the labels' voice (html.quiet: quiet.css sets
    p, h2 and button to inherit their spacing, and must be outweighed) */
 html.quiet :is(.plate__mark, .plate__nav a, .plate__nav button, .plate__cap,
-  .pl-label, .pl-n, .pl-lately .index__name, .pl-foot) {
+  .pl-label, .pl-lately .index__name, .pl-foot) {
   font-family: var(--qu-font);
   font-size: 0.75rem;
   font-style: normal;
@@ -133,110 +133,42 @@ html.quiet .plate__name {
   text-align: right;
 }
 
-/* ---------- Under the plate: the frame ---------- */
+/* ---------- Under the plate ----------
+   The page reads from the frame's left edge, as the name on the plate
+   does: About at a reading measure, all three paragraphs alike; beside
+   it on a wide window, what's lately and where else. No index (the
+   pages are along the top of the plate) and no rules (2026-12-06: "why
+   is it right aligned ... why is one body pg bigger ... way too many
+   hairline lines ... why is there a nav on the homepage"). */
 
 .pl-home {
   width: var(--pl-w);
   margin: 0 auto;
-  padding-top: clamp(5rem, 13vh, 8.5rem);
+  padding-top: clamp(4.5rem, 12vh, 8rem);
 }
 
-.pl-row {
-  padding: 1.6rem 0 4.5rem;
-  border-top: 1px solid var(--qu-rule);
-}
-
-.pl-row:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-
-html.quiet .pl-label {
-  margin: 0 0 1.25rem;
-  font-family: var(--qu-font);
-  color: var(--qu-soft);
-}
-
-/* About: the first paragraph the lede, larger and lighter, in ink */
-.pl-home .about__text {
+html.quiet .pl-about {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+  max-width: 42rem;
+  font-size: clamp(1.15rem, 1rem + 0.3vw, 1.3rem);
+  line-height: 1.6;
   color: var(--qu-text);
 }
 
-/* (a flex column with its own gap, so the paragraphs keep no margins) */
-html.quiet .pl-home .about__text {
-  gap: 1.1rem;
-}
-
-html.quiet .pl-home .about__text p {
+html.quiet .pl-about p {
   margin: 0;
 }
 
-html.quiet .pl-home .about__text p:first-child {
-  margin-bottom: 0.6rem;
-  font-size: clamp(1.3rem, 1.05rem + 0.6vw, 1.6rem);
-  font-weight: 380;
-  line-height: 1.38;
-  color: var(--qu-ink);
+.pl-side {
+  margin-top: 4rem;
 }
 
-/* the index: every page, numbered, one to a line under a fine rule */
-html.quiet .pl-index {
-  display: block;
-  margin: 0;
-}
-
-.pl-index li {
-  border-bottom: 1px solid var(--qu-rule);
-}
-
-html.quiet .pl-index .index__row {
-  display: grid;
-  grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  column-gap: 1rem;
-  width: 100%;
-  padding: 0.95rem 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  font: inherit;
-  color: var(--qu-ink);
-  text-align: left;
-  cursor: pointer;
-  transition: padding-left 0.6s var(--pl-ease);
-}
-
-html.quiet .pl-index .index__row:is(:hover, :focus-visible) {
-  padding-left: 0.6rem;
-  background: none;
-}
-
-.pl-n {
+html.quiet .pl-label {
+  margin: 0 0 0.5rem;
+  font-family: var(--qu-font);
   color: var(--qu-soft);
-}
-
-html.quiet .pl-index .index__name {
-  font-size: clamp(1.4rem, 1.1rem + 0.8vw, 1.9rem);
-  font-weight: 380;
-  line-height: 1.15;
-  letter-spacing: -0.012em;
-}
-
-html.quiet .pl-index .index__note {
-  font-size: var(--small);
-  color: var(--qu-mid);
-  text-align: right;
-}
-
-/* on a phone the notes would crowd the names */
-@media (max-width: 34rem) {
-  html.quiet .pl-index .index__row {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-  }
-
-  html.quiet .pl-index .index__note {
-    display: none;
-  }
 }
 
 /* lately: each label on a line of its own above what it names */
@@ -251,13 +183,14 @@ html.quiet .pl-lately .index__row {
   background: none;
 }
 
-.pl-lately li + li {
-  margin-top: 1.4rem;
+.pl-lately li + li,
+.pl-else {
+  margin-top: 1.75rem;
 }
 
 html.quiet .pl-lately .index__name {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
   color: var(--qu-soft);
 }
 
@@ -277,7 +210,7 @@ html.quiet .pl-lately [data-listening].qu-live .qu-wave {
 .pl-social {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.6rem;
+  gap: 0.4rem 1.4rem;
   margin: 0;
 }
 
@@ -301,9 +234,8 @@ html.quiet .pl-lately [data-listening].qu-live .qu-wave {
   justify-content: space-between;
   gap: 1rem;
   width: var(--pl-w);
-  margin: 3rem auto 0;
-  padding: 1.5rem 0 2.5rem;
-  border-top: 1px solid var(--qu-rule);
+  margin: 0 auto;
+  padding: clamp(5rem, 14vh, 8rem) 0 2.5rem;
   color: var(--qu-soft);
 }
 
@@ -311,6 +243,20 @@ html.quiet .pl-foot .theme-toggle__option {
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
+}
+
+/* a wide window: About on the left, lately and elsewhere beside it */
+@media (min-width: 72rem) {
+  .pl-home {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+    column-gap: clamp(4rem, 8vw, 9rem);
+    align-items: start;
+  }
+
+  .pl-side {
+    margin-top: 0.35rem;
+  }
 }
 
 /* ---------- Phones: the menu under the name, over a deeper shade ---------- */
@@ -367,57 +313,10 @@ html.qu-enter .plate__foot {
   animation: pl-rise 1.4s var(--pl-ease) 0.75s both;
 }
 
-/* On a wide window: the editorial grid. Each section's name in a
-   narrow column at the frame's left edge (a quarter of it), under the
-   name on the plate; everything else in one wide column whose edges
-   every section shares: the first paragraph across it, the other two
-   side by side, the index rows from edge to edge (2026-12-06: "why is
-   everything right aligned", then "the layout below looks a little
-   weird"). */
+/* the pages along the top on one line */
 @media (min-width: 72rem) {
-  /* the pages along the top on one line */
   .plate__nav {
     flex-wrap: nowrap;
     gap: 0 1.15rem;
-  }
-
-  .pl-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    column-gap: var(--qu-gutter);
-    align-items: start;
-  }
-
-  /* the name level with the first line beside it */
-  html.quiet .pl-label {
-    margin: 0;
-    padding-top: 0.5rem;
-  }
-
-  html.quiet .pl-row--about .pl-label {
-    padding-top: 0.95rem;
-  }
-
-  html.quiet .pl-row--about .about__text {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 var(--qu-gutter);
-  }
-
-  html.quiet .pl-row--about .about__text p:first-child {
-    grid-column: 1 / -1;
-    margin-bottom: 2.5rem;
-    font-size: clamp(1.7rem, 1.15rem + 0.85vw, 2.15rem);
-    line-height: 1.3;
-    letter-spacing: -0.008em;
-  }
-
-  html.quiet .pl-index .index__row {
-    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-    padding: 1rem 0;
-  }
-
-  html.quiet .pl-index .index__name {
-    font-size: clamp(1.6rem, 1.2rem + 0.75vw, 2.1rem);
   }
 }

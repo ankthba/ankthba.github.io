@@ -1049,6 +1049,20 @@
         return { name: t.play.name, artists: t.play.artists, url: t.play.url, image: t.play.image, plays: t.plays };
       });
 
+    /* The album played most, for the day's cover on the calendar. The
+       page's plays name no album, but each carries its cover, and an
+       album has one cover. */
+    var covers = {};
+    plays.forEach(function (p) {
+      if (!p.image) return;
+      var t = covers[p.image] || (covers[p.image] = { image: p.image, plays: 0 });
+      t.plays += 1;
+      t.last = Date.parse(p.played_at);
+    });
+    var album = Object.keys(covers).map(function (key) { return covers[key]; })
+      .sort(function (a, b) { return b.plays - a.plays || b.last - a.last; })[0] || null;
+    var whole = !(info && info.top && earlier.length < info.plays);
+
     var from = info || { plays: 0, minutes: 0, tracks: 0, artists: 0 };
     return Object.assign({}, from, {
       plays: from.plays + extras.length,
@@ -1056,7 +1070,8 @@
       tracks: from.tracks + extras.filter(firstHeard(song)).length,
       artists: from.artists + extras.filter(firstHeard(artist)).length,
       /* Counted again only with the whole day in hand. */
-      top: info && info.top && earlier.length < info.plays ? info.top : top
+      top: whole ? top : info.top,
+      topAlbum: whole ? album : info.topAlbum
     });
   }
 
@@ -1073,6 +1088,9 @@
     var picked = days()[today] ? today : played[played.length - 1] || today;
     var month = picked.slice(0, 7);
     var sign = null; // today's plays as the panel last showed them
+    var chose = !!days()[today]; // whether the day picked is today, or the reader's own
+    var cells = {};  // the cells of the month shown, by day
+    var covers = {}; // and the plays each open day's cell was drawn from
 
     function shift(ym, n) {
       var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n;
@@ -1097,7 +1115,8 @@
       var start = noonOf(month + '-01');
       for (var i = 0; i < start.getUTCDay(); i++) grid.appendChild(el('span', 'cal__blank'));
       var length = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 0)).getUTCDate();
-      for (var d = 1; d <= length; d++) grid.appendChild(cell(month + '-' + pad(d)));
+      cells = {};
+      for (var d = 1; d <= length; d++) grid.appendChild(cells[month + '-' + pad(d)] = cell(month + '-' + pad(d)));
       panel();
     }
 
@@ -1113,6 +1132,13 @@
         c.setAttribute('aria-label', label + (day < data.since ? ', before tracking began' : ''));
         return c;
       }
+      /* An open day's cover is counted from the page's own plays, like
+         its panel, so today has one before the Action has written it. */
+      if (openDay(day)) {
+        var plays = playsOn(day);
+        info = liveDay(info, plays);
+        covers[day] = signOf(plays);
+      }
       var top = info && (info.topAlbum || topsOf(info)[0]);
       if (top && https(top.image)) {
         var img = el('img', 'cal__art');
@@ -1123,11 +1149,11 @@
         c.classList.add('has-art');
       }
       c.setAttribute('aria-label', label + ': ' + (info
-        ? plural(info.plays, 'play', 'plays') + ', ' + duration(info.minutes) + (top ? ', top album ' + top.name : '')
+        ? plural(info.plays, 'play', 'plays') + ', ' + duration(info.minutes) + (top && top.name ? ', top album ' + top.name : '')
         : 'nothing played'));
       if (day === today) c.classList.add('is-today');
       c.setAttribute('aria-pressed', String(day === picked));
-      c.addEventListener('click', function () { picked = day; draw(); });
+      c.addEventListener('click', function () { picked = day; chose = true; draw(); });
       return c;
     }
 
@@ -1227,8 +1253,8 @@
       set(logOpen);
     }
 
-    $('[data-cal-prev]').addEventListener('click', function () { month = shift(month, -1); draw(); });
-    $('[data-cal-next]').addEventListener('click', function () { month = shift(month, 1); draw(); });
+    $('[data-cal-prev]').addEventListener('click', function () { month = shift(month, -1); chose = true; draw(); });
+    $('[data-cal-next]').addEventListener('click', function () { month = shift(month, 1); chose = true; draw(); });
     box.hidden = false;
     draw();
 
@@ -1237,6 +1263,21 @@
       /* At each live answer, today's panel again, if today is the day
          picked and its plays have changed. */
       live: function () {
+        today = dayOf(new Date());
+        /* Today is the day shown once it has a play, as it is when the
+           file already has it, unless the reader has picked a day. */
+        if (!chose && picked !== today && playsOn(today).length) {
+          chose = true;
+          picked = today;
+          month = today.slice(0, 7);
+          return draw();
+        }
+        Object.keys(cells).forEach(function (day) {
+          if (!openDay(day) || signOf(playsOn(day)) === covers[day]) return;
+          var fresh = cell(day);
+          cells[day].parentNode.replaceChild(fresh, cells[day]);
+          cells[day] = fresh;
+        });
         if (openDay(picked) && signOf(playsOn(picked)) !== sign) panel();
       }
     };

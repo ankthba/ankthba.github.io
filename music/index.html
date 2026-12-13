@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/assets/fonts/lagunita/lagunita.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/pencil.css">
-  <link rel="stylesheet" href="/assets/css/music.css?v=6">
+  <link rel="stylesheet" href="/assets/css/music.css?v=7">
   <link rel="icon" type="image/jpeg" href="/assets/img/anikethFavicon.jpg">
   <script type="application/ld+json">
   {
@@ -242,10 +242,14 @@
         </div>
       </div>
 
-      <!-- A month of days, each by the cover of its top album, and the day picked beside it. -->
+      <!-- A month of days, each by the cover of its top song (or its top album, by the switch), and the day picked beside it. -->
       <section id="calendar" class="block calendar" aria-labelledby="cal-label" data-cal hidden>
         <div class="block__head">
           <h2 class="label" id="cal-label">Calendar</h2>
+          <div class="switch cal__by" role="group" aria-label="Each day's cover">
+            <button type="button" class="switch__option" data-cal-by="song" aria-pressed="true">Song</button>
+            <button type="button" class="switch__option" data-cal-by="album" aria-pressed="false">Album</button>
+          </div>
           <div class="cal__nav">
             <button class="cal__step" type="button" data-cal-prev aria-label="Previous month">&lsaquo;</button>
             <h3 class="cal__month" data-cal-month aria-live="polite"></h3>
@@ -523,7 +527,7 @@
   </div>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/peek.js"></script>
-  <script src="/assets/js/music.js?v=7"></script>
+  <script src="/assets/js/music.js?v=8"></script>
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/quiet.js?v=6"></script>
 </body>

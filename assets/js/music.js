@@ -1090,6 +1090,7 @@
     var sign = null; // today's plays as the panel last showed them
     var chose = !!days()[today]; // whether the day picked is today, or the reader's own
     var cells = {};  // the cells of the month shown, by day
+    var by = 'song'; // each day's cover: its top song's, or its top album's
     var covers = {}; // and the plays each open day's cell was drawn from
 
     function shift(ym, n) {
@@ -1139,7 +1140,8 @@
         info = liveDay(info, plays);
         covers[day] = signOf(plays);
       }
-      var top = info && (info.topAlbum || topsOf(info)[0]);
+      var song = info && topsOf(info)[0], album = info && info.topAlbum;
+      var top = by === 'song' ? song || album : album || song;
       if (top && https(top.image)) {
         var img = el('img', 'cal__art');
         img.alt = '';
@@ -1149,7 +1151,7 @@
         c.classList.add('has-art');
       }
       c.setAttribute('aria-label', label + ': ' + (info
-        ? plural(info.plays, 'play', 'plays') + ', ' + duration(info.minutes) + (top && top.name ? ', top album ' + top.name : '')
+        ? plural(info.plays, 'play', 'plays') + ', ' + duration(info.minutes) + (top && top.name ? (top === song ? ', top song ' : ', top album ') + top.name : '')
         : 'nothing played'));
       if (day === today) c.classList.add('is-today');
       c.setAttribute('aria-pressed', String(day === picked));
@@ -1255,6 +1257,14 @@
 
     $('[data-cal-prev]').addEventListener('click', function () { month = shift(month, -1); chose = true; draw(); });
     $('[data-cal-next]').addEventListener('click', function () { month = shift(month, 1); chose = true; draw(); });
+    var bys = page.querySelectorAll('[data-cal-by]');
+    Array.prototype.forEach.call(bys, function (b) {
+      b.addEventListener('click', function () {
+        by = b.getAttribute('data-cal-by');
+        Array.prototype.forEach.call(bys, function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        draw();
+      });
+    });
     box.hidden = false;
     draw();
 

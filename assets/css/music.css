@@ -752,6 +752,12 @@ a.stand:hover {
 }
 
 /* ---------- The calendar, and the day picked ---------- */
+/* Whose cover each day wears, beside the month */
+.cal__by {
+  margin-left: auto;
+  font-size: var(--small);
+}
+
 .cal__nav {
   display: flex;
   align-items: center;

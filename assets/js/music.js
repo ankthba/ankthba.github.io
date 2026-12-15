@@ -1374,11 +1374,13 @@
     /* The progress is as of when the Worker asked Spotify, which can be
        a while before this answer reached the page. */
     var start = (Date.parse(live.at) || Date.now()) - live.progress_ms;
-    $('[data-now-len]').textContent = mmss(track.duration_ms);
     var draw = function () {
       var at = playing ? Math.min(Date.now() - start, track.duration_ms) : live.progress_ms;
       $('[data-now-fill]').style.transform = 'scaleX(' + (at / track.duration_ms) + ')';
       $('[data-now-at]').textContent = mmss(at);
+      /* the iPod look counts down the time left, as an iPod did */
+      $('[data-now-len]').textContent = document.documentElement.classList.contains('ipod')
+        ? '-' + mmss(track.duration_ms - at) : mmss(track.duration_ms);
     };
     draw();
     if (playing) tick = setInterval(draw, 500);
@@ -1614,6 +1616,55 @@
     setInterval(reread, 60000);
     document.addEventListener('visibilitychange', reread);
   }
+
+  /* The iPod type: one button that sets the whole page in Podium Pixel,
+     the iPod photo's 17-pixel bitmap typeface, pixel for pixel. The
+     choice is kept in localStorage and put back before paint by a line
+     in the page's head; the class on the root is all the CSS needs. */
+  (function () {
+    var button = page.querySelector('[data-ipod-type]');
+    if (!button) return;
+    var root = document.documentElement;
+    /* The pictures' fat pixels (ipod.css): an SVG filter that keeps one
+       screen pixel in every 2 by 2 and spreads it over the other three.
+       Named from a style element in the page, where #ipod-px can only
+       mean this document. */
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.style.position = 'absolute';
+    svg.innerHTML = '<filter id="ipod-px" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feFlood x="0" y="0" width="1" height="1" flood-color="#000"/>' +
+      '<feComposite width="2" height="2"/><feTile result="grid"/>' +
+      '<feComposite in="SourceGraphic" in2="grid" operator="in" result="a"/>' +
+      '<feOffset in="a" dx="1" result="b"/><feOffset in="a" dy="1" result="c"/><feOffset in="a" dx="1" dy="1" result="d"/>' +
+      '<feMerge><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/><feMergeNode in="d"/></feMerge>' +
+      '</filter>';
+    document.body.appendChild(svg);
+    var style = document.createElement('style');
+    style.textContent = 'html.ipod .music img { filter: url(#ipod-px); }';
+    document.head.appendChild(style);
+    function set(on) {
+      root.classList.toggle('ipod', on);
+      button.setAttribute('aria-pressed', String(on));
+      /* the pages become a menu six rows tall: bring this page's row into it */
+      var nav = document.querySelector('.masthead__nav');
+      var here = nav && nav.querySelector('.active');
+      if (on && here) nav.scrollTop = Math.max(0, here.offsetTop - nav.offsetTop - here.offsetHeight * 2);
+    }
+    button.hidden = false;
+    set(root.classList.contains('ipod'));
+    button.addEventListener('click', function () {
+      var on = !root.classList.contains('ipod');
+      set(on);
+      try {
+        if (on) localStorage.setItem('music-type', 'ipod');
+        else localStorage.removeItem('music-type');
+      } catch (e) {}
+    });
+  })();
 
   fetch(src, { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })

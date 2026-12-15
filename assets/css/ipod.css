@@ -1,0 +1,551 @@
+/* The iPod look (music/index.html only, after quiet.css).
+
+   A button beside the music page's opening line (music.js) puts .ipod
+   on the root, and the page is drawn the way a colour iPod's screen
+   drew: a white LCD, one bitmap typeface at its one size, a grey title
+   bar with a battery, blue for whatever is selected, pictures in fat
+   pixels, square corners throughout. Off, none of this applies.
+
+   The type is Podium Pixel: the iPod photo's 17-pixel bitmap typeface
+   with every pixel kept, greys and all, as a colour font in the text's
+   own colour (built by ~/Developer/aniketh.net/podium-type/tools/build.py
+   from the bitmap in github.com/DylanMcD8/Cupertino-Collection-Fonts).
+   ASCII only; curly quotes, dashes, the middle dot and the ellipsis are
+   made from its own shapes, anything else falls back to Lagunita. A
+   bitmap has one true size, so everything is set at 17px, a font pixel
+   to a screen pixel, and the picked day's date at twice that. */
+@font-face {
+  font-family: "Podium Pixel";
+  src: url("/assets/fonts/podium/PodiumPixel.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* one class heavier than quiet.css's own :root:root:root.quiet; the
+   screen is white whatever the theme */
+:root:root:root:root.ipod,
+:root:root:root:root.ipod[data-theme] {
+  color-scheme: light;
+  --qu-font: "Podium Pixel", "Lagunita", "Iowan Old Style", Georgia, serif;
+  --qu-ink: #000;
+  --qu-text: #000;
+  --qu-mid: #5c6067;
+  --qu-soft: #8b9098;
+  --qu-bg: #f6f9fc;
+  --qu-hover: #e1e8f0;
+  --qu-line: #8b9098;
+  --qu-rule: #b6bbc2;
+  --qu-rule-hover: #8b9098;
+  --qu-scrim: rgba(255, 255, 255, 0.94);
+  --size: 17px;
+  --small: 17px;
+  --head: 17px;
+  --ip-blue: #3478c8;
+  --ip-pick: linear-gradient(#5d9ddf, #3b80cf 50%, #2d6dbb);
+  --ip-bar: linear-gradient(#f1f5fa, #dfe6ef 55%, #d3dce8);
+  --ip-edge: #8d98a6;
+  --ip-well: linear-gradient(#c6ced8, #e6ebf1 45%, #f4f6f9);
+  --ip-h: 23px;
+  --ip-row: 22px;
+  --ip-pad: 8px;
+  font-synthesis: none;
+}
+
+html.quiet.ipod body {
+  font-variant-numeric: normal;
+  font-optical-sizing: none;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+}
+
+html.ipod body * {
+  font-size: 17px !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+}
+
+html.ipod body .day__date {
+  font-size: 34px !important;
+}
+
+html.ipod ::selection {
+  background: var(--ip-blue);
+  color: #fff;
+}
+
+/* ---------- The title bar ----------
+   The page's name, centred on a grey bar that stays at the top of the
+   window; a play mark at its left while a song is playing, the battery
+   at its right. */
+html.ipod .music .page-title {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: block;
+  width: auto;
+  height: var(--ip-h);
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: nowrap;
+  margin: 0 calc(var(--ip-pad) * -1) var(--s4);
+  padding: 0 40px;
+  border-bottom: 1px solid var(--ip-edge);
+  background: var(--ip-bar);
+  color: #000;
+  line-height: calc(var(--ip-h) - 1px);
+  text-align: center;
+}
+
+/* the battery: a green cell in a grey case, and its nub */
+html.ipod :is(.music .page-title, .masthead__name)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  width: 26px;
+  height: 12px;
+  border: 1px solid #7c8794;
+  background:
+    linear-gradient(#cdf0a2, #7fcb45 45%, #4fa51f 55%, #6dbb38) 1px 1px / 22px 8px no-repeat,
+    #fff;
+  box-shadow: 5px 0 0 -3px #7c8794;
+  box-sizing: border-box;
+}
+
+html.ipod .music .page-title::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 9px;
+  height: 11px;
+  background: var(--ip-blue);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+}
+
+html.ipod .music:has(.now.is-live) .page-title::before {
+  opacity: 1;
+}
+
+html.ipod .music .range__bar {
+  top: var(--ip-h);
+  border-bottom: 1px solid var(--qu-rule);
+  background: var(--qu-bg);
+}
+
+/* ---------- What is picked ----------
+   The blue bar, with its words in white: the page you are on, the
+   choice a switch is set to, and the row under the pointer. */
+html.ipod :is(.switch__option, .theme-toggle__option, .cal__step, .day__toggle, .log__more) {
+  padding: 2px 5px;
+  margin-left: -5px;
+}
+
+html.ipod :is(
+  .masthead__nav-link.active,
+  .masthead__nav-link:hover,
+  .switch__option[aria-pressed="true"],
+  .switch__option:hover,
+  .theme-toggle__option[aria-pressed="true"],
+  .cal__step:hover:not(:disabled),
+  .day__toggle:hover,
+  .log__more:hover,
+  a.track:hover,
+  a.stand:hover,
+  a.stop__song:hover,
+  .wr__more summary:hover,
+  .tm__tip
+),
+html.ipod :is(
+  .masthead__nav-link.active,
+  .masthead__nav-link:hover,
+  .switch__option[aria-pressed="true"],
+  .switch__option:hover,
+  .theme-toggle__option[aria-pressed="true"],
+  .cal__step:hover:not(:disabled),
+  .day__toggle:hover,
+  .log__more:hover,
+  a.track:hover,
+  a.stand:hover,
+  a.stop__song:hover,
+  .wr__more summary:hover,
+  .tm__tip
+) * {
+  color: #fff !important;
+}
+
+html.ipod :is(
+  .masthead__nav-link.active,
+  .masthead__nav-link:hover,
+  .switch__option[aria-pressed="true"],
+  .switch__option:hover,
+  .theme-toggle__option[aria-pressed="true"],
+  .cal__step:hover:not(:disabled),
+  .day__toggle:hover,
+  .log__more:hover,
+  a.track:hover,
+  a.stand:hover,
+  a.stop__song:hover,
+  .wr__more summary:hover,
+  .tm__tip
+) {
+  background: var(--ip-pick) !important;
+  transition: none;
+}
+
+html.ipod .music .switch {
+  gap: var(--s3);
+  padding-left: 5px;
+}
+
+/* ---------- Headings ----------
+   Each part of the page under a grey bar of its own, like the title's */
+html.ipod .music .label {
+  margin-inline: calc(var(--ip-pad) * -1);
+  padding: 0 6px;
+  border-top: 1px solid var(--qu-rule);
+  border-bottom: 1px solid var(--ip-edge);
+  background: var(--ip-bar);
+  color: #000;
+  line-height: 22px;
+  text-align: center;
+}
+
+html.ipod .music .block__head {
+  align-items: center;
+}
+
+html.ipod .music .block__head .label {
+  flex: 1 1 100%;
+  margin: 0 calc(var(--ip-pad) * -1) var(--s2);
+}
+
+html.ipod .music .sub {
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--qu-rule);
+  color: #000;
+}
+
+/* ---------- Pictures ----------
+   Every cover and face in fat square pixels (the filter is put on the
+   page by music.js), with no rounding and no fade */
+html.ipod .music img {
+  image-rendering: pixelated;
+}
+
+html.ipod .music :is(.now__art, .track__art, .stand__art, .stop__art, .wr__cover) {
+  outline: 1px solid var(--qu-line);
+  outline-offset: 0;
+}
+
+html.ipod .music .cal__cell.has-art .cal__n {
+  top: 0;
+  left: 0;
+  padding: 1px 3px 0;
+  background: #fff;
+  color: #000;
+  line-height: 17px;
+}
+
+html.ipod .music .cal__cell.is-today:not([aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 1px var(--ip-blue);
+}
+
+html.ipod .music .cal__cell[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ip-blue);
+}
+
+html.ipod .music .cal__cell[aria-pressed="true"] .cal__n {
+  background: var(--ip-pick);
+  color: #fff;
+}
+
+/* ---------- Bars ----------
+   The song's place and every chart: a sunken grey well, filled in the
+   blue of a picked row */
+html.ipod .music .now__bar {
+  height: 10px;
+  border: 1px solid var(--ip-edge);
+  background: var(--ip-well);
+  overflow: hidden;
+}
+
+html.ipod .music .now__bar i {
+  inset: 0;
+  background: var(--ip-pick);
+}
+
+html.ipod .music .wr__bar {
+  height: 10px;
+}
+
+html.ipod .music :is(.wr__bar, .comp__own) {
+  background: var(--ip-well);
+  box-shadow: inset 0 0 0 1px var(--qu-rule);
+}
+
+html.ipod .music :is(.wr__bar i, .comp__own i),
+html.ipod .music .comp__legend--bars .comp__item:first-child .comp__own i {
+  background: var(--ip-pick);
+}
+
+html.ipod .music .cols__plot {
+  border-bottom: 1px solid var(--ip-edge);
+}
+
+html.ipod .music .cols__col {
+  background: linear-gradient(90deg, #dfe3e8, #c3c9d1);
+}
+
+html.ipod .music .cols__col.is-lit,
+html.ipod .music .cols__col:hover {
+  background: linear-gradient(90deg, #5d9ddf, #3b80cf 50%, #2d6dbb);
+}
+
+html.ipod .music .heat__cell {
+  background: color-mix(in srgb, var(--ip-blue) calc(var(--v, 0) * 100%), #e9ecf0);
+}
+
+html.ipod .music .heat__cell.is-none {
+  background: #f1f3f5;
+}
+
+html.ipod .music .comp__bar {
+  height: 12px;
+  border: 1px solid var(--ip-edge);
+}
+
+html.ipod .music :is(.comp__seg, .comp__sw) {
+  background: color-mix(in srgb, #2d6dbb calc(100% - var(--i, 0) * 14%), #fff);
+}
+
+html.ipod .music .comp__seg--rest {
+  background: var(--ip-well);
+}
+
+html.ipod .music .timeline::before,
+html.ipod .music .stop--now .stop__dot {
+  background: var(--ip-blue);
+}
+
+html.ipod .music .stop__dot {
+  border-color: var(--ip-blue);
+}
+
+html.ipod .music .figure {
+  border-color: var(--qu-rule);
+}
+
+html.ipod .qu-wave {
+  color: var(--ip-blue);
+}
+
+/* ---------- The screen ----------
+   The whole column is the display: a dark bezel round a faintly blue
+   white, everything inside it running edge to edge. */
+html.quiet.ipod body {
+  background: #e9eaec;
+}
+
+html.quiet.ipod .sheet {
+  padding-top: 48px;
+}
+
+html.quiet.ipod .sheet__page {
+  border: 6px solid #26292e;
+  border-radius: 7px !important;
+  background: var(--qu-bg);
+  box-shadow: 0 0 0 1px #f8f8f8, 0 1px 0 2px #c9cbcf;
+}
+
+html.ipod .music,
+html.ipod .colophon {
+  padding-inline: var(--ip-pad);
+}
+
+html.quiet.ipod .music {
+  padding-top: 0;
+}
+
+html.quiet.ipod .colophon {
+  margin-top: 48px;
+  padding-bottom: 16px;
+}
+
+/* the window's own scroll bar, and the menu's: a pale track, a blue thumb */
+@supports not selector(::-webkit-scrollbar) {
+  html.ipod,
+  html.ipod .masthead__nav {
+    scrollbar-color: #3b80cf #dde6f0;
+  }
+}
+
+html.ipod ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(90deg, #cfd9e5, #e9eff6);
+  border-left: 1px solid var(--ip-edge);
+}
+
+html.ipod ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #6aa7e6, #3b80cf 50%, #2d6dbb);
+  border: 1px solid #2a5f9f;
+}
+
+/* ---------- The menu ----------
+   The name is the first screen's title, and the pages are its menu:
+   six rows showing, an arrow at the end of each, the page you are on
+   picked out in blue. The rest are a scroll away, as they were. */
+html.quiet.ipod .masthead {
+  display: block;
+}
+
+html.quiet.ipod .masthead__name {
+  position: relative;
+  display: block;
+  height: var(--ip-h);
+  padding: 0 40px;
+  border-bottom: 1px solid var(--ip-edge);
+  background: var(--ip-bar);
+  color: #000;
+  line-height: calc(var(--ip-h) - 1px);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.quiet.ipod .masthead__nav {
+  display: block;
+  height: calc(var(--ip-row) * 6);
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--ip-edge);
+  line-height: var(--ip-row);
+  text-wrap: nowrap;
+}
+
+html.quiet.ipod .masthead__nav-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--ip-row);
+  margin: 0;
+  padding: 0 26px 0 8px;
+  color: #000;
+  line-height: var(--ip-row);
+  text-align: left;
+  transition: none;
+}
+
+html.ipod .masthead__nav-link::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  width: 7px;
+  height: 11px;
+  background: currentColor;
+  clip-path: polygon(0 1px, 1.5px 0, 7px 5.5px, 1.5px 11px, 0 10px, 4.5px 5.5px);
+}
+
+html.ipod .masthead__nav-link kbd {
+  display: none;
+}
+
+html.quiet.ipod .masthead__nav-link:is(.active, :hover, :focus-visible) {
+  background: var(--ip-pick);
+  color: #fff;
+  outline: 0;
+}
+
+/* a pointer only picks one row at a time */
+html.quiet.ipod .masthead__nav:hover .masthead__nav-link.active:not(:hover) {
+  background: none;
+  color: #000;
+}
+
+/* ---------- Now Playing ----------
+   Its own title, the cover at the left, and the bar across the foot
+   with the time gone under one end and the time left under the other */
+html.ipod .music .music__lede {
+  margin-bottom: var(--s4);
+  color: #000;
+}
+
+html.ipod .music .now {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--s3) var(--s4);
+  align-items: center;
+}
+
+html.ipod .music .now::before {
+  content: "Last Played";
+  grid-column: 1 / -1;
+  margin-inline: calc(var(--ip-pad) * -1);
+  border-top: 1px solid var(--qu-rule);
+  border-bottom: 1px solid var(--ip-edge);
+  background: var(--ip-bar);
+  line-height: 22px;
+  text-align: center;
+}
+
+html.ipod .music .now.is-live::before {
+  content: "Now Playing";
+}
+
+html.ipod .music .now__text {
+  text-align: center;
+}
+
+html.ipod .music .now__when {
+  justify-content: center;
+  color: var(--qu-mid);
+}
+
+html.ipod .music .now__progress {
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 0;
+  margin-top: var(--s3);
+}
+
+html.ipod .music .now__bar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+html.ipod .music .now__t {
+  grid-row: 2;
+  color: #000;
+  text-align: left;
+}
+
+html.ipod .music .now__t:last-child {
+  text-align: right;
+}
+
+/* a switch's choices stay whole; on a narrow screen the dates drop under */
+html.ipod .music .switch__option {
+  white-space: nowrap;
+}
+
+html.ipod .music .range__bar {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+/* ---------- In a window of the Aqua desktop (aqua.js) ----------
+   The desktop's menu bar and Dock hold what the header and footer do */
+html.aq-in:not(.ipod) .masthead,
+html.aq-in:not(.ipod) .colophon {
+  display: none;
+}
+
+html.quiet.aq-in:not(.ipod) .sheet {
+  padding-top: 20px;
+}

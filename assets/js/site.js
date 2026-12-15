@@ -484,6 +484,9 @@
     return (start > 0 ? '\u2026' : '') + item.text.slice(start, end < 0 ? undefined : end).trim() + (end > 0 ? '\u2026' : '');
   }
 
+  /* the same search, for the Aqua desktop's Spotlight (aqua.js) */
+  window.siteSearch = { build: build, results: results };
+
   var opener = document.querySelector('.kbar-open');
   if (!opener || typeof HTMLDialogElement !== 'function') {
     if (opener) opener.hidden = true;

@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <!-- Before paint: the Aqua look, if it was left switched on, and whether this page is inside one of its windows (aqua.js) -->
+  <script>try { if (localStorage.getItem('look') === 'aqua') document.documentElement.classList.add('aqua'); if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Hypnagogia: A Pre-Registered Test for Offline Memory Replay in a Whole-Brain Drosophila Connectome Model | Aniketh Bandlamudi</title>
   <meta name="description" content="Hypnagogia: a whole-brain Drosophila connectome model tested for offline memory replay during simulated sleep, with two measured corrections to the mushroom body and a pre-registered negative result.">
@@ -117,6 +119,7 @@
   }
   </script>
   <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
+  <link rel="stylesheet" href="/assets/css/aqua.css?v=11">
 </head>
 <body>
   
@@ -240,6 +243,7 @@
     })();
   </script>
   <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/aqua.js?v=8"></script>
   <script src="/assets/js/quiet.js?v=6"></script>
 </body>
 </html>

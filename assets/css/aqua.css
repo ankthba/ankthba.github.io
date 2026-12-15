@@ -1,0 +1,1049 @@
+/* The Aqua look (every page but Music, after quiet.css).
+
+   A fourth word in the footer's switch (aqua.js) puts .aqua on the
+   root, and the site becomes a desktop drawn the way Mac OS X 10.2 drew
+   things: the Aqua Blue picture, the pinstriped menu bar with real
+   menus, the Dock holding the profiles, Spotlight for search, and each
+   page in a window of its own (three glass lights, a centred title, a
+   blue scroll bar). Set in Lucida Grande where the machine has it.
+   Off, none of this applies.
+
+   Two kinds of page see this file. The one the browser is on is the
+   desktop: its own content is put away and aqua.js builds the rest.
+   A page inside a window is marked .aq-in by its head, and is drawn
+   as a bare document.
+
+   The measures and colours are read off full-size screenshots of 10.2,
+   pixel by pixel: the stripes repeat every four pixels, the title bar
+   is 22 high, the lights 13 across and 22 apart, a button 20 high with
+   its dark seam at the middle. The desktop picture is Apple's own. */
+
+:root:root:root:root.aqua,
+:root:root:root:root.aqua[data-theme] {
+  color-scheme: light;
+  --qu-font: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Geneva, Verdana, sans-serif;
+  --qu-ink: #000;
+  --qu-text: #000;
+  --qu-mid: #4d4d4d;
+  --qu-soft: #7a7a7a;
+  --qu-bg: #fff;
+  --qu-hover: #edf3fe;
+  --qu-line: #8b8b8b;
+  --qu-rule: #c9c9c9;
+  --qu-rule-hover: #8b8b8b;
+  --qu-scrim: rgba(255, 255, 255, 0.92);
+  --size: 13px;
+  --small: 11px;
+  --head: 13px;
+
+  /* the stripes: a window's, and the lighter ones of bars and menus */
+  --aq-stripes: repeating-linear-gradient(#efefef 0 1px, #e7e7e7 1px 2px, #efefef 2px 3px, #fff 3px 4px);
+  --aq-stripes-bar: repeating-linear-gradient(#eaeaea 0 1px, #fafafa 1px 2px, #fff 2px 3px, #fafafa 3px 4px);
+  --aq-pick: repeating-linear-gradient(#235cb8 0 1px, #2f6abe 1px 2px, #3674c2 2px 3px, #2f6abe 3px 4px);
+  --aq-blue: #316cbf;
+  --aq-select: #b5d5ff;
+  --aq-link: #0030c8;
+
+  /* the gels: clear, and the blue of a default button */
+  --aq-gel: linear-gradient(#fcfcfc, #f1f1f1 18%, #ededed 46%, #e2e2e2 50%, #e9e9e9 66%, #f7f7f7 88%, #fff);
+  --aq-gel-blue: linear-gradient(#dee1f4, #bfd5f0 12%, #a3c5e7 26%, #8cbcef 46%, #64aaf2 51%, #74b8fd 66%, #9ddcfa 84%, #bcffff);
+  --aq-bar: 22px;
+  --aq-dock: 56px;
+}
+
+/* ---------- The desktop ---------- */
+html.quiet.aqua:not(.aq-in),
+html.quiet.aqua:not(.aq-in) body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.quiet.aqua:not(.aq-in) {
+  background: #2a5e9d url("/assets/img/aqua/aqua-blue.webp") 50% 50% / cover no-repeat;
+}
+
+html.quiet.aqua body {
+  min-height: 0;
+  background: none;
+  font-size: 13px;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  line-height: 1.45;
+  letter-spacing: 0;
+  -webkit-font-smoothing: auto;
+}
+
+/* the page the browser is on steps aside for the desktop */
+html.aqua:not(.aq-in) body > :not(.aq-desktop, .aq-menubar, .aq-menu, .aq-dock, .aq-spotlight, script) {
+  display: none;
+}
+
+html.aqua .aq-desktop {
+  display: block;
+  position: fixed;
+  inset: calc(var(--aq-bar) + 1px) 0 0;
+  overflow: hidden;
+}
+
+html.aqua ::selection {
+  background: var(--aq-select);
+  color: #000;
+}
+
+/* ---------- The menu bar (built by aqua.js) ---------- */
+.aq-desktop,
+.aq-menubar,
+.aq-menu,
+.aq-dock,
+.aq-spotlight {
+  display: none;
+}
+
+html.aqua .aq-menubar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: flex;
+  align-items: stretch;
+  height: var(--aq-bar);
+  padding: 0 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid #767676;
+  background: var(--aq-stripes-bar);
+  box-shadow: inset 0 -1px 0 #d5d5d5, 0 1px 5px rgba(0, 0, 0, 0.5);
+  font: 14px/21px "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #000;
+  white-space: nowrap;
+}
+
+html.aqua .aq-menubar::-webkit-scrollbar {
+  display: none;
+}
+
+/* the screen's own rounded corners, cut out of the bar in black */
+html.aqua:not(.aq-in) body::before,
+html.aqua:not(.aq-in) body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  z-index: 101;
+  width: 5px;
+  height: 5px;
+  pointer-events: none;
+}
+
+html.aqua:not(.aq-in) body::before {
+  left: 0;
+  background: radial-gradient(circle at 100% 100%, transparent 4.4px, #000 5.2px);
+}
+
+html.aqua:not(.aq-in) body::after {
+  right: 0;
+  background: radial-gradient(circle at 0 100%, transparent 4.4px, #000 5.2px);
+}
+
+html.aqua .aq-menubar__item {
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: #000;
+  text-decoration: none;
+  cursor: default;
+}
+
+html.aqua .aq-menubar__app {
+  font-weight: bold;
+}
+
+html.aqua .aq-menubar__apple {
+  padding: 0 12px 0 14px;
+  font: 18px/20px "Lucida Grande", -apple-system, "Helvetica Neue", sans-serif;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  html.aqua .aq-menubar__apple {
+    background: linear-gradient(#b4dcff 8%, #5da5ee 38%, #1f66cc 54%, #2f7fe0 70%, #7cc4ff 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 20, 90, 0.35));
+  }
+}
+
+html.aqua .aq-menubar__item:is(.is-open, :focus-visible, :active) {
+  background: var(--aq-pick);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  filter: none;
+  outline: 0;
+}
+
+html.aqua .aq-menubar__clock {
+  flex: none;
+  margin-left: auto;
+  padding: 0 10px 0 24px;
+}
+
+/* where Apple's own mark can't be drawn, a bead of the same blue */
+html.aqua .aq-menubar__apple--orb::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 100%, #bcefff, rgba(120, 190, 255, 0) 70%), linear-gradient(#3f86e0, #1f66cc 45%, #62b4ff);
+  box-shadow: inset 0 0 0 1px #0f3fae;
+  vertical-align: -2px;
+}
+
+/* a menu: the bar's stripes, let down under its title; the row under
+   the pointer in the selection's blue */
+html.aqua .aq-menu {
+  position: fixed;
+  top: calc(var(--aq-bar) + 1px);
+  z-index: 110;
+  display: block;
+  min-width: 150px;
+  padding: 2px 0 5px;
+  border-radius: 0 0 6px 6px;
+  background: repeating-linear-gradient(rgba(244, 246, 249, 0.95) 0 1px, rgba(239, 241, 244, 0.95) 1px 2px, rgba(224, 226, 229, 0.95) 2px 3px, rgba(239, 241, 244, 0.95) 3px 4px);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.3), 0 8px 18px rgba(0, 0, 0, 0.45);
+  font: 14px/19px "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+
+html.aqua .aq-menu__item {
+  display: block;
+  width: 100%;
+  padding: 0 22px 0 21px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: #000;
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+}
+
+html.aqua .aq-menu__item:disabled {
+  color: #9a9a9a;
+}
+
+html.aqua .aq-menu__item.is-marked::before {
+  content: "\2713";
+  position: absolute;
+  margin-left: -15px;
+  font-size: 12px;
+}
+
+html.aqua .aq-menu__item:is(:focus, :focus-visible):not(:disabled) {
+  background: var(--aq-pick);
+  color: #fff;
+  outline: 0;
+}
+
+html.aqua .aq-menu__sep {
+  height: 1px;
+  margin: 5px 1px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Spotlight ----------
+   The blue bead at the bar's far end; under it a blue strip with the
+   field, and what was found let down below that, kind by kind */
+html.aqua .aq-menubar__spot {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  padding: 0;
+}
+
+html.aqua .aq-menubar__spot svg {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 100%, #9fdcff, rgba(110, 180, 255, 0) 75%), linear-gradient(#4a8fe6, #1c5fc8 50%, #4ea4f8);
+  box-shadow: inset 0 0 0 0.5px #0b3a9c, 0 1px 1px rgba(0, 0, 0, 0.3);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+html.aqua .aq-spotlight {
+  position: fixed;
+  top: calc(var(--aq-bar) + 1px);
+  right: 0;
+  z-index: 110;
+  display: block;
+  width: min(360px, 100vw);
+  border-radius: 0 0 0 6px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35), 0 8px 18px rgba(0, 0, 0, 0.45);
+  font: 13px/1.3 "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+html.aqua .aq-spotlight[hidden] {
+  display: none;
+}
+
+html.aqua .aq-spotlight__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 7px 14px;
+  background: var(--aq-pick);
+}
+
+html.aqua .aq-spotlight__name {
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 60, 0.5);
+}
+
+html.aqua .aq-spotlight__field {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid;
+  border-color: #3b3b3b #6d6d6d #9a9a9a;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(255, 255, 255, 0.35);
+  font: 13px/20px "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #000;
+  outline: 0;
+}
+
+html.aqua .aq-spotlight__list {
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.97);
+}
+
+html.aqua .aq-spotlight.has-results .aq-spotlight__list {
+  padding: 4px 0 6px;
+}
+
+html.aqua .aq-spotlight__group {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  border-top: 1px solid #e4e4e4;
+}
+
+html.aqua .aq-spotlight__group:first-child {
+  border-top: 0;
+}
+
+html.aqua .aq-spotlight__kind {
+  padding: 4px 8px 0 0;
+  background: #eef1f6;
+  font-size: 11px;
+  line-height: 16px;
+  color: #6b7480;
+  text-align: right;
+}
+
+html.aqua .aq-spotlight__row {
+  display: block;
+  width: 100%;
+  padding: 3px 10px 3px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: #000;
+  text-align: left;
+  cursor: default;
+}
+
+html.aqua .aq-spotlight__title,
+html.aqua .aq-spotlight__sub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html.aqua .aq-spotlight__sub {
+  font-size: 11px;
+  color: #777;
+}
+
+html.aqua .aq-spotlight__row.is-picked {
+  background: var(--aq-pick);
+  color: #fff;
+}
+
+html.aqua .aq-spotlight__row.is-picked .aq-spotlight__sub {
+  color: #dbe7fb;
+}
+
+html.aqua .aq-spotlight__none {
+  margin: 0;
+  padding: 8px 14px;
+  color: #777;
+}
+
+/* ---------- Files on the desktop ----------
+   The pages, as documents: in columns from the top right, the name
+   under each in white with a shadow; picked, the sheet darkens and the
+   name sits on the selection's blue */
+html.aqua .aq-files {
+  position: absolute;
+  inset: 10px 8px calc(var(--aq-dock) + 14px) auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(auto-fill, 76px);
+  grid-auto-columns: 92px;
+  direction: rtl;
+}
+
+html.aqua .aq-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0 0;
+  border: 0;
+  background: none;
+  direction: ltr;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.aqua .aq-file :is(svg, .aq-file__art) {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 40, 0.5));
+}
+
+html.aqua .aq-file__art {
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 40, 0.4));
+}
+
+html.aqua .aq-file__name {
+  max-width: 88px;
+  padding: 0 5px 1px;
+  border-radius: 3px;
+  overflow: hidden;
+  font: 12px/15px "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #fff;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px #000, 0 0 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+html.aqua .aq-file.is-picked :is(svg, .aq-file__art) {
+  filter: brightness(0.6) drop-shadow(0 2px 2px rgba(0, 0, 40, 0.5));
+}
+
+html.aqua .aq-file.is-picked .aq-file__name {
+  background: var(--aq-blue);
+  text-shadow: none;
+}
+
+html.aqua .aq-file:focus-visible {
+  outline: 0;
+}
+
+html.aqua .aq-file:focus-visible .aq-file__name {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- A window ---------- */
+html.aqua .aq-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  min-height: 180px;
+  border-radius: 7px 7px 0 0;
+  background: var(--aq-stripes);
+  box-shadow: 0 8px 18px 1px rgba(0, 0, 0, 0.38), 0 1px 7px rgba(0, 0, 0, 0.28);
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.32s ease-in;
+}
+
+html.aqua .aq-window.is-front {
+  box-shadow: 0 14px 26px 2px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html.aqua .aq-window.is-min {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.32s ease-in, visibility 0s 0.32s;
+}
+
+html.aqua .aq-window__doc {
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: #fff;
+}
+
+/* while a window is being moved the pages must not swallow the pointer */
+html.aqua body.aq-dragging .aq-window__doc {
+  pointer-events: none;
+}
+
+html.aqua body.aq-dragging .aq-window {
+  transition: none;
+}
+
+/* its foot: a sliver of stripes, the resize corner at its end */
+html.aqua .aq-window__foot {
+  position: relative;
+  flex: none;
+  height: 15px;
+  border-top: 1px solid #a4a5a5;
+}
+
+/* the title bar: the stripes under glass, darker toward the foot */
+html.aqua .aq-titlebar {
+  position: relative;
+  display: block;
+  touch-action: none;
+  flex: none;
+  box-sizing: border-box;
+  height: 23px;
+  border: 1px solid #c1c1c1;
+  border-bottom-color: #808080;
+  border-radius: 7px 7px 0 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.025) 62%, rgba(0, 0, 0, 0.07)),
+    repeating-linear-gradient(#fff 0 1px, #f1f1f1 1px 2px, #ebebeb 2px 3px, #f1f1f1 3px 4px) 0 1px;
+  font: 13px/21px "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #000;
+  text-align: center;
+  cursor: default;
+  user-select: none;
+}
+
+html.aqua .aq-titlebar__title {
+  display: block;
+  padding: 0 78px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* close, minimise, zoom: a bead of coloured glass each, lit from
+   below, a white glint at the crown, a dark rim, a shadow under it */
+html.aqua .aq-lights {
+  position: absolute;
+  top: 3px;
+  left: 9px;
+  display: flex;
+  gap: 9px;
+}
+
+html.aqua .aq-light {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0;
+  appearance: none;
+  cursor: default;
+  width: 13px;
+  height: 13px;
+  border: 1px solid;
+  border-radius: 50%;
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.42), 0 2px 2px rgba(0, 0, 0, 0.12);
+}
+
+html.aqua .aq-light::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2px;
+  right: 2px;
+  height: 5px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: linear-gradient(#fff, rgba(255, 255, 255, 0.85) 40%, rgba(255, 255, 255, 0.1));
+}
+
+html.aqua .aq-light--close {
+  border-color: #1b0303 #5e0c0c #3a2424;
+  background:
+    radial-gradient(90% 62% at 50% 100%, #ffc3b8, rgba(255, 170, 157, 0.75) 45%, rgba(255, 150, 140, 0) 100%),
+    linear-gradient(#a82015, #c23729 28%, #dd6456 52%, #f5857b 76%, #fd9f93);
+}
+
+html.aqua .aq-light--min {
+  border-color: #290202 #8c2a0a #40382a;
+  background:
+    radial-gradient(90% 62% at 50% 100%, #fdfd9a, rgba(255, 250, 131, 0.8) 45%, rgba(255, 235, 115, 0) 100%),
+    linear-gradient(#d98a14, #efaa30 28%, #fbc850 52%, #fde468 76%, #fff27c);
+}
+
+html.aqua .aq-light--zoom {
+  border-color: #020a02 #105810 #2c3a2c;
+  background:
+    radial-gradient(90% 62% at 50% 100%, #dcff9f, rgba(200, 255, 138, 0.8) 45%, rgba(170, 235, 110, 0) 100%),
+    linear-gradient(#3f8f1f, #6fb037 28%, #8ece51 52%, #a9e56c 76%, #bdf880);
+}
+
+/* a window behind the front one: its lights go clear, its title grey */
+html.aqua .aq-window:not(.is-front) .aq-titlebar {
+  color: #6e6e6e;
+}
+
+html.aqua .aq-window:not(.is-front) .aq-light {
+  border-color: #8a8a8a #9a9a9a #a2a2a2;
+  background: linear-gradient(#e2e2e2, #d7d7d7 30%, #ebebeb 62%, #fafafa);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+/* under the pointer they say what they do */
+html.aqua .aq-light::after {
+  position: absolute;
+  inset: 0;
+  font: bold 9px/11px "Lucida Grande", Geneva, Verdana, sans-serif;
+  color: rgba(40, 10, 0, 0.72);
+  text-align: center;
+}
+
+html.aqua .aq-lights:hover .aq-light--close::after { content: "\00D7"; }
+html.aqua .aq-lights:hover .aq-light--min::after { content: "\2212"; }
+html.aqua .aq-lights:hover .aq-light--zoom::after { content: "+"; }
+
+/* the corner a window is resized by */
+html.aqua .aq-grip {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: repeating-linear-gradient(135deg, transparent 0 1.5px, #8a8a8a 1.5px 2.5px, #fff 2.5px 3.5px, transparent 3.5px 4.2px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+/* ---------- A page inside a window ----------
+   Only the document: white, edge to edge, no header or footer (the
+   menu bar and the Dock have what they held) */
+html.quiet.aqua.aq-in,
+html.quiet.aqua.aq-in body {
+  background: #fff;
+}
+
+html.quiet.aqua.aq-in .masthead,
+html.quiet.aqua.aq-in .colophon {
+  display: none;
+}
+
+html.quiet.aqua.aq-in.aq-in .sheet,
+html.quiet.aqua.aq-in.aq-in .sheet--home {
+  display: block;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+html.quiet.aqua.aq-in.aq-in .sheet__page,
+html.quiet.aqua.aq-in.aq-in .sheet--home .sheet__page,
+html.quiet.aqua.aq-in.aq-in .sheet--specimen .sheet__page {
+  display: block;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html.quiet.aqua.aq-in.aq-in .page,
+html.quiet.aqua.aq-in.aq-in .page--home {
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 16px 20px 22px;
+  border: 0;
+}
+
+/* ---------- Buttons ----------
+   Clear gel, 20 high, the seam at the middle; pressed, blue */
+html.quiet.aqua.aqua :is(.facts__more > summary, .scent__toggle, .contact__copy,
+  .paper__more, .paper__copy, .resume__download) {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 21px;
+  min-height: 0;
+  margin-block: 0;
+  padding: 0 14px;
+  border: 1px solid;
+  border-color: #7c7c7c #6d6d6d #4d4d4d;
+  border-radius: 11px;
+  background: var(--aq-gel);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.32);
+  font: 13px/19px "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #000;
+  text-decoration: none;
+  text-shadow: none;
+  white-space: nowrap;
+  opacity: 1;
+  transition: none;
+  cursor: default;
+}
+
+html.quiet.aqua.aqua :is(.facts__more > summary, .scent__toggle, .contact__copy,
+  .paper__more, .paper__copy, .resume__download):active {
+  border-color: #16207c #2b55b4 #33416b;
+  background: var(--aq-gel-blue);
+  color: #000;
+}
+
+html.quiet.aqua.aqua :is(.contact__copy, .paper__more, .paper__copy)::before,
+html.quiet.aqua.aqua :is(.contact__copy, .paper__more, .paper__copy)::after,
+html.quiet.aqua.aqua .facts__more > summary::after {
+  content: none;
+}
+
+/* ---------- The document's text ---------- */
+html.quiet.aqua.aqua .page :is(p, li, dd, dt, span, div, a, h2, h3, time) {
+  letter-spacing: 0;
+}
+
+html.quiet.aqua :is(.index__name, .reach__name, .project-item__title, .paper__name,
+  .paper__title, .essay__title, .play__name, .thing__name, .scent__name) {
+  font-weight: bold;
+}
+
+html.quiet.aqua .page :is(p, li, dd, .about__text, .essay__body) a:not([class]),
+html.quiet.aqua .page :is(.project-item__link, .contact__mail, .photos__links a, .paper__links a, .dg-links a, .sp-hero__links a) {
+  border-bottom: 0;
+  background: none;
+  color: var(--aq-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* a heading over a group: bold, on an etched line */
+html.quiet.aqua .page :is(.section-label, .writing__heading, .qu-h) {
+  padding-bottom: 3px;
+  border-bottom: 1px solid #8b8b8b;
+  box-shadow: 0 1px 0 #f0f0f0;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: bold;
+  color: #000;
+}
+
+/* lists of entries: striped, as a list view is */
+html.quiet.aqua .projects__list:not(.projects__list--across) > .project-item {
+  margin: 0 -20px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 0;
+}
+
+html.quiet.aqua .projects__list:not(.projects__list--across) > .project-item:nth-child(odd) {
+  background: #edf3fe;
+}
+
+/* a row that goes somewhere takes the selection's blue */
+html.quiet.aqua .index__row:is(:hover, :focus-visible) {
+  border-radius: 0;
+  background: var(--aq-blue);
+  color: #fff;
+  outline: 0;
+}
+
+html.quiet.aqua .index__row:is(:hover, :focus-visible) * {
+  color: #fff;
+}
+
+/* ---------- The scroll bar ----------
+   A sunken channel, a thumb of blue gel, both arrows at the foot */
+@supports not selector(::-webkit-scrollbar) {
+  html.aqua.aq-in {
+    scrollbar-color: #5a9cea #ececec;
+  }
+}
+
+html.aqua.aq-in::-webkit-scrollbar {
+  width: 15px;
+  height: 15px;
+}
+
+html.aqua.aq-in::-webkit-scrollbar-track {
+  border-left: 1px solid #a6a6a6;
+  background: linear-gradient(90deg, #c9c9c9, #dcdcdc 2px, #ececec 5px, #f6f6f6 9px, #fdfdfd 12px, #f2f2f2);
+}
+
+html.aqua.aq-in::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-left-width: 2px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(rgba(255, 255, 255, 0) 0 7px, rgba(255, 255, 255, 0.16) 9px 11px, rgba(255, 255, 255, 0) 13px 16px),
+    linear-gradient(90deg, #779edd, #8db9e7 14%, #8ab7e7 26%, #80b3e8 38%, #3e8be1 46%, #519bed 56%, #65aefb 66%, #84ceff 82%, #91dcff 92%, #88d1ff);
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px #0f3fae, inset 0 2px 2px rgba(255, 255, 255, 0.55), inset 0 -2px 2px rgba(190, 240, 255, 0.6);
+}
+
+html.aqua.aq-in::-webkit-scrollbar-button:vertical {
+  display: none;
+}
+
+html.aqua.aq-in::-webkit-scrollbar-button:vertical:end:decrement,
+html.aqua.aq-in::-webkit-scrollbar-button:vertical:end:increment {
+  display: block;
+  height: 16px;
+  border-top: 1px solid #a6a6a6;
+  border-left: 1px solid #a6a6a6;
+  background-color: #f6f6f6;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+}
+
+html.aqua.aq-in::-webkit-scrollbar-button:vertical:end:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='6'%3E%3Cpath d='M3.5 0 7 6H0z' fill='%23333'/%3E%3C/svg%3E"), linear-gradient(90deg, #dedede, #f4f4f4 40%, #fff);
+}
+
+html.aqua.aq-in::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='6'%3E%3Cpath d='M0 0h7L3.5 6z' fill='%23333'/%3E%3C/svg%3E"), linear-gradient(90deg, #dedede, #f4f4f4 40%, #fff);
+}
+
+html.aqua.aq-in::-webkit-scrollbar-button:vertical:end:active {
+  background-color: #9cc6f3;
+  background-image: linear-gradient(90deg, #6aa5ea, #9fd0fb);
+}
+
+/* ---------- The Dock (built by aqua.js) ----------
+   A pale shelf the desktop shows through, a light line inside a dark
+   one round it; on it the profiles, each a bead of glass */
+html.aqua .aq-dock {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: var(--aq-dock);
+  padding: 0 10px 5px;
+  box-sizing: border-box;
+  border: 1px solid rgba(8, 36, 96, 0.62);
+  border-bottom: 0;
+  background: rgba(255, 255, 255, 0.41);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.26), inset -1px 0 0 rgba(255, 255, 255, 0.26);
+  transform: translateX(-50%);
+}
+
+html.aqua .aq-dock__icon {
+  --d: calc(44px * var(--s, 1));
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background:
+    radial-gradient(82% 58% at 50% 104%, var(--glow), rgba(255, 255, 255, 0) 72%),
+    radial-gradient(circle at 50% 42%, var(--mid) 12%, var(--deep) 96%);
+  box-shadow:
+    inset 0 0 0 0.5px var(--rim),
+    inset 0 -1px 3px rgba(255, 255, 255, 0.5),
+    0 3px 4px rgba(0, 0, 40, 0.5),
+    0 7px 6px -3px rgba(0, 0, 40, 0.45);
+  color: #fff;
+  cursor: default;
+  --mid: #7db8f5;
+  --deep: #1c5fc0;
+  --glow: #c2ecff;
+  --rim: #0a3a8a;
+}
+
+/* the glint: over the mark, as if it sat under the glass */
+html.aqua .aq-dock__icon::after {
+  content: "";
+  position: absolute;
+  top: 3%;
+  left: 14%;
+  right: 14%;
+  height: 46%;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.38) 55%, rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+html.aqua .aq-dock__icon svg {
+  width: 50%;
+  height: 50%;
+  margin-top: 8%;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+
+html.aqua .aq-dock__icon[data-aq="linkedin"] { --mid: #4aa3ee; --deep: #0a55a8; --glow: #a9e2ff; --rim: #063a78; }
+html.aqua .aq-dock__icon[data-aq="github"] { --mid: #8d95a1; --deep: #23272e; --glow: #d9e2ee; --rim: #0c0e12; }
+html.aqua .aq-dock__icon[data-aq="x"] { --mid: #5c5c5c; --deep: #0b0b0b; --glow: #c9c9c9; --rim: #000; }
+html.aqua .aq-dock__icon[data-aq="instagram"] { --mid: #f0589a; --deep: #8a1fb0; --glow: #ffd98a; --rim: #5a0f78; }
+html.aqua .aq-dock__icon[data-aq="substack"] { --mid: #ff9a52; --deep: #e2500a; --glow: #ffe2a8; --rim: #9a3204; }
+html.aqua .aq-dock__icon[data-aq="spotify"] { --mid: #5fe08a; --deep: #129a3e; --glow: #d6ffb8; --rim: #0a5c24; }
+
+/* with its own icon the bead is not needed: the picture stands on the
+   shelf, a little taller than it, as the Dock's icons do */
+html.aqua .aq-dock__icon.has-art {
+  --d: calc(52px * var(--s, 1));
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html.aqua .aq-dock__icon.has-art::after,
+html.aqua .aq-dock__icon.has-art svg {
+  display: none;
+}
+
+html.aqua .aq-dock__art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 30, 0.45));
+}
+
+/* its name, above it: black on a pale halo */
+html.aqua .aq-dock__label {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  display: none;
+  font: bold 14px/1 "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  color: #000;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 1px 3px #fff, 0 -1px 3px #fff;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+html.aqua .aq-dock__icon:is(:hover, :focus-visible) .aq-dock__label {
+  display: block;
+}
+
+html.aqua .aq-dock__icon:focus-visible {
+  outline: 0;
+  --s: 1.5;
+}
+
+/* minimised windows wait past a divider, each a small sheet */
+html.aqua .aq-dock__minis {
+  display: none;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100%;
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(8, 36, 96, 0.55);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.3);
+}
+
+html.aqua .aq-dock.has-minis .aq-dock__minis {
+  display: flex;
+}
+
+html.aqua .aq-dock__mini {
+  position: relative;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+html.aqua .aq-dock__mini-page {
+  position: absolute;
+  inset: 2px 0 0;
+  border-radius: 2px 2px 0 0;
+  background:
+    linear-gradient(#c9c9c9, #c9c9c9) 4px 14px / 24px 1px no-repeat,
+    linear-gradient(#c9c9c9, #c9c9c9) 4px 19px / 30px 1px no-repeat,
+    linear-gradient(#c9c9c9, #c9c9c9) 4px 24px / 18px 1px no-repeat,
+    radial-gradient(circle, #e0483c 60%, transparent 70%) 2px 2px / 4px 4px no-repeat,
+    radial-gradient(circle, #f1b233 60%, transparent 70%) 8px 2px / 4px 4px no-repeat,
+    radial-gradient(circle, #6cc33f 60%, transparent 70%) 14px 2px / 4px 4px no-repeat,
+    linear-gradient(#f4f4f4 0 8px, #9a9a9a 8px 9px, #fff 9px);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.45), 0 3px 5px rgba(0, 0, 40, 0.5);
+}
+
+html.aqua .aq-dock__mini:is(:hover, :focus-visible) .aq-dock__label {
+  display: block;
+}
+
+/* ---------- Page by page ---------- */
+html.quiet.aqua.aqua .photos__grid {
+  width: auto;
+  margin-inline: 0;
+}
+
+/* the specimen is of another face: inside the window it keeps its own */
+html.quiet.aqua.aq-in.aq-in.qu-lagunita .page {
+  --qu-font: "Lagunita", "Iowan Old Style", Georgia, serif;
+  --size: 18.5px;
+  --small: 15.5px;
+  font-family: var(--qu-font);
+  font-size: 18.5px;
+}
+
+/* ---------- Small screens ----------
+   No room to arrange windows: each fills the desktop, the newest on top */
+@media (max-width: 40rem) {
+  html.aqua .aq-menubar__clock {
+    visibility: hidden;
+    padding: 0;
+    width: 0;
+    overflow: hidden;
+  }
+
+  html.aqua .aq-window {
+    inset: 4px 4px calc(var(--aq-dock) + 8px) !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0;
+  }
+
+  html.aqua .aq-grip {
+    display: none;
+  }
+
+  html.quiet.aqua.aq-in.aq-in .page,
+  html.quiet.aqua.aq-in.aq-in .page--home {
+    padding: 14px 14px 18px;
+  }
+
+  html.quiet.aqua .projects__list:not(.projects__list--across) > .project-item {
+    margin: 0 -14px;
+    padding: 10px 14px;
+  }
+
+  html.aqua {
+    --aq-dock: 50px;
+  }
+
+  html.aqua .aq-dock__icon,
+  html.aqua .aq-dock__icon.has-art {
+    --d: calc(42px * var(--s, 1));
+  }
+}

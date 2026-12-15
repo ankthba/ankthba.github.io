@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <!-- Before paint: the Aqua look, if it was left switched on, and whether this page is inside one of its windows (aqua.js) -->
+  <script>try { if (localStorage.getItem('look') === 'aqua') document.documentElement.classList.add('aqua'); if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>
     /* Before paint: mark the root (scripts are running) */
     document.documentElement.classList.add('js');
@@ -207,6 +209,7 @@
   }
   </script>
   <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
+  <link rel="stylesheet" href="/assets/css/aqua.css?v=11">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -269,6 +272,7 @@
   <script src="/assets/js/peek.js"></script>
   <script src="/assets/js/listening.js"></script>
   <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/aqua.js?v=8"></script>
   <script src="/assets/js/quiet.js?v=6"></script>
   <script>
     /* Ten quick clicks on the name: the site with no stylesheet (/plain/).

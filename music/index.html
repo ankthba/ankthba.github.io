@@ -8,6 +8,10 @@
   <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <!-- Before paint: the iPod type, if it was left switched on (music.js) -->
+  <script>try { if (localStorage.getItem('music-type') === 'ipod') document.documentElement.classList.add('ipod'); } catch (e) {}</script>
+  <!-- Before paint: inside a window of the Aqua desktop (aqua.js), only the document shows -->
+  <script>try { if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Music | Aniketh Bandlamudi</title>
   <meta name="description" content="What Aniketh Bandlamudi is listening to, live from Spotify.">
@@ -29,7 +33,7 @@
   <link rel="stylesheet" href="/assets/fonts/lagunita/lagunita.css">
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/pencil.css">
-  <link rel="stylesheet" href="/assets/css/music.css?v=7">
+  <link rel="stylesheet" href="/assets/css/music.css?v=8">
   <link rel="icon" type="image/jpeg" href="/assets/img/anikethFavicon.jpg">
   <script type="application/ld+json">
   {
@@ -72,6 +76,7 @@
   }
   </script>
   <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
+  <link rel="stylesheet" href="/assets/css/ipod.css?v=1">
 </head>
 <body>
   
@@ -99,7 +104,9 @@
 
     <main class="page music" id="main" data-music data-src="https://raw.githubusercontent.com/ankthba/ankthba.github.io/listening-data/music.json" data-live="https://aniketh-now.ankthba.workers.dev/">
       <h1 class="page-title">Music</h1>
-      <p class="music__lede">What I&rsquo;m listening to, live from Spotify.</p>
+      <p class="music__lede"><span>What I&rsquo;m listening to, live from Spotify.</span>
+        <!-- Sets the whole page in the iPod photo's bitmap typeface (music.js). -->
+        <button type="button" class="switch__option ipod-type" data-ipod-type aria-pressed="false" hidden>iPod type</button></p>
 
       <!-- Shown by music.js while the Worker can't ask Spotify. -->
       <section class="off" role="status" aria-label="Off the air" data-notice hidden>
@@ -527,7 +534,7 @@
   </div>
   <script src="/assets/js/site.js"></script>
   <script src="/assets/js/peek.js"></script>
-  <script src="/assets/js/music.js?v=8"></script>
+  <script src="/assets/js/music.js?v=9"></script>
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/quiet.js?v=6"></script>
 </body>

@@ -1405,3 +1405,12 @@ a.stop__song:hover {
     margin-bottom: 0;
   }
 }
+
+/* the opening line, with the iPod switch (ipod.css) at its far end */
+.music__lede {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2) var(--s6);
+}

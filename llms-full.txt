@@ -46,6 +46,7 @@ Led software for a 25-member team, owning systems engineering and control softwa
 
 ## Writing
 
+- "A Few Words on a Screen." Aniketh Bandlamudi. Essay, December 12, 2026. https://aniketh.net/writing/#a-few-words-on-a-screen (also on Substack: https://ankthba.substack.com/p/a-few-words-on-a-screen). Written a year after an early-decision deferral, now from the University of Virginia, for students waiting on their own decisions: how one word on a screen felt like a whole future lost, and why it all turns out fine wherever you end up.
 - "What You Owe." Aniketh Bandlamudi. Essay, August 18, 2026. https://aniketh.net/writing/ (also on Substack: https://ankthba.substack.com/p/what-you-owe). Argues that public benefit is not a category of projects or a status symbol but duration: the point where quitting costs someone other than yourself. Draws on building OCRadar from eighth grade, and on how a reward system that pays out at launch leaves many student projects and nonprofits unfinished.
 
 ## Projects

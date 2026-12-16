@@ -1,4 +1,6 @@
 User-agent: *
+# Personal photos in essays stay out of search and training.
+Disallow: /assets/img/writing/
 Allow: /
 
 # AI search and assistant crawlers are welcome too. A summary of the site
@@ -18,6 +20,7 @@ User-agent: Bingbot
 User-agent: DuckAssistBot
 User-agent: meta-externalagent
 User-agent: CCBot
+Disallow: /assets/img/writing/
 Allow: /
 
 Sitemap: https://aniketh.net/sitemap.xml

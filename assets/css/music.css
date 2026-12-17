@@ -442,6 +442,32 @@ a.track:hover {
   color: var(--gray);
 }
 
+/* ---------- Under Rising ---------- */
+.aside {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: var(--s2);
+  align-items: center;
+  margin-top: var(--s12);
+}
+
+.aside__face img {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--hover);
+}
+
+.aside .tracks {
+  margin-inline: 0 calc(var(--pad) * -1);
+}
+
+[data-rising]:empty + .aside {
+  margin-top: 0;
+}
+
 /* ---------- Standouts: rows ----------
    What each stands out for, the thing itself, and its figure. Two
    columns of five. */

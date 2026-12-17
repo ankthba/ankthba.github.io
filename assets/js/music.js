@@ -577,7 +577,7 @@
       var tail = el('span', 'track__count', (risen ? 'from ' + num(item.before) + ' to ' : 'new, ') + plural(item.plays, 'play', 'plays'));
       list.appendChild(track(item, null, tail));
     });
-    $('[data-rising-block]').hidden = !items.length;
+    $('[data-rising-block]').hidden = !items.length && !$('[data-aside]');
   }
 
   /* Standouts, in rows: what each stands out for, the song, album,

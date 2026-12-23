@@ -15,7 +15,7 @@ Before UVA he led software for Oakton's robotics teams for four years. He has al
 ### OCRadar
 Founder and President, May 2022 to present. Vienna, Virginia. https://ocradar.com/
 
-A nonprofit building an AI-powered, computer-vision mobile platform for early oral cancer detection. Aniketh founded it and first built the app in eighth grade, and leads a team of four. The team published research on a CNN that detects oral squamous cell carcinoma with 98% accuracy, paired with custom hardware for consistent image capture (arXiv:2510.16235).
+A nonprofit building an AI-powered, computer-vision mobile platform for early oral cancer detection. Aniketh founded it and first built the app in eighth grade, and leads a team of four. The team published research on a CNN that detects oral squamous cell carcinoma with 97.8% precision and 95.3% recall in validation, paired with custom hardware for consistent image capture (arXiv:2510.16235).
 
 ### Alarm.com
 Engineering Intern, May 2026. Tysons, Virginia.

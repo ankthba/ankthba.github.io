@@ -1,21 +1,16 @@
 # Aniketh Bandlamudi
 
-> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected May 2030) and the founder of Pragmatic Research, Inc. and OCRadar. Pragmatic is the system of record for AI agents. OCRadar is a nonprofit building an AI app that helps catch oral cancer early. He also built Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
+> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected May 2030) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
 
 Source: https://aniketh.net. Everything here is taken from the pages of that site and from his resume (https://aniketh.net/assets/media/Aniketh-Bandlamudi-Resume.pdf). Contact: me@aniketh.net.
 
 ## About
 
-Aniketh studies computer science and applied mathematics at the University of Virginia. Right now he is building Pragmatic, the system of record for AI agents, and OCRadar, which uses AI to help catch oral cancer early. He started OCRadar in eighth grade, and it has since been covered by WTOP, The Korea Times and others. He has also published research on using neural networks to detect oral cancer. He built Haze, a weather app for iPhone, and builds fun projects in his free time.
+Aniketh studies computer science and applied mathematics at the University of Virginia. Right now he is building Pragmatic, a system of record for AI agents, and OCRadar, which uses AI to help catch oral cancer early. He started OCRadar in eighth grade, and it has since been covered by WTOP, The Korea Times and others. He has also published research on using neural networks to detect oral cancer. He built Haze, a weather app for iPhone, and builds fun projects in his free time.
 
 Before UVA he led software for Oakton's robotics teams for four years. He has also interned at Alarm.com, attended Y Combinator's AI Startup School, and spoken at the Tech Roast Show. Outside work he is an aviation and landscape photographer. His photos have been featured by more than a dozen airlines and airports, including United, Washington Dulles and Lufthansa, with special recognition from Korean Air and BLACKPINK. He also writes, and is usually outdoors with music playing.
 
 ## Work
-
-### Pragmatic (Pragmatic Research, Inc.)
-Founder and engineer, January 2026 to present. Remote. https://aniketh.net/pragmatic/
-
-Pragmatic is the system of record for AI agents: every model call and tool call an agent makes through it is written to a tamper-evident journal, so a run can be replayed exactly without calling the model, and a crashed run resumes where it stopped without repeating finished work. Underneath is a zero-dependency durable execution runtime written in Rust, with an append-only step journal at 230 ns per append and flat latency through one million entries, passing a 1000/1000 replay-determinism test suite. Agent execution and replay are formalized with a probabilistic process calculus. Pragmatic was incorporated as Pragmatic Research, Inc., a Delaware C-corp, in August 2026.
 
 ### OCRadar
 Founder and President, May 2022 to present. Vienna, Virginia. https://ocradar.com/
@@ -25,12 +20,12 @@ A nonprofit building an AI-powered, computer-vision mobile platform for early or
 ### Alarm.com
 Engineering Intern, May 2026. Tysons, Virginia.
 
-Supported hardware QA for home security systems by configuring and integrating devices (locks, sensors, lighting) into automated testing workflows. Soldered buck converters and embedded boards, assembled RJ45 Ethernet cables, provisioned Raspberry Pi units for test automation, and built an internal software tool for lab device management.
+Supported hardware QA for home security systems by configuring and integrating devices (locks, sensors, lighting) into automated testing workflows. Soldered buck converters and embedded boards, assembled RJ45 Ethernet cables, provisioned Raspberry Pi units for test automation, and extended the lab's internal web portal with an audit-log dashboard, account and role management, and automated log retention.
 
 ### Oakton Robotics
 FRC Software Lead (December 2023 to October 2025) and FTC R&D Captain and Software Lead (September 2022 to May 2026). Vienna, Virginia.
 
-Led software for a 25-member team, owning systems engineering and control software for competition robots. Oversaw robot design and programming over four seasons, earning finalist, innovation and creativity awards, and ran STEM workshops and community outreach.
+Led 13 programmers on a 25-member FRC team, building swerve-drive autonomous routines in Java with PathPlanner path following and Limelight vision for pose estimation. Co-developed one-button alignment that drives to the nearest AprilTag scoring position with PID control. Won FRC Innovation in Control, two Creativity Awards and an event Finalist finish, and the FTC Motivate Award for STEM outreach. Mentored an FTC team to the 2025 World Championship.
 
 ## Education
 
@@ -51,6 +46,7 @@ Led software for a 25-member team, owning systems engineering and control softwa
 
 ## Projects
 
+- Pragmatic (https://aniketh.net/pragmatic/), January 2026 to present: a system of record for AI agents: every model call and tool call an agent makes through it is written to a tamper-evident journal, so a run can be replayed exactly without calling the model, and a crashed run resumes where it stopped without repeating finished work. Underneath is a zero-dependency durable execution runtime written in Rust, with an append-only step journal at about 440 ns per append and flat latency through one million entries, passing a 1000/1000 replay-determinism test suite. Agent execution and replay are formalized with a probabilistic process calculus. Formerly incorporated as Pragmatic Research, Inc.
 - Genzo (https://aniketh.net/projects/): a film camera for iPhone that shoots single-frame Bayer RAW, with none of the phone's multi-frame fusion, and develops it through its own color pipeline. Frames are decoded with Core Image into scene-linear Rec. 2020 and rendered by a parametric look model (an AgX-style display transform, per-hue shifts in OKLab, grain and clarity) baked into 3D LUTs and calibrated with a ΔE2000 fitting harness; the same graph drives a live 30 fps Metal viewfinder. Five original film looks with tunable recipes, the original DNG kept for redevelopment, .cube LUT import, and manual ISO, shutter and exposure compensation, in Swift 6 and SwiftUI with Liquid Glass. Coming soon, for iOS 26 or later.
 - Haze (https://aniketh.net/haze/): a weather app for iPhone, iPad, Mac and Apple Watch, built solo in Swift. Big serif numerals, skies that shift with the day, radar, widgets, Live Activities, Siri, background rain alerts, and forecasts that blend the ECMWF, GFS and ICON models and are corrected against National Weather Service station data. 5-star rated. Free on the App Store, with no ads, accounts or tracking: https://apps.apple.com/us/app/haze-beautiful-weather/id6777465735
 - Meridian (https://github.com/ankthba/meridian): a fast, native market terminal for the Mac on a Rust core of about 68,000 lines bridged to SwiftUI with UniFFI. Imports a broker's CSV without linking an account, tracks SEC filings for what you own, streams 2,000 live symbols at 60 fps, and includes an AI analyst built on Claude.
@@ -79,7 +75,7 @@ Led software for a 25-member team, owning systems engineering and control softwa
 
 ## Skills
 
-Languages: Java, C++, Python, Rust, Swift, TypeScript, HTML/CSS/JavaScript. Also PyTorch, computer vision, iOS and watchOS development, embedded systems, WPILib, KiCad, Figma, Fusion 360.
+Languages: Rust, Swift, Python, TypeScript/JavaScript, C++, Java, SQL, HTML/CSS. Frameworks and libraries: PyTorch, Core ML, SwiftUI, Metal, React, Next.js, UniFFI, DuckDB, Claude API. Tools and hardware: Git, GitHub Actions, Docker, Xcode, Claude Code, Codex, Lean 4, Figma, KiCad, Fusion 360.
 
 ## Elsewhere
 

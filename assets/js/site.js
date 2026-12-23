@@ -304,7 +304,7 @@
     { group: 'Elsewhere', title: 'Instagram', sub: '@ankthba, and @aniketh.png for photographs', url: 'https://www.instagram.com/ankthba/' },
     { group: 'Elsewhere', title: 'Substack', sub: 'ankthba.substack.com', url: 'https://ankthba.substack.com/' },
     { group: 'Elsewhere', title: 'Spotify', sub: 'What I listen to', url: 'https://open.spotify.com/user/9boft0x75s9wyfvm6qqppyb6t' },
-    { group: 'Elsewhere', title: 'Pragmatic', sub: 'The system of record for AI agents', url: '/pragmatic/' },
+    { group: 'Elsewhere', title: 'Pragmatic', sub: 'A system of record for AI agents', url: '/pragmatic/' },
     { group: 'Elsewhere', title: 'OCRadar', sub: 'AI that helps catch oral cancer early', url: 'https://ocradar.com/' },
     { group: 'Elsewhere', title: 'Haze', sub: 'Weather for iPhone, iPad, Mac and Apple Watch', url: '/haze/' },
     { group: 'Do', title: 'Copy email address', sub: 'me@aniketh.net', url: 'copy:me@aniketh.net' },

@@ -25,7 +25,7 @@ Supported hardware QA for home security systems by configuring and integrating d
 ### Oakton Robotics
 FRC Software Lead (December 2023 to October 2025) and FTC R&D Captain and Software Lead (September 2022 to May 2026). Vienna, Virginia.
 
-Led 13 programmers on a 25-member FRC team, building swerve-drive autonomous routines in Java with PathPlanner path following and Limelight vision for pose estimation. Co-developed one-button alignment that drives to the nearest AprilTag scoring position with PID control. Won FRC Innovation in Control, two Creativity Awards and an event Finalist finish, and the FTC Motivate Award for STEM outreach. Mentored an FTC team to the 2025 World Championship.
+Led 13 programmers on a 25-member FRC team and built localization for a swerve-drive robot in Java, fusing AprilTag vision, wheel odometry and gyro data into a live field position. Developed autonomous routines and one-button PID alignment to the nearest AprilTag scoring position. Won FRC Innovation in Control, two Creativity Awards and an event Finalist finish, and the FTC Motivate Award for STEM outreach. Mentored an FTC team to the 2025 World Championship.
 
 ## Education
 

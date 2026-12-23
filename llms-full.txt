@@ -75,7 +75,7 @@ Led 13 programmers on a 25-member FRC team, building swerve-drive autonomous rou
 
 ## Skills
 
-Languages: Rust, Swift, Python, TypeScript/JavaScript, C++, Java, SQL, HTML/CSS. Frameworks and libraries: PyTorch, Core ML, SwiftUI, Metal, React, Next.js, UniFFI, DuckDB, Claude API. Tools and hardware: Git, GitHub Actions, Docker, Xcode, Claude Code, Codex, Lean 4, Figma, KiCad, Fusion 360.
+Languages: Java, Python, C++, Swift, TypeScript/JavaScript, SQL, HTML/CSS, Rust. Frameworks and libraries: PyTorch, Core ML, SwiftUI, Metal, React, Next.js, Claude API. Tools and hardware: Git, GitHub Actions, Docker, Xcode, Claude Code, Codex, Lean 4, Figma, KiCad, Fusion 360.
 
 ## Elsewhere
 

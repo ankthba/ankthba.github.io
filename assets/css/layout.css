@@ -223,7 +223,7 @@ html.quiet.aqua .index[aria-label="Lately"] .index__name { display: inline-block
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .masthead:not(.masthead--home) .masthead__name { display: block; }
   /* the pages in three rows of four, in the same place on every page */
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .masthead .masthead__nav { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; font-size: min(1.0625rem, 4.4vw); line-height: 1.6; }
-  :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .masthead--home .masthead__name { width: min-content; margin-top: 5rem; font-size: min(19.5vw, 9rem); white-space: normal; }
+  :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .masthead--home .masthead__name { width: min-content; margin-top: 5rem; font-size: min(18.2vw, 8.5rem); white-space: normal; }
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .colophon .colophon__inner { flex-direction: column-reverse; }
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .page > :is(.page-title, .dg-label) { padding-top: clamp(2.5rem, 9svh, 5rem); font-size: min(17vw, 8rem); }
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi).quiet .projects__list { gap: 4.5rem; }
@@ -238,7 +238,7 @@ html.quiet.aqua .index[aria-label="Lately"] .index__name { display: inline-block
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .photo-item { margin-bottom: 0.75rem; }
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .photos__grid { column-gap: 0.75rem; }
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .things__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .contact__address { font-size: 13.4vw; }
+  :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .contact__address { font-size: 12.6vw; }
   :root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) .contact__elsewhere .reach { grid-template-columns: repeat(2, auto); }
 }
 
@@ -271,5 +271,6 @@ html.quiet.aqua .index[aria-label="Lately"] .index__name { display: inline-block
 }
 
 /* large words are in Lagunita's display cut in every browser: some would
-   set them in the text cut, which is heavier and too tight at this size */
-:root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) :is(.masthead--home .masthead__name, .page-title, .dg-label, .essay__title, .paper__name, .contact__address, .project-item__title) { font-optical-sizing: none; font-variation-settings: "opsz" 72; }
+   set them in the text cut, which is heavier and too tight at this size.
+   At this weight and this spacing no two letters of a title touch. */
+:root:root:root.quiet:not(.aqua, .aq-in, .qu-hi) :is(.masthead--home .masthead__name, .page-title, .dg-label, .essay__title, .paper__name, .contact__address, .project-item__title, .sp-hero__name) { font-weight: 340; letter-spacing: 0; font-variant-ligatures: no-common-ligatures; font-optical-sizing: none; font-variation-settings: "opsz" 72; }

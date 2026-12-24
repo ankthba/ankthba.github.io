@@ -16,7 +16,7 @@
 
   /* ---------- Reading a page ---------- */
 
-  var LOOK = ['fontStyle', 'fontWeight', 'fontSize', 'fontFamily', 'letterSpacing', 'wordSpacing', 'fontVariantNumeric',
+  var LOOK = ['fontStyle', 'fontWeight', 'fontSize', 'fontFamily', 'letterSpacing', 'wordSpacing', 'fontVariantNumeric', 'fontVariantLigatures',
     'fontFeatureSettings', 'fontVariationSettings', 'textTransform', 'color'];
 
   function shows(el) {

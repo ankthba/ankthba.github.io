@@ -226,6 +226,11 @@
 
   var sheet = null, before = null, frame = 0;
 
+  /* a phone says it was resized as a page opens, and as its address bar
+     comes and goes; only a new width is one */
+  var width = innerWidth;
+  function resized() { if (innerWidth !== width) end(); }
+
   function end() {
     var items;
     if (sheet) sheet.remove();
@@ -235,7 +240,7 @@
     root.classList.remove('turning', 'turning-set');
     removeEventListener('wheel', end);
     removeEventListener('touchmove', end);
-    removeEventListener('resize', end);
+    removeEventListener('resize', resized);
     removeEventListener('keydown', end);
     dispatchEvent(new Event('turned'));
   }
@@ -253,7 +258,9 @@
     old.topEl = box('left:0;top:0;width:100%;', sheet);
     old.top.concat(old.home ? [] : old.name).forEach(function (p) { write(p, old.topEl, 0); });
     root.appendChild(sheet);
-    ['wheel', 'touchmove', 'resize', 'keydown'].forEach(function (what) { addEventListener(what, end, { passive: true }); });
+    width = innerWidth;
+    addEventListener('resize', resized);
+    ['wheel', 'touchmove', 'keydown'].forEach(function (what) { addEventListener(what, end, { passive: true }); });
     setTimeout(function () { if (before === old) end(); }, 4000);
   }
 

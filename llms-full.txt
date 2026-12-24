@@ -1,6 +1,6 @@
 # Aniketh Bandlamudi
 
-> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected May 2030) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
+> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected 2029) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
 
 Source: https://aniketh.net. Everything here is taken from the pages of that site and from his resume (https://aniketh.net/assets/media/Aniketh-Bandlamudi-Resume.pdf). Contact: me@aniketh.net.
 
@@ -29,7 +29,7 @@ Led 13 programmers on a 25-member FRC team and built localization for a swerve-d
 
 ## Education
 
-- University of Virginia, School of Engineering and Applied Science, Charlottesville, Virginia. B.S. Computer Science, expected May 2030; minors in Applied Mathematics and Philosophy (planned). Coursework: Data Structures and Algorithms 1 (CS 2100), Discrete Mathematics and Theory 1 (CS 2120), Computer Systems and Organization 1 (CS 2130), Multivariable Calculus (APMA 2120), UVA in Silicon Valley Technology Entrepreneurship (ENGR 2595). Activities: UVA Solar Car Team (embedded software), IEEE UVA Student Chapter.
+- University of Virginia, School of Engineering and Applied Science, Charlottesville, Virginia. B.S. Computer Science, expected 2029; minors in Applied Mathematics and Philosophy (planned). Coursework: Data Structures and Algorithms 1 (CS 2100), Discrete Mathematics and Theory 1 (CS 2120), Computer Systems and Organization 1 (CS 2130), Multivariable Calculus (APMA 2120), UVA in Silicon Valley Technology Entrepreneurship (ENGR 2595). Activities: UVA Solar Car Team (embedded software), IEEE UVA Student Chapter.
 - Y Combinator AI Startup School, San Francisco, California.
 - Oakton High School, Vienna, Virginia. Advanced Studies Diploma. GPA 4.5/4.0. 18 AP courses. Activities: FRC Software Lead, FTC Team Captain and Software Lead, CodeBase Co-President, National Honor Society, CyberPatriot.
 

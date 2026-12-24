@@ -1,13 +1,13 @@
 # Aniketh Bandlamudi
 
-> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected May 2030) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
+> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected 2029) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
 
 This is his personal site, aniketh.net. The facts below are taken from its pages. For a longer version with work history, projects and press in full, read https://aniketh.net/llms-full.txt.
 
 ## Key facts
 
 - Name: Aniketh Bandlamudi
-- Education: University of Virginia, School of Engineering and Applied Science, B.S. Computer Science, expected May 2030; minors in Applied Mathematics and Philosophy (planned). Oakton High School (Vienna, Virginia), Advanced Studies Diploma. Y Combinator AI Startup School.
+- Education: University of Virginia, School of Engineering and Applied Science, B.S. Computer Science, expected 2029; minors in Applied Mathematics and Philosophy (planned). Oakton High School (Vienna, Virginia), Advanced Studies Diploma. Y Combinator AI Startup School.
 - Founder and President of OCRadar, May 2022 to present
 - Engineering Intern at Alarm.com, May 2026
 - Creator of Pragmatic, January 2026 to present (formerly incorporated as Pragmatic Research, Inc.)

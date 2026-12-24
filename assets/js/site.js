@@ -291,7 +291,7 @@
      every word typed must match somewhere. Arrows move, Return opens,
      Escape closes. */
   var SOURCES = [
-    ['/', 'Pages'], ['/work/', 'Work'], ['/education/', 'Education'],
+    ['/', 'Pages'], ['/about/', 'Pages'], ['/work/', 'Work'], ['/education/', 'Education'],
     ['/projects/', 'Projects'], ['/design/', 'Design'], ['/research/', 'Research'], ['/research/agentical/', 'Research'], ['/research/hypnagogia/', 'Research'], ['/writing/', 'Writing'], ['/press/', 'Press'],
     ['/photos/', 'Photos'], ['/fragrance/', 'Fragrance'], ['/things/', 'Things'], ['/contact/', 'Pages'],
     ['/resume/', 'Pages'], ['/music/', 'Pages']
@@ -315,7 +315,7 @@
     { group: 'Do', title: 'Dark theme', sub: '', url: 'theme:dark' }
   ];
 
-  var STORE = 'search-index-v1';
+  var STORE = 'search-index-v2';
   var index = null;
   var building = null;
 
@@ -328,7 +328,7 @@
     var items = [];
     var name = clean((doc.querySelector('title') || {}).textContent).replace(/\s*\|\s*Aniketh Bandlamudi$/, '');
     var about = (doc.querySelector('meta[name="description"]') || { content: '' }).content;
-    items.push({ group: 'Pages', title: path === '/' ? 'About' : name, sub: clean(about), text: '', url: path });
+    items.push({ group: 'Pages', title: path === '/' ? 'Home' : name, sub: clean(about), text: '', url: path });
 
     doc.querySelectorAll('.project-item').forEach(function (item) {
       var title = clean((item.querySelector('.project-item__title') || {}).textContent);
@@ -520,7 +520,7 @@
       var picks = SUGGESTED.map(function (t) {
         return pages.filter(function (p) { return p.title === t; })[0];
       }).filter(Boolean);
-      if (!picks.length) picks = SUGGESTED.map(function (t) { return { group: 'Pages', title: t, sub: '', url: '/' + (t === 'About' ? '' : t === 'Photography' ? 'photos/' : t.toLowerCase() + '/') }; });
+      if (!picks.length) picks = SUGGESTED.map(function (t) { return { group: 'Pages', title: t, sub: '', url: '/' + (t === 'Photography' ? 'photos/' : t.toLowerCase() + '/') }; });
       return { words: words, items: picks.concat(FIXED.filter(function (f) { return f.group === 'Do'; }).slice(0, 3)) };
     }
     var ranked = [];

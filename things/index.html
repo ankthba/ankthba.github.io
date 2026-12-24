@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-  <!-- Before paint: the Aqua look, if it was left switched on, and whether this page is inside one of its windows (aqua.js) -->
-  <script>try { if (localStorage.getItem('look') === 'aqua') document.documentElement.classList.add('aqua'); if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Things | Aniketh Bandlamudi</title>
   <meta name="description" content="The things Aniketh Bandlamudi uses every day.">
@@ -32,8 +30,11 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/pencil.css">
   <link rel="icon" type="image/jpeg" href="/assets/img/anikethFavicon.jpg">
-  <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
-  <link rel="stylesheet" href="/assets/css/aqua.css?v=11">
+  <link rel="stylesheet" href="/assets/css/quiet.css?v=32">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=22">
+  <link rel="stylesheet" href="/assets/css/motion.css?v=14">
+  <script src="/assets/js/flow.js?v=25"></script>
+  <link rel="expect" href="#foot" blocking="render">
 </head>
 <body>
   
@@ -41,7 +42,7 @@
   <div class="sheet">
     <div class="sheet__page">
       <header class="masthead">
-        <a class="masthead__name" href="/">Aniketh Bandlamudi</a>
+        <a class="masthead__name" href="/"><span>Aniketh</span> <span>Bandlamudi</span></a>
         <nav class="masthead__nav" aria-label="Pages">
         <a href="/work/" class="masthead__nav-link">Work</a>
         <a href="/education/" class="masthead__nav-link">Education</a>
@@ -64,27 +65,27 @@
         <p class="music__lede">The things I use every day.</p>
         <ul class="things__grid">
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/macbook-pro-16-inch.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/macbook-pro-16-inch.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <span class="thing__name">MacBook Pro 16-inch</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/ipad-pro-11-inch.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/ipad-pro-11-inch.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <span class="thing__name">iPad Pro 11-inch</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/apple-pencil-pro.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Apple Pencil Pro</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
               <img class="thing__art" src="/assets/img/things/iphone-14-pro.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <span class="thing__name">iPhone 14 Pro</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/apple-watch-series-10.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Apple Watch Series 10</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
@@ -100,189 +101,39 @@
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/fujifilm-x-t5-with-16-80mm.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/fujifilm-x-t5-with-16-80mm.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <span class="thing__name">Fujifilm X-T5 with 16-80mm</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/moleskine-notebook.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/apple-watch-series-10.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Moleskine notebook</span>
+                <span class="thing__name">Apple Watch Series 10</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/memobottle-a6.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/apple-watch-milanese-loop-slate.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Memobottle A6</span>
+                <span class="thing__name">Apple Watch Milanese Loop, slate</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/bellroy-classic-backpack.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/apple-watch-leather-band-yellow.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Bellroy Classic Backpack</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/trader-joe-s-hand-cream.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Trader Joe&rsquo;s hand cream</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/trader-joe-s-lavender-hand-sanitizer.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Trader Joe&rsquo;s lavender hand sanitizer</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/trader-joe-s-green-tea-mints.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Trader Joe&rsquo;s green tea mints</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/le-labo-the-matcha-26.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <a class="thing__name" href="/fragrance/#the-matcha-26">Le Labo Th&eacute; Matcha 26</a>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/diptyque-do-son.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <a class="thing__name" href="/fragrance/#do-son">Diptyque Do Son</a>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/muji-0-38mm-pen.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Muji 0.38mm pen</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/pentel-graphgear-1000.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Pentel GraphGear 1000</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-c-sweatpants-black.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo C sweatpants, black</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-c-sweatpants-light-grey.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo C sweatpants, light grey</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-c-sweatpants-brown.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo C sweatpants, brown</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/oura-ring-5.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Oura Ring 5</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/apple-polishing-cloth.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Apple Polishing Cloth</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/patagonia-synchilla-snap-t.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Patagonia Synchilla Snap-T</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/patagonia-torrentshell-3l.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Patagonia Torrentshell 3L</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/patagonia-better-sweater-vest.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Patagonia Better Sweater Vest</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/bellroy-card-slip.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Bellroy Card Slip</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-c-hoodie-black.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo C hoodie, black</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-c-sweatshirt-navy.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo C sweatshirt, navy</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/apple-pencil-pro.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Apple Pencil Pro</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/trader-joe-s-chai-tea-mints.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Trader Joe&rsquo;s chai tea mints</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-blouson-dark-brown.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo blouson, dark brown</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-brushed-jersey-trousers-beige.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo brushed jersey trousers, beige</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/uniqlo-puffer-vest-black.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">Uniqlo puffer vest, black</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/pacsun-very-baggy-jeans-brown.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">PacSun very baggy jeans, brown</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/pacsun-baggy-jeans-light-wash.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">PacSun baggy jeans, light wash</span>
-              </span>
-            </li>
-            <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/pacsun-very-baggy-sweatpants-light-grey.webp" alt="" width="800" height="800" decoding="async">
-              <span class="thing__text">
-                <span class="thing__name">PacSun very baggy sweatpants, light grey</span>
+                <span class="thing__name">Apple Watch leather band, yellow</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
               <img class="thing__art" src="/assets/img/things/apple-watch-sport-band-white.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <span class="thing__name">Apple Watch Sport Band, white</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/apple-watch-sport-band-navy.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Apple Watch Sport Band, navy</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
@@ -298,27 +149,81 @@
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/apple-watch-leather-band-yellow.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/oura-ring-5.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Apple Watch leather band, yellow</span>
+                <span class="thing__name">Oura Ring 5</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/apple-watch-sport-band-navy.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/apple-polishing-cloth.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Apple Watch Sport Band, navy</span>
+                <span class="thing__name">Apple Polishing Cloth</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/apple-watch-milanese-loop-slate.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/bellroy-classic-backpack.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Apple Watch Milanese Loop, slate</span>
+                <span class="thing__name">Bellroy Classic Backpack</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/herm-s-terre-d-herm-s-parfum.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/bellroy-card-slip.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <a class="thing__name" href="/fragrance/#terre-d-hermes">Hermès Terre d&rsquo;Hermès Parfum</a>
+                <span class="thing__name">Bellroy Card Slip</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/moleskine-notebook.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Moleskine notebook</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/pentel-graphgear-1000.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Pentel GraphGear 1000</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/muji-0-38mm-pen.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Muji 0.38mm pen</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/memobottle-a6.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Memobottle A6</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/trader-joe-s-chai-tea-mints.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Trader Joe&rsquo;s chai tea mints</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/trader-joe-s-green-tea-mints.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Trader Joe&rsquo;s green tea mints</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/trader-joe-s-hand-cream.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Trader Joe&rsquo;s hand cream</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/trader-joe-s-lavender-hand-sanitizer.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Trader Joe&rsquo;s lavender hand sanitizer</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/le-labo-the-matcha-26.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <a class="thing__name" href="/fragrance/#the-matcha-26">Le Labo Th&eacute; Matcha 26</a>
               </span>
             </li>
             <li class="thing" tabindex="0">
@@ -358,6 +263,12 @@
               </span>
             </li>
             <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/diptyque-do-son.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <a class="thing__name" href="/fragrance/#do-son">Diptyque Do Son</a>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
               <img class="thing__art" src="/assets/img/things/diptyque-l-eau-papier.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <a class="thing__name" href="/fragrance/#l-eau-papier">Diptyque L&rsquo;Eau Papier</a>
@@ -370,9 +281,99 @@
               </span>
             </li>
             <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/herm-s-terre-d-herm-s-parfum.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <a class="thing__name" href="/fragrance/#terre-d-hermes">Hermès Terre d&rsquo;Hermès Parfum</a>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
               <img class="thing__art" src="/assets/img/things/versace-the-dreamer.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
                 <a class="thing__name" href="/fragrance/#the-dreamer">Versace The Dreamer</a>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/patagonia-synchilla-snap-t.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Patagonia Synchilla Snap-T</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/patagonia-torrentshell-3l.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Patagonia Torrentshell 3L</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/patagonia-better-sweater-vest.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Patagonia Better Sweater Vest</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/uniqlo-puffer-vest-black.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo puffer vest, black</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/uniqlo-blouson-dark-brown.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo blouson, dark brown</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/uniqlo-c-hoodie-black.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo C hoodie, black</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/uniqlo-c-sweatshirt-navy.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo C sweatshirt, navy</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark3" src="/assets/img/things/uniqlo-c-sweatpants-black.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo C sweatpants, black</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/uniqlo-c-sweatpants-light-grey.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo C sweatpants, light grey</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/uniqlo-c-sweatpants-brown.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo C sweatpants, brown</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/uniqlo-brushed-jersey-trousers-beige.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">Uniqlo brushed jersey trousers, beige</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art thing__art--dark2" src="/assets/img/things/pacsun-very-baggy-jeans-brown.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">PacSun very baggy jeans, brown</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/pacsun-baggy-jeans-light-wash.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">PacSun baggy jeans, light wash</span>
+              </span>
+            </li>
+            <li class="thing" tabindex="0">
+              <img class="thing__art" src="/assets/img/things/pacsun-very-baggy-sweatpants-light-grey.webp" alt="" width="800" height="800" decoding="async">
+              <span class="thing__text">
+                <span class="thing__name">PacSun very baggy sweatpants, light grey</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
@@ -382,9 +383,9 @@
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/birkenstock-boston.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/nike-killshot-2.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Birkenstock Boston</span>
+                <span class="thing__name">Nike Killshot 2</span>
               </span>
             </li>
             <li class="thing" tabindex="0">
@@ -400,17 +401,19 @@
               </span>
             </li>
             <li class="thing" tabindex="0">
-              <img class="thing__art" src="/assets/img/things/nike-killshot-2.webp" alt="" width="800" height="800" decoding="async">
+              <img class="thing__art" src="/assets/img/things/birkenstock-boston.webp" alt="" width="800" height="800" decoding="async">
               <span class="thing__text">
-                <span class="thing__name">Nike Killshot 2</span>
+                <span class="thing__name">Birkenstock Boston</span>
               </span>
             </li>
         </ul>
         <!-- a new order on every visit, set before the list is painted -->
         <script>(function () { var g = document.querySelector('.things__grid'); if (!g) return; var a = [].slice.call(g.children); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } a.forEach(function (li) { g.appendChild(li); }); })();</script>
+        <!-- Night: the shadows of black things opened a little, blacks and colours kept, so they stand off a dark page (quiet.css) -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lit-2" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.86" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.86" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.86" offset="0"/></feComponentTransfer></filter><filter id="lit-3" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" amplitude="1" exponent="0.72" offset="0"/><feFuncG type="gamma" amplitude="1" exponent="0.72" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="0.72" offset="0"/></feComponentTransfer></filter></svg>
     </main>
 
-    <footer class="colophon">
+    <footer id="foot" class="colophon">
         <div class="colophon__inner">
           <p class="colophon__meta">&copy; 2026</p>
           <span class="theme-toggle" role="group" aria-label="Colour theme">
@@ -431,9 +434,7 @@
     </div>
   </div>
   <script src="/assets/js/site.js"></script>
-  <script src="/assets/js/peek.js"></script>
-  <script src="/assets/js/theme.js"></script>
-  <script src="/assets/js/aqua.js?v=8"></script>
-  <script src="/assets/js/quiet.js?v=6"></script>
+  <script src="/assets/js/theme.js?v=3"></script>
+  <script src="/assets/js/quiet.js?v=11"></script>
 </body>
 </html>

@@ -2,13 +2,12 @@
    .github/workflows/listening.yml writes every fifteen minutes from the
    private log of plays, and kept live by the Worker at data-live.
 
-   Top to bottom: the song playing now, its cover large; the last 30 or
-   the last 7 days (the figures, the top songs, albums and artists as
-   market maps, the standouts, what's rising, when the listening happens
-   as a curve across the day and by day, and what the music is, in
-   stacked bars); the calendar, a month of covers with the day picked
-   beside it; and today, as a timeline. Links must go to Spotify and
-   pictures must be https, whatever the file says. */
+   Top to bottom: the song playing now, its cover beside it; the last 7
+   or the last 30 days (the figures, the top ten songs, albums and
+   artists, the standouts, what's rising, when the listening happens, and
+   what the music is); the calendar, a month of covers with the day
+   picked beside it; and today, play by play. Links must go to Spotify
+   and pictures must be https, whatever the file says. */
 
 'use strict';
 
@@ -96,12 +95,21 @@
      A cover, a link to Spotify (or nothing, if the file has none), and
      a row: what leads it (a rank or a time), the cover, the name and who
      by, and what closes it. */
-  function cover(item, cls) {
+  /* Spotify's covers and portraits come in sizes, told apart by a code
+     in the address: the 640px one where a picture is set large. */
+  var large = function (url) {
+    return (url || '').replace('/ab67616d00001e02', '/ab67616d0000b273').replace('/ab67616100005174', '/ab6761610000e5eb');
+  };
+  function cover(item, cls, big) {
     var img = el('img', cls);
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
-    if (https(item.image)) img.src = item.image;
+    var src = big ? large(item.image) : item.image;
+    if (https(src)) {
+      if (src !== item.image) img.onerror = function () { img.onerror = null; img.src = item.image; };
+      img.src = src;
+    } else img.classList.add('is-blank');
     return img;
   }
 
@@ -112,30 +120,29 @@
     return a;
   }
 
-  function track(item, lead, tail) {
+  /* A row: its cover, the name, who it is by in grey, and its figure at the end. */
+  function track(item, tail, big) {
     var li = el('li');
-    var r = link(item, 'track' + (lead ? '' : ' track--bare'));
-    if (lead) r.appendChild(lead);
-    r.appendChild(cover(item, 'track__art'));
+    var r = link(item, 'track');
+    r.appendChild(cover(item, 'track__art', big));
     var text = el('span', 'track__text');
     text.appendChild(el('span', 'track__name', item.name));
     if (item.artists) text.appendChild(el('span', 'track__by', item.artists));
+    text.title = item.name + (item.artists ? ', ' + item.artists : '');
     r.appendChild(text);
     if (tail) r.appendChild(tail);
     li.appendChild(r);
     return li;
   }
-  var rank = function (i) { return el('span', 'track__n', pad(i + 1)); };
   var count = function (item) { return el('span', 'track__count', plural(item.plays, 'play', 'plays')); };
 
-  /* A stop on a timeline: its time (or Now), a dot on the line, the song. */
+  /* A row of the day's log: its time (or Now), and the song. */
   function stop(item) {
     var li = el('li', 'stop' + (item.now ? ' stop--now' : ''));
     var time = el('time', 'stop__time', item.now ? 'Now'
       : new Date(item.played_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ }));
     time.dateTime = item.played_at;
     li.appendChild(time);
-    li.appendChild(el('span', 'stop__dot'));
     var song = link(item, 'stop__song');
     song.appendChild(cover(item, 'stop__art'));
     var text = el('span', 'stop__text');
@@ -203,133 +210,33 @@
       ' – ' + fmtDay(r.to, { month: 'short', day: 'numeric' });
   }
 
-  /* ---------- Market maps ----------
-     The top songs, and the top artists, as square covers packed edge to
-     edge like a map of a stock market. The sizes go by rank, in tiers
-     that each fill whole rows of the sixteen-cell grid: the first eight
-     cells square, the next four, four cells square, the next sixteen,
-     two, and the rest one; each tier is as much of the map as the one
-     before it, and a tier that can't fill its rows is cut back to the
-     rows it can, so there is never a hole. Nothing is written on the
-     covers: pointing at one names it in a label beside it, and in full
-     under the map. One with no picture at all is set in type instead:
-     its name, or on the smallest squares its initials. */
-  var TIERS = [[8, 1], [4, 4], [2, 16], [1, 64]];
-
-  function tiers(items) {
-    var out = [], at = 0;
-    TIERS.forEach(function (t) {
-      if (at >= items.length) return;
-      var size = t[0], take = Math.min(t[1], items.length - at);
-      var band = 16 / size; // covers of this size to a band of rows
-      if (take < t[1]) take = Math.floor(take / band) * band;
-      for (var i = 0; i < take; i++) out.push([items[at + i], size]);
-      at += t[1];
-      if (take < t[1]) at = items.length; // a cut tier is the last
-    });
-    return out;
-  }
-
-  var initials = function (name) {
-    var words = name.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean);
-    return (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || name).slice(0, 2)).toUpperCase();
-  };
-
-  function market(box, note, items, what, of) {
-    var block = box.closest('.block');
-    var placed = tiers((items || []).filter(function (x) { return x.plays > 0; }));
-    block.hidden = !placed.length;
-    if (!placed.length) return;
-    items = placed.map(function (p) { return p[0]; });
-    var total = items.reduce(function (a, x) { return a + x.plays; }, 0);
-    var sum = (of && of > items.length ? 'The top ' + items.length + ' of ' + num(of) + ' ' + what
-      : of ? 'All ' + items.length + ' ' + what : 'The top ' + items.length + ' ' + what) +
-      ', ' + plural(total, 'play', 'plays') + ' between them.';
+  /* ---------- The top ten ----------
+     Songs, albums and artists, each a list of ten, and how many there
+     were in all. */
+  function ranked(box, note, items, what, of) {
+    var top = (items || []).filter(function (x) { return x.plays > 0; }).slice(0, 10);
+    box.closest('.mu-item').hidden = !top.length;
     box.textContent = '';
-    var tip = el('span', 'tm__tip');
-    tip.setAttribute('aria-hidden', 'true');
-
-    /* On a touch screen nothing is pointed at, so the first tap on a
-       tile shows its label as pointing would, and a second tap on the
-       same tile opens it; a tap anywhere else puts the label away. */
-    box._armed = null;
-    box._hide = null;
-    if (!box._tapAway) {
-      box._tapAway = true;
-      document.addEventListener('pointerdown', function (event) {
-        if (box._armed && !box.contains(event.target)) {
-          box._armed = null;
-          if (box._hide) box._hide();
-        }
-      });
-    }
-
-    placed.forEach(function (p, i) {
-      var item = p[0], k = p[1];
-      var tile = link(item, 'tm__tile k' + k);
-      if (https(item.image)) {
-        tile.appendChild(cover(item, 'tm__art'));
-      } else {
-        tile.classList.add('is-type');
-        tile.appendChild(el('span', 'tm__type', k === 1 ? initials(item.name) : item.name));
-      }
-      var said = pad(i + 1) + '. ' + item.name + (item.artists ? ', ' + item.artists : '') + ': ' +
-        plural(item.plays, 'play', 'plays') + ', ' + pct(item.plays, total) + ' of these.';
-      tile.setAttribute('aria-label', said);
-      var show = function () {
-        note.textContent = said;
-        tip.textContent = '';
-        tip.appendChild(el('span', 'tm__tip-name', item.name));
-        tip.appendChild(el('span', 'tm__tip-by', (item.artists ? item.artists + ' · ' : '') + plural(item.plays, 'play', 'plays')));
-        tip.classList.add('is-on');
-        var x = Math.min(tile.offsetLeft, box.clientWidth - tip.offsetWidth);
-        var y = tile.offsetTop - tip.offsetHeight - 6;
-        if (y < 0) y = tile.offsetTop + tile.offsetHeight + 6;
-        tip.style.transform = 'translate(' + Math.max(0, x) + 'px, ' + y + 'px)';
-      };
-      var hide = function () {
-        note.textContent = sum;
-        tip.classList.remove('is-on');
-      };
-      tile.addEventListener('mouseenter', show);
-      tile.addEventListener('focus', show);
-      tile.addEventListener('mouseleave', hide);
-      tile.addEventListener('blur', hide);
-      var touched = false;
-      tile.addEventListener('pointerdown', function (event) { touched = event.pointerType !== 'mouse'; });
-      tile.addEventListener('click', function (event) {
-        if (touched && box._armed !== tile) {
-          event.preventDefault();
-          box._armed = tile;
-          box._hide = hide;
-          show();
-        }
-        touched = false;
-      });
-      box.appendChild(tile);
-    });
-    box.appendChild(tip);
-    note.textContent = sum;
+    top.forEach(function (item, i) { box.appendChild(track(item, count(item), !i)); });
+    note.textContent = of ? 'Of ' + num(of) + ' ' + what : 'By plays';
   }
 
   function topTracks(items, of) {
-    market($('[data-top-tracks]'), $('[data-top-tracks-note]'), items, 'songs', of);
+    ranked($('[data-top-tracks]'), $('[data-top-tracks-note]'), items, 'songs', of);
   }
 
   function topAlbums(items, of) {
-    market($('[data-top-albums]'), $('[data-top-albums-note]'), items, 'albums', of);
+    ranked($('[data-top-albums]'), $('[data-top-albums-note]'), items, 'albums', of);
   }
 
   function topArtists(items, of) {
-    market($('[data-top-artists]'), $('[data-top-artists-note]'), items, 'artists', of);
+    ranked($('[data-top-artists]'), $('[data-top-artists-note]'), items, 'artists', of);
   }
 
-  /* The file lists only the top ten songs and artists of a range, so for
-     the maps every play of it is read from each day's log (the files the
+  /* The file lists only the top ten songs and artists of a range, and no
+     albums, so every play of it is read from each day's log (the files the
      calendar opens; today's is the file's so far and the page's own
-     since) and counted again, every song and artist heard, as many as
-     the map's tiers have room for. An artist past the file's top ten has no picture of their
-     own, so their most played cover stands in. */
+     since) and counted again, every song and artist heard. */
   var everyPlay = {};
 
   function playsOf(r) {
@@ -495,15 +402,14 @@
     var keyOfSong = function (name, by) {
       return (name + '\u0000' + String(by || '').split(', ')[0]).toLowerCase().replace(/[‘’]/g, "'");
     };
-    /* Wrapped's 20 songs, read from the map typed into the page */
+    /* Wrapped's 20 songs, read from the list typed into the page */
     var songs = {};
-    var first = page.querySelector('#wrapped [data-wr-map]');
-    Array.prototype.forEach.call(first ? first.querySelectorAll('.tm__tile') : [], function (t) {
-      var sub = (t.getAttribute('data-sub') || '').split(' · ');
-      var img = t.querySelector('img');
-      var name = t.getAttribute('data-name');
-      songs[keyOfSong(name, sub[0])] = { name: name, artists: sub[0], url: t.getAttribute('href'),
-        image: img && img.getAttribute('src'), was: parseInt((sub[1] || '').replace(/,/g, ''), 10) || 0, since: 0 };
+    Array.prototype.forEach.call(page.querySelectorAll('[data-wr-songs] .track'), function (t) {
+      var by = t.querySelector('.track__by');
+      var name = t.querySelector('.track__name').textContent;
+      by = by ? by.textContent : '';
+      songs[keyOfSong(name, by)] = { name: name, artists: by, url: t.getAttribute('href'),
+        image: t.querySelector('img') && t.querySelector('img').getAttribute('src'), was: parseInt(t.querySelector('.track__count').textContent.replace(/,/g, ''), 10) || 0, since: 0 };
     });
     var draw = function (mins, n, all) {
       var figs = $('[data-year-figures]');
@@ -527,7 +433,6 @@
       box.hidden = false;
     };
     draw(minutes, count, null);
-    var rank = function (i) { return el('span', 'track__n', pad(i + 1)); };
     Promise.all([playsOf(r), photos(), names()]).then(function (got) {
       var all = tally(got[0], r, got[1], got[2]);
       Object.keys(songs).forEach(function (k) { songs[k].since = 0; });
@@ -537,19 +442,19 @@
         else songs[k] = { name: sg.name, artists: sg.artists, url: sg.url, image: sg.image, was: 0, since: sg.plays };
       });
       var top = Object.keys(songs).map(function (k) { return songs[k]; })
-        .sort(function (a, b) { return (b.was + b.since) - (a.was + a.since) || b.since - a.since; }).slice(0, 20);
+        .sort(function (a, b) { return (b.was + b.since) - (a.was + a.since) || b.since - a.since; }).slice(0, 10);
       var list = $('[data-year-songs]');
       list.textContent = '';
       top.forEach(function (sg, i) {
         var tail = el('span', 'track__count', plural(sg.was + sg.since, 'play', 'plays'));
         if (sg.since) tail.appendChild(el('span', 'year__since', ' +' + num(sg.since)));
-        list.appendChild(track(sg, rank(i), tail));
+        list.appendChild(track(sg, tail, !i));
       });
       [['[data-year-artists]', all.artists], ['[data-year-albums]', all.albums]].forEach(function (x) {
         var ol = $(x[0]);
         ol.textContent = '';
         x[1].slice(0, 10).forEach(function (item, i) {
-          ol.appendChild(track(item, rank(i), el('span', 'track__count', plural(item.plays, 'play', 'plays'))));
+          ol.appendChild(track(item, el('span', 'track__count', plural(item.plays, 'play', 'plays')), !i));
         });
       });
       draw(minutes, Math.max(count, got[0].length), all);
@@ -575,7 +480,7 @@
     items.forEach(function (item) {
       var risen = 'wasTop' in item ? item.wasTop : item.before > 0;
       var tail = el('span', 'track__count', (risen ? 'from ' + num(item.before) + ' to ' : 'new, ') + plural(item.plays, 'play', 'plays'));
-      list.appendChild(track(item, null, tail));
+      list.appendChild(track(item, tail));
     });
     $('[data-rising-block]').hidden = !items.length && !$('[data-aside]');
   }
@@ -600,13 +505,13 @@
       oldest && [oldest, 'Oldest song', String(oldest.year)],
       stats && stats.released && stats.released.newest && [stats.released.newest, 'Newest song',
         fmtDay(stats.released.newest.released, { month: 'short', day: 'numeric' })],
-      stats && stats.biggest && [stats.biggest, 'Most followed artist', fans(stats.biggest.fans), true],
-      stats && stats.nichest && [stats.nichest, 'Least known artist', fans(stats.nichest.fans), true]
+      stats && stats.biggest && [stats.biggest, 'Most followed', fans(stats.biggest.fans), true],
+      stats && stats.nichest && [stats.nichest, 'Least known', fans(stats.nichest.fans), true]
     ].filter(Boolean).forEach(function (st) {
       var li = el('li');
-      var r = link(st[0], 'stand' + (st[3] ? ' stand--artist' : ''));
+      var r = link(st[0], 'stand');
+      r.appendChild(cover(st[0], 'stand__art', true));
       r.appendChild(el('span', 'stand__label', st[1]));
-      r.appendChild(cover(st[0], 'stand__art'));
       var text = el('span', 'stand__text');
       text.appendChild(el('span', 'stand__name', st[0].name));
       if (st[0].artists) text.appendChild(el('span', 'stand__by', st[0].artists));
@@ -620,7 +525,7 @@
 
   /* ---------- When ----------
      The hours, the days, and each day of the range as columns, the
-     busiest in ink; and hour by day as a grid. Pointing at any of them says
+     busiest in ink. Pointing at any of them says
      what it is in the note under it, which otherwise sums it up. */
   function columns(box, note, counts, o) {
     box.textContent = '';
@@ -645,98 +550,35 @@
     note.textContent = o.sum;
   }
 
-  function heat(box, note, rows) {
-    box.textContent = '';
-    var max = 0;
-    rows.forEach(function (r) { r.hours.forEach(function (n) { max = Math.max(max, n); }); });
-    var sum = 'The stronger the square, the more plays; the busiest hour had ' + plural(max, 'play', 'plays') + '.';
-    var grid = el('div', 'heat__grid');
-    grid.setAttribute('role', 'img');
-    grid.setAttribute('aria-label', 'Plays by hour on each day. ' + sum);
-    rows.forEach(function (r) {
-      grid.appendChild(el('span', 'heat__day', r.label));
-      r.hours.forEach(function (n, h) {
-        var cell = el('span', 'heat__cell' + (n ? '' : ' is-none'));
-        cell.style.setProperty('--v', String(max ? 0.15 + 0.85 * (n / max) : 0));
-        cell.addEventListener('mouseenter', function () {
-          note.textContent = r.name + ', from ' + hourName(h) + ' to ' + hourName((h + 1) % 24) + ', ' + plural(n, 'play', 'plays');
-        });
-        cell.addEventListener('mouseleave', function () { note.textContent = sum; });
-        grid.appendChild(cell);
-      });
-    });
-    var axis = el('div', 'heat__axis');
-    axis.setAttribute('aria-hidden', 'true');
-    axis.appendChild(el('span'));
-    for (var h = 0; h < 24; h++) axis.appendChild(el('span', 'cols__tick', h % 6 ? '' : h ? hourName(h) : '12 am'));
-    box.appendChild(grid);
-    box.appendChild(axis);
-    note.textContent = sum;
-    box.closest('.habit').hidden = !rows.length;
-  }
-
   /* ---------- What ----------
-     Each breakdown as one bar cut into its parts, darkest first, with a
-     legend; pointing at a part in either names it in both. Where the
-     parts can overlap (a song can have more than one genre) and so add
-     up to more than the whole, each gets a bar of its own instead. */
+     Each breakdown as a list, with a bar for each share, the largest
+     in ink. */
   function composition(box, rows) {
     box.textContent = '';
     box.closest('.habit').hidden = !rows.length;
-    if (!rows.length) return;
-    var total = rows.reduce(function (a, r) { return a + r[2]; }, 0);
-    var stacked = total <= 1.001;
-    var legend = el('ol', 'comp__legend' + (stacked ? '' : ' comp__legend--bars'));
-    var bar = stacked ? el('div', 'comp__bar') : null;
-    var segs = [];
-    rows.forEach(function (r, i) {
-      var shade = String(Math.min(i, 6));
-      var li = el('li', 'comp__item');
-      li.style.setProperty('--i', shade);
-      li.appendChild(el('i', 'comp__sw'));
-      li.appendChild(el('span', 'comp__name', r[0]));
-      li.appendChild(el('span', 'comp__v', r[1]));
-      if (stacked) {
-        var seg = el('i', 'comp__seg');
-        seg.style.setProperty('--i', shade);
-        seg.style.setProperty('--w', String(Math.max(0, r[2])));
-        seg.title = r[0] + ', ' + r[1];
-        bar.appendChild(seg);
-        segs.push(seg);
-        var on = function () { box.classList.add('is-pointing'); seg.classList.add('is-on'); li.classList.add('is-on'); };
-        var off = function () { box.classList.remove('is-pointing'); seg.classList.remove('is-on'); li.classList.remove('is-on'); };
-        [seg, li].forEach(function (x) { x.addEventListener('mouseenter', on); x.addEventListener('mouseleave', off); });
-      } else {
-        var own = el('span', 'comp__own');
-        var fill = el('i');
-        fill.style.setProperty('--w', String(Math.min(1, r[2])));
-        own.appendChild(fill);
-        li.appendChild(own);
-      }
-      legend.appendChild(li);
+    var list = el('dl', 'mu-facts');
+    var most = Math.max.apply(null, rows.map(function (r) { return r[2]; }));
+    rows.forEach(function (r) {
+      var item = el('div', 'fact fact--bar' + (r[2] === most ? ' is-lit' : ''));
+      item.style.setProperty('--w', String(r[2] / most));
+      item.appendChild(el('dt', 'fact__t', r[0]));
+      item.appendChild(el('dd', 'fact__v', r[1]));
+      list.appendChild(item);
     });
-    if (stacked) {
-      if (total < 0.995) {
-        var rest = el('i', 'comp__seg comp__seg--rest');
-        rest.style.setProperty('--w', String(1 - total));
-        bar.appendChild(rest);
-      }
-      box.appendChild(bar);
-    }
-    box.appendChild(legend);
+    box.appendChild(list);
   }
 
   /* ---------- How ----------
-     The figures for how the listening went, each with a line under it. */
+     The figures for how the listening went, the figure at the end. */
   function factsOf(key) {
     var box = $('[data-facts="' + key + '"]');
     box.textContent = '';
     return function (value, term, more) {
       if (value == null) return;
       var item = el('div', 'fact');
-      item.appendChild(el('dd', 'fact__v', value));
       item.appendChild(el('dt', 'fact__t', term));
-      if (more) item.appendChild(el('dd', 'fact__more', more));
+      item.appendChild(el('dd', 'fact__v', value));
+      if (more) item.title = more;
       box.appendChild(item);
     };
   }
@@ -775,21 +617,6 @@
         duration(s.busiest.minutes) + '.'
     });
 
-    /* Hour by day: the week's days in order, or a month's by the day of
-       the week, each hour a cell as dark as its plays. */
-    var order = [0, 1, 2, 3, 4, 5, 6];
-    if (!month) {
-      var first = noonOf(r.from).getUTCDay();
-      order = order.map(function (i) { return (first + i) % 7; });
-    }
-    heat($('[data-heat]'), $('[data-heat-note]'), order.map(function (wd, i) {
-      return {
-        label: month ? DAYS[wd].slice(0, 3) : DAYS[wd].slice(0, 3) + ' ' + (+shiftDay(r.from, i).slice(8)),
-        name: month ? DAYS[wd] + 's' : fmtDay(shiftDay(r.from, i), { weekday: 'long', month: 'long', day: 'numeric' }),
-        hours: s.grid ? s.grid[wd] : null
-      };
-    }).filter(function (x) { return x.hours; }));
-
     /* Day by day: the minutes of each day of the range. */
     var cal = data.calendar || {};
     var dayList = [];
@@ -800,7 +627,7 @@
       say: function (n) { return n ? duration(n) : 'nothing played'; },
       tick: function (i) {
         var n = +dayList[i].slice(8);
-        return !month || n === 1 || n % 7 === 1 ? String(n) : '';
+        return !month || n % 7 === 1 && n < 29 ? String(n) : '';
       },
       sum: duration(Math.round(r.minutes / dayList.length)) + ' a day on average.'
     });
@@ -822,8 +649,8 @@
     rhythm(s.days + ' of ' + span, 'days with music',
       s.streak > 1 && s.streak < s.days ? s.streak + ' in a row at most.' : '');
     if (s.clock && s.clock.start != null) {
-      rhythm(clockAt(s.clock.start), 'the music usually starts', 'On a day with music.');
-      rhythm(clockAt(s.clock.end), 'and usually stops', s.clock.end > 1440 ? 'Past midnight, that is.' : '');
+      rhythm(clockAt(s.clock.start), 'usually starts', 'On a day with music.');
+      rhythm(clockAt(s.clock.end), 'usually stops', s.clock.end > 1440 ? 'Past midnight, that is.' : '');
     }
     rhythm(short(Math.round(r.minutes / Math.max(1, s.days))), 'a day of music', 'On the days with any.');
     rhythm(pct(late, s.plays), 'after midnight', 'Plays from 12 to 5 am.');
@@ -849,7 +676,7 @@
 
     var g = s.genres;
     composition($('[data-genres]'), g ? g.top.map(function (x) {
-      return [x.name, pct(x.plays, g.known), x.plays / g.known];
+      return [x.name.replace(/\br&b\b/i, 'R&B'), pct(x.plays, g.known), x.plays / g.known];
     }) : []);
 
     var rel = s.released;
@@ -1192,7 +1019,7 @@
           ? ', the longest ' + duration(info.longestSession.minutes) : ''));
       }
       if (info.newTracks) more.push(plural(info.newTracks, 'song', 'songs') + ' heard for the first time');
-      if (info.genres && info.genres.top && info.genres.top.length) more.push('mostly ' + info.genres.top[0].name);
+      if (info.genres && info.genres.top && info.genres.top.length) more.push('mostly ' + info.genres.top[0].name.replace(/\br&b\b/i, 'R&B'));
       if (more.length) {
         more = more.join('; ');
         box.appendChild(el('p', 'day__line', more.charAt(0).toUpperCase() + more.slice(1) + '.'));
@@ -1200,7 +1027,7 @@
       var tops = topsOf(info);
       if (tops.length) {
         var list = el('ol', 'tracks');
-        tops.slice(0, 5).forEach(function (item, i) { list.appendChild(track(item, rank(i), count(item))); });
+        tops.slice(0, 5).forEach(function (item) { list.appendChild(track(item, count(item))); });
         box.appendChild(list);
       }
       dayLog(box, picked);
@@ -1378,9 +1205,7 @@
       var at = playing ? Math.min(Date.now() - start, track.duration_ms) : live.progress_ms;
       $('[data-now-fill]').style.transform = 'scaleX(' + (at / track.duration_ms) + ')';
       $('[data-now-at]').textContent = mmss(at);
-      /* the iPod look counts down the time left, as an iPod did */
-      $('[data-now-len]').textContent = document.documentElement.classList.contains('ipod')
-        ? '-' + mmss(track.duration_ms - at) : mmss(track.duration_ms);
+      $('[data-now-len]').textContent = mmss(track.duration_ms);
     };
     draw();
     if (playing) tick = setInterval(draw, 500);
@@ -1617,112 +1442,17 @@
     document.addEventListener('visibilitychange', reread);
   }
 
-  /* The iPod type: one button that sets the whole page in Podium Pixel,
-     the iPod photo's 17-pixel bitmap typeface, pixel for pixel. The
-     choice is kept in localStorage and put back before paint by a line
-     in the page's head; the class on the root is all the CSS needs. */
-  (function () {
-    var button = page.querySelector('[data-ipod-type]');
-    if (!button) return;
-    var root = document.documentElement;
-    /* The pictures' fat pixels (ipod.css): an SVG filter that keeps one
-       screen pixel in every 2 by 2 and spreads it over the other three.
-       Named from a style element in the page, where #ipod-px can only
-       mean this document. */
-    var NS = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('width', '0');
-    svg.setAttribute('height', '0');
-    svg.style.position = 'absolute';
-    svg.innerHTML = '<filter id="ipod-px" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-      '<feFlood x="0" y="0" width="1" height="1" flood-color="#000"/>' +
-      '<feComposite width="2" height="2"/><feTile result="grid"/>' +
-      '<feComposite in="SourceGraphic" in2="grid" operator="in" result="a"/>' +
-      '<feOffset in="a" dx="1" result="b"/><feOffset in="a" dy="1" result="c"/><feOffset in="a" dx="1" dy="1" result="d"/>' +
-      '<feMerge><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/><feMergeNode in="d"/></feMerge>' +
-      '</filter>';
-    document.body.appendChild(svg);
-    var style = document.createElement('style');
-    style.textContent = 'html.ipod .music img { filter: url(#ipod-px); }';
-    document.head.appendChild(style);
-    function set(on) {
-      root.classList.toggle('ipod', on);
-      button.setAttribute('aria-pressed', String(on));
-      /* the pages become a menu six rows tall: bring this page's row into it */
-      var nav = document.querySelector('.masthead__nav');
-      var here = nav && nav.querySelector('.active');
-      if (on && here) nav.scrollTop = Math.max(0, here.offsetTop - nav.offsetTop - here.offsetHeight * 2);
-    }
-    button.hidden = false;
-    set(root.classList.contains('ipod'));
-    button.addEventListener('click', function () {
-      var on = !root.classList.contains('ipod');
-      set(on);
-      try {
-        if (on) localStorage.setItem('music-type', 'ipod');
-        else localStorage.removeItem('music-type');
-      } catch (e) {}
-    });
-  })();
+  function nothing() { $('[data-music-empty]').hidden = false; }
+
+  /* while the page is still turning, what is drawn into it waits */
+  function settled(file) {
+    if (!document.documentElement.classList.contains('turning')) return file;
+    return new Promise(function (go) { addEventListener('turned', function () { go(file); }, { once: true }); });
+  }
 
   fetch(src, { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-    .then(render)
+    .then(settled)
+    .then(function (file) { if (usable(file)) render(file); else nothing(); }, nothing)
     .catch(function () {});
-})();
-
-/* The Wrapped maps are typed into the page; this only names whichever
-   cover is pointed at, in a label beside it and in the line under the
-   map, as the maps above do. On a touch screen the first tap names a
-   cover and the second opens it. */
-(function () {
-  var maps = document.querySelectorAll('[data-wr-map]');
-  Array.prototype.forEach.call(maps, function (box) {
-    var note = box.parentNode.querySelector('[data-wr-note]');
-    var sum = note ? note.textContent : '';
-    var tip = document.createElement('span');
-    tip.className = 'tm__tip';
-    tip.setAttribute('aria-hidden', 'true');
-    var name = document.createElement('span'), sub = document.createElement('span');
-    name.className = 'tm__tip-name';
-    sub.className = 'tm__tip-by';
-    tip.appendChild(name);
-    tip.appendChild(sub);
-    var armed = null;
-    var hide = function () {
-      if (note) note.textContent = sum;
-      tip.classList.remove('is-on');
-    };
-    Array.prototype.forEach.call(box.querySelectorAll('.tm__tile'), function (tile) {
-      var show = function () {
-        if (note) note.textContent = tile.getAttribute('aria-label');
-        name.textContent = tile.getAttribute('data-name');
-        sub.textContent = tile.getAttribute('data-sub');
-        tip.classList.add('is-on');
-        var x = Math.min(tile.offsetLeft, box.clientWidth - tip.offsetWidth);
-        var y = tile.offsetTop - tip.offsetHeight - 6;
-        if (y < 0) y = tile.offsetTop + tile.offsetHeight + 6;
-        tip.style.transform = 'translate(' + Math.max(0, x) + 'px, ' + y + 'px)';
-      };
-      tile.addEventListener('mouseenter', show);
-      tile.addEventListener('focus', show);
-      tile.addEventListener('mouseleave', hide);
-      tile.addEventListener('blur', hide);
-      var touched = false;
-      tile.addEventListener('pointerdown', function (event) { touched = event.pointerType !== 'mouse'; });
-      tile.addEventListener('click', function (event) {
-        if (!touched) return;
-        if (armed !== tile) {
-          event.preventDefault();
-          armed = tile;
-          show();
-        }
-      });
-    });
-    document.addEventListener('pointerdown', function (event) {
-      if (armed && !box.contains(event.target)) { armed = null; hide(); }
-    });
-    box.appendChild(tip);
-  });
 })();

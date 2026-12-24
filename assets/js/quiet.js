@@ -1,10 +1,9 @@
-/* quiet.js, after the page (the site's look since 2026-11): the profiles as words (an
-   "Elsewhere" list on the home page, a line in the footer elsewhere),
-   the home page's section names, and the waveform beside a song that is
-   playing (home page and music page). */
+/* quiet.js, after the page (the site's look since 2026-11): the profiles
+   as words, in the foot, and the waveform beside a song that is playing
+   (About and Music). */
 (function () {
-  var home = document.querySelector('.sheet--home');
   var social = document.querySelector('.masthead .social') || document.querySelector('.colophon .social');
+
   function words() {
     var p = document.createElement('p');
     p.className = 'qu-elsewhere';
@@ -180,13 +179,8 @@
     });
   }
 
-  if (!home) {
-    var foot = document.querySelector('.colophon__inner');
-    if (foot) foot.appendChild(words());
-    return;
-  }
-  // the home page: the listening row, marked while a song is playing
-  var live = home.querySelector('[data-listening]');
+  // About: the listening row, marked while a song is playing
+  var live = document.querySelector('[data-listening]');
   var head = live && live.querySelector('[data-listening-heading]');
   if (head && !live.querySelector('.qu-wave')) {
     var wave = document.createElement('span');
@@ -201,18 +195,7 @@
     });
   }
 
-  var main = home.querySelector('.page--home');
-  if (!main) return;
-  function heading(text, cls) {
-    var h = document.createElement('h2');
-    h.className = 'qu-h ' + cls;
-    h.textContent = text;
-    main.appendChild(h);
-    return h;
-  }
-  heading('Pages', 'qu-h--pages');
-  heading('Elsewhere', 'qu-h--else');
-  var w = words();
-  w.classList.add('qu-elsewhere--home');
-  main.appendChild(w);
+  // the profiles, in the foot
+  var foot = document.querySelector('.colophon__inner');
+  if (foot) foot.appendChild(words());
 })();

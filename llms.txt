@@ -10,7 +10,7 @@ This is his personal site, aniketh.net. The facts below are taken from its pages
 - Education: University of Virginia, School of Engineering and Applied Science, B.S. Computer Science, expected 2029; minors in Applied Mathematics and Philosophy (planned). Oakton High School (Vienna, Virginia), Advanced Studies Diploma. Y Combinator AI Startup School.
 - Founder and President of OCRadar, May 2022 to present
 - Engineering Intern at Alarm.com, May 2026
-- Creator of Pragmatic, January 2026 to present (formerly incorporated as Pragmatic Research, Inc.)
+- Creator of Pragmatic, January 2026 to present
 - Software Lead (FRC) and R&D Captain / Software Lead (FTC) at Oakton Robotics, 2022 to 2026
 - Author of "Hypnagogia: A Pre-Registered Test for Offline Memory Replay in a Whole-Brain Drosophila Connectome Model", a preprint, November 2026 (https://aniketh.net/research/hypnagogia/)
 - Author of "Provably Sound Replay, Crash Recovery, and Noninterference for Nondeterministic LLM Agents", a preprint, November 2026 (https://aniketh.net/research/agentical/)
@@ -21,7 +21,7 @@ This is his personal site, aniketh.net. The facts below are taken from its pages
 
 ## Pages
 
-- [About](https://aniketh.net/): short bio, latest writing, what he is listening to, recent photos
+- [About](https://aniketh.net/about/): short bio, latest writing and what he is listening to
 - [Work](https://aniketh.net/work/): OCRadar, Alarm.com, Oakton Robotics
 - [Education](https://aniketh.net/education/): University of Virginia, Y Combinator AI Startup School, Oakton High School
 - [Projects](https://aniketh.net/projects/): Pragmatic, Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify, IllumiSign and more

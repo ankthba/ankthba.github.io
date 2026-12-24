@@ -1,0 +1,30 @@
+/* =========================================================
+   motion.css: what little moves, and what no longer does. Loaded last.
+
+   Going from page to page is in flow.js: the old page is
+   drawn into its word in the menu, the new one let out of the word clicked.
+   ========================================================= */
+
+:root.quiet {
+  --soft: 0.1s linear;                        /* colours, under the pointer */
+  --transition-fast: 0.1s linear;
+  --transition-base: 0s;
+}
+
+@view-transition { navigation: none; }
+
+.masthead__name { width: fit-content; }
+.masthead__name > span { display: inline-block; }
+
+/* while a page turns, its words are drawn over it, and its own wait */
+:root.turning :is(.page, .colophon) * { -webkit-text-fill-color: transparent; text-decoration-color: transparent; transition: none; }
+:root.turning .page *::before, :root.turning .page *::after { visibility: hidden; }
+:root.turning :is(.page, .colophon) :is(img, svg, canvas, video) { visibility: hidden !important; }
+:root.turning .masthead { position: relative; z-index: 2147483647; }   /* the sheet passes behind the menu */
+:root.turning .masthead--home .masthead__name { -webkit-text-fill-color: transparent; }
+:root.turning:not(.turning-set) .masthead { visibility: hidden; }
+
+/* ---------- What used to fade ---------- */
+
+.quiet :is(.kbar[open], .lightbox), .quiet .kbar::backdrop,
+.quiet.arrive :is(.page, .colophon) { animation: none; }

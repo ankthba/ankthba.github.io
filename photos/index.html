@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-  <!-- Before paint: the Aqua look, if it was left switched on, and whether this page is inside one of its windows (aqua.js) -->
-  <script>try { if (localStorage.getItem('look') === 'aqua') document.documentElement.classList.add('aqua'); if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Photography | Aniketh Bandlamudi</title>
   <meta name="description" content="Aviation and landscape photography by Aniketh Bandlamudi.">
@@ -73,8 +71,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
-  <link rel="stylesheet" href="/assets/css/aqua.css?v=11">
+  <link rel="stylesheet" href="/assets/css/quiet.css?v=32">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=22">
+  <link rel="stylesheet" href="/assets/css/motion.css?v=14">
+  <script src="/assets/js/flow.js?v=25"></script>
+  <link rel="expect" href="#foot" blocking="render">
 </head>
 <body>
   
@@ -82,7 +83,7 @@
   <div class="sheet">
     <div class="sheet__page">
       <header class="masthead">
-        <a class="masthead__name" href="/">Aniketh Bandlamudi</a>
+        <a class="masthead__name" href="/"><span>Aniketh</span> <span>Bandlamudi</span></a>
         <nav class="masthead__nav" aria-label="Pages">
         <a href="/work/" class="masthead__nav-link">Work</a>
         <a href="/education/" class="masthead__nav-link">Education</a>
@@ -101,7 +102,7 @@
       </header>
 
     <main class="page" id="main">
-        <h1 class="page-title">Photography</h1>
+        <h1 class="page-title">Photos</h1>
         <p class="music__lede photos__lede">A mix of professional aviation and landscape photography (shot on Fujifilm X-T5 and Nikon D5100), and tidbits #ShotoniPhone.</p>
         <div class="photos__grid" data-below="planeImage125">
           <div class="photo-item" data-kind="landscape"><img src="/assets/photos/landscape13-thumb.webp" data-full="/assets/photos/landscape13.webp" alt="Waterfall plunging into a canyon" width="514" height="640" srcset="/assets/photos/landscape13-thumb.webp 514w, /assets/photos/landscape13.webp 1284w" sizes="(min-width: 48rem) 32vw, 48vw" loading="lazy"></div>
@@ -363,7 +364,7 @@
         </div>
     </main>
 
-    <footer class="colophon">
+    <footer id="foot" class="colophon">
         <div class="colophon__inner">
           <p class="colophon__meta">&copy; 2026</p>
           <span class="theme-toggle" role="group" aria-label="Colour theme">
@@ -475,8 +476,45 @@
       var closeButton = lightbox.querySelector('.lightbox__close');
       var lastFocused = null;
 
+      /* The photograph on the wall becomes the one opened, and goes back
+         to its place when it is closed */
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var shown = null;
+      function onWall(photo) {
+        var box = photo.getBoundingClientRect();
+        return box.width > 0 && box.bottom > 0 && box.top < window.innerHeight;
+      }
+      /* the open photograph, moved and trimmed to where it lies on the wall */
+      function lying(photo) {
+        var a = photo.getBoundingClientRect(), b = image.getBoundingClientRect();
+        var k = Math.max(a.width / b.width, a.height / b.height);
+        var x = (b.width - a.width / k) / 2, y = (b.height - a.height / k) / 2;
+        return {
+          transformOrigin: '50% 50%',
+          transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + k + ')',
+          clipPath: 'inset(' + y + 'px ' + x + 'px)'
+        };
+      }
+      var there = { transformOrigin: '50% 50%', transform: 'translate(0px,0px) scale(1)', clipPath: 'inset(0px 0px)' };
+      var pace = { duration: 480, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
+      function moves(photo) { return image.animate && !still.matches && photo && onWall(photo); }
+
       function open(photo) {
-        image.src = photo.dataset.full || photo.currentSrc || photo.src;
+        var src = photo.dataset.full || photo.currentSrc || photo.src;
+        shown = photo;
+        var full = new Image();
+        full.src = src;
+        // the large one is waited for, but not for long
+        Promise.race([full.decode().catch(function () {}), new Promise(function (go) { setTimeout(go, 400); })])
+          .then(function () {
+            if (shown !== photo) return;
+            show(photo, src);
+            if (moves(photo)) image.animate([lying(photo), there], pace);
+          });
+      }
+
+      function show(photo, src) {
+        image.src = src;
         image.alt = photo.alt;
         lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
@@ -485,6 +523,13 @@
       }
 
       function close() {
+        var photo = shown;
+        shown = null;
+        if (!moves(photo)) return hide();
+        image.animate([there, lying(photo)], pace).onfinish = function () { if (!shown) hide(); };
+      }
+
+      function hide() {
         lightbox.hidden = true;
         image.removeAttribute('src');
         document.body.style.overflow = '';
@@ -515,9 +560,7 @@
     })();
   </script>
   <script src="/assets/js/site.js"></script>
-  <script src="/assets/js/peek.js"></script>
-  <script src="/assets/js/theme.js"></script>
-  <script src="/assets/js/aqua.js?v=8"></script>
-  <script src="/assets/js/quiet.js?v=6"></script>
+  <script src="/assets/js/theme.js?v=3"></script>
+  <script src="/assets/js/quiet.js?v=11"></script>
 </body>
 </html>

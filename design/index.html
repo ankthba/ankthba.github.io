@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-  <!-- Before paint: the Aqua look, if it was left switched on, and whether this page is inside one of its windows (aqua.js) -->
-  <script>try { if (localStorage.getItem('look') === 'aqua') document.documentElement.classList.add('aqua'); if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Design | Aniketh Bandlamudi</title>
   <meta name="description" content="Lagunita, a variable Garamond for screens by Aniketh Bandlamudi, built from EB Garamond: its construction drawings and a tester.">
@@ -60,8 +58,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
-  <link rel="stylesheet" href="/assets/css/aqua.css?v=11">
+  <link rel="stylesheet" href="/assets/css/quiet.css?v=32">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=22">
+  <link rel="stylesheet" href="/assets/css/motion.css?v=14">
+  <script src="/assets/js/flow.js?v=25"></script>
+  <link rel="expect" href="#foot" blocking="render">
 </head>
 <body>
   
@@ -69,7 +70,7 @@
   <div class="sheet sheet--design">
     <div class="sheet__page">
       <header class="masthead">
-        <a class="masthead__name" href="/">Aniketh Bandlamudi</a>
+        <a class="masthead__name" href="/"><span>Aniketh</span> <span>Bandlamudi</span></a>
         <nav class="masthead__nav" aria-label="Pages">
         <a href="/work/" class="masthead__nav-link">Work</a>
         <a href="/education/" class="masthead__nav-link">Education</a>
@@ -89,6 +90,7 @@
 
     <main class="page dg" id="main">
       <h1 class="dg-label">Design</h1>
+      <p class="lede">Lagunita, a typeface, and Haze</p>
 
       <!-- ===== Both, side by side; each in full below ===== -->
       <div class="dg-index">
@@ -309,7 +311,7 @@
       </section>
     </main>
 
-    <footer class="colophon">
+    <footer id="foot" class="colophon">
         <div class="colophon__inner">
           <p class="colophon__meta">&copy; 2026</p>
           <span class="theme-toggle" role="group" aria-label="Colour theme">
@@ -331,9 +333,7 @@
   </div>
   <script src="/assets/js/site.js"></script>
   <script src="/design/design.js?v=4"></script>
-  <script src="/assets/js/peek.js"></script>
-  <script src="/assets/js/theme.js"></script>
-  <script src="/assets/js/aqua.js?v=8"></script>
-  <script src="/assets/js/quiet.js?v=6"></script>
+  <script src="/assets/js/theme.js?v=3"></script>
+  <script src="/assets/js/quiet.js?v=11"></script>
 </body>
 </html>

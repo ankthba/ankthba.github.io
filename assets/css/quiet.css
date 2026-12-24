@@ -14,17 +14,17 @@
    have some soul").
 
    Light and dark (back 2026-12-04): the same page on off-white paper
-   or on near-black. It follows the system unless Light or Dark is
+   or on charcoal. It follows the system unless Light or Dark is
    picked in the footer (theme.js sets data-theme on <html>).
 
    The two palettes are one ladder. Neither end is pure: the paper is
-   a hair off white, the night a hair off black, and every grey carries
-   the same trace of warmth, so ink and paper read as one material. The
-   steps are set by contrast against the ground, not by eye, and match
-   across the themes: names about 16:1, running text about 10.5:1, what
-   is said about a thing a little over 5:1, small labels 3:1 to 4:1.
-   On dark the ink stops short of white, since thin serifs glare on a
-   black ground at full contrast.
+   a hair off white, and the night is a neutral charcoal short of
+   black (retuned 2026-12-24; near-black before, which swallowed the greys,
+   the rules and every dark object on the Things page). The steps are
+   set by contrast against the ground, not by eye: names about 16:1,
+   running text about 11:1, what is said about a thing 5:1 to 7:1,
+   small labels 3:1 to 4.5:1. On dark the ink stops short of
+   white, since thin serifs glare at full contrast.
 
    The Lagunita and Design pages keep the wider measure their
    specimens were set for.
@@ -43,7 +43,7 @@
   --qu-rule-hover: #d6d6d2;
   --qu-scrim: rgba(250, 250, 249, 0.94);
   --qu-cardinal: #8c1515;
-  --qu-col: 38.5rem;          /* about 75 characters a line */
+  --qu-col: 40rem;            /* about 75 characters a line */
   --qu-font: "Lagunita", "Iowan Old Style", Georgia, serif;
 
   --color-bg: var(--qu-bg);
@@ -64,10 +64,10 @@
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05), 0 16px 32px -16px rgba(0, 0, 0, 0.18);
   --font-display: var(--qu-font);
   --font-sans: var(--qu-font);
-  --size: 18.5px;
-  --head: 18.5px;
+  --size: clamp(18px, 15.6px + 0.2vw, 21px);   /* grows with the window, never in a step */
+  --head: var(--size);
   --sheet: var(--qu-col);
-  --small: 15.5px;
+  --small: calc(var(--size) * 0.84);
   --col: 8.25rem;
   --row-pad: 0.6rem;
   --gap: 3.5rem;
@@ -76,17 +76,17 @@
 /* Dark: the same ladder on a near-black ground */
 @media (prefers-color-scheme: dark) {
   :root:root:root.quiet:not([data-theme="light"]) {
-    --qu-ink: #e9e8e4;
-    --qu-text: #c3c2bd;
-    --qu-mid: #908f8a;
-    --qu-soft: #74736f;
-    --qu-bg: #111110;
-    --qu-hover: #1c1c1a;
-    --qu-line: #4b4a47;
-    --qu-rule: #262624;
-    --qu-rule-hover: #383836;
-    --qu-scrim: rgba(17, 17, 16, 0.94);
-    --qu-cardinal: #e7838a;
+    --qu-ink: #f0f0ee;
+    --qu-text: #cbcbc8;
+    --qu-mid: #9d9d99;
+    --qu-soft: #7d7d79;
+    --qu-bg: #171717;
+    --qu-hover: #222221;
+    --qu-line: #5c5c59;
+    --qu-rule: #2f2f2e;
+    --qu-rule-hover: #454543;
+    --qu-scrim: rgba(23, 23, 23, 0.94);
+    --qu-cardinal: #ec9a96;
     --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
   }
@@ -94,17 +94,17 @@
 
 :root:root:root.quiet[data-theme="dark"] {
   color-scheme: dark;
-  --qu-ink: #e9e8e4;
-  --qu-text: #c3c2bd;
-  --qu-mid: #908f8a;
-  --qu-soft: #74736f;
-  --qu-bg: #111110;
-  --qu-hover: #1c1c1a;
-  --qu-line: #4b4a47;
-  --qu-rule: #262624;
-  --qu-rule-hover: #383836;
-  --qu-scrim: rgba(17, 17, 16, 0.94);
-  --qu-cardinal: #e7838a;
+  --qu-ink: #f0f0ee;
+  --qu-text: #cbcbc8;
+  --qu-mid: #9d9d99;
+  --qu-soft: #7d7d79;
+  --qu-bg: #171717;
+  --qu-hover: #222221;
+  --qu-line: #5c5c59;
+  --qu-rule: #2f2f2e;
+  --qu-rule-hover: #454543;
+  --qu-scrim: rgba(23, 23, 23, 0.94);
+  --qu-cardinal: #ec9a96;
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
 }
@@ -177,21 +177,30 @@ html.quiet.pencil .masthead__role {
 /* links in running text: a fine grey line that darkens */
 html.quiet .page p a,
 html.quiet .about__text a,
-html.quiet .contact__text a,
-.qu-elsewhere a {
+html.quiet .contact__text a {
   color: var(--qu-ink);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--qu-line);
   text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.15s;
+  transition: text-decoration-color var(--soft);
 }
 
 html.quiet .page p a:hover,
 html.quiet .about__text a:hover,
 html.quiet .contact__text a:hover,
-.qu-elsewhere a:hover {
+:root:root:root.quiet :is(.qu-elsewhere a, .project-item__link):hover {
   text-decoration-color: var(--qu-ink);
+}
+
+/* a link standing on its own needs no line until it is pointed at */
+:root:root.quiet :is(.qu-elsewhere a, .project-item__link) {
+  color: var(--qu-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--soft);
 }
 
 /* ---------- The column ---------- */
@@ -225,14 +234,43 @@ html.quiet .masthead--home {
   min-height: 0;
 }
 
-/* the home page opens with the name large, one word to a line */
-html.quiet .masthead--home .masthead__name {
-  width: min-content;
-  margin-left: -0.04em;
-  font-size: clamp(2.9rem, 6.4vw, 4.6rem);
-  font-weight: 500;
+
+/* What is set large (an essay's or a paper's, the resume's,
+   the address) is one voice: a touch lighter than the names in the
+   lists, and closer set. Its size is given where each is laid out. */
+:root:root.quiet.pencil :is(.essay__title,
+  .paper__name, .page--resume .page-title, .contact__address) {
+  font-weight: 420;
   line-height: 1.02;
-  letter-spacing: -0.014em;
+  letter-spacing: -0.02em;
+}
+
+html.quiet :is(.essay__title, .paper__name) {
+  text-wrap: balance;
+}
+
+html.quiet .contact__address {
+  text-underline-offset: 0.12em;
+}
+
+/* the resume shows its name; the other pages leave theirs to the menu */
+html.quiet.pencil .page--resume .page-title {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  margin: -0.12em 0 0.9rem -0.04em;
+}
+
+/* the line under a large name: a step up in size, not in weight */
+:root:root.quiet.pencil :is(.essay__sub, .paper__title) {
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+html.quiet .paper strong {
+  font-weight: 500;
 }
 
 html.quiet.qu-home {
@@ -273,8 +311,8 @@ html.quiet .masthead__nav {
 }
 
 html.quiet .masthead__nav-link {
-  margin-right: 0.7em;
-  transition: color 0.15s;
+  margin-right: 0;
+  transition: color var(--soft);
   color: var(--qu-mid);
 }
 
@@ -320,12 +358,12 @@ html.quiet .index__row,
 html.quiet .project-item,
 html.quiet .reach__row {
   border-radius: 6px;
-  transition: background-color 0.15s;
+  transition: background-color var(--soft);
 }
 
 /* essays: a step up for reading at length */
 html.quiet .essay__body {
-  font-size: 20px;
+  font-size: calc(var(--size) * 1.08);
   line-height: 1.55;
   color: var(--qu-text);
 }
@@ -358,26 +396,46 @@ html.quiet .page--home .about__text p + p {
   margin-top: 1em;
 }
 
-html.quiet .page--home .index[aria-label="Lately"] {
+html.quiet .page .index[aria-label="Lately"] {
   order: 2;
   margin-top: 1.1rem;
 }
 
-html.quiet .page--home .index[aria-label="Lately"] .index__row {
-  display: block;
-  padding-top: 0.15rem;
-  padding-bottom: 0.15rem;
+html.quiet .page .index[aria-label="Lately"] {
+  width: 100%;
+  max-width: var(--thirds);
+  margin-left: 0;
+  margin-right: 0;
 }
 
-html.quiet .page--home .index[aria-label="Lately"] .index__name {
-  margin-right: 0.5em;
+html.quiet .page .index[aria-label="Lately"] .index__row {
+  display: flex;
+  align-items: baseline;
+  column-gap: 0;
+  padding: 0.15rem 0;
+  background: none;
+}
+
+html.quiet .page .index[aria-label="Lately"] .index__name {
+  flex: 0 0 calc((100% - 2 * var(--third-gap)) / 3 + var(--third-gap));
   font-style: italic;
   font-weight: 400;
+  white-space: nowrap;
   color: var(--qu-soft);
 }
 
-html.quiet .page--home .index[aria-label="Lately"] .index__note {
+html.quiet .page .index[aria-label="Lately"] .index__note {
+  min-width: 0;
   color: var(--qu-text);
+  transition: color var(--soft);
+}
+
+html.quiet .page .index[aria-label="Lately"] .index__row:hover .index__note {
+  color: var(--qu-ink);
+}
+
+html.quiet .page .index[aria-label="Lately"] .qu-wave {
+  align-self: center;
 }
 
 /* while a song is playing, a small waveform beside it (the home page's
@@ -390,7 +448,7 @@ html.quiet .page--home .index[aria-label="Lately"] .index__note {
 @property --qu-c2 { syntax: '<color>'; inherits: true; initial-value: #2f9c8f; }
 @property --qu-c3 { syntax: '<color>'; inherits: true; initial-value: #3d86c4; }
 
-html.quiet .page--home [data-listening],
+html.quiet .page [data-listening],
 .now[data-now] {
   transition: --qu-c1 0.8s ease, --qu-c2 0.8s ease, --qu-c3 0.8s ease;
 }
@@ -407,7 +465,7 @@ html.quiet .page--home [data-listening],
   vertical-align: middle;
 }
 
-html.quiet .page--home [data-listening].qu-live .qu-wave,
+html.quiet .page [data-listening].qu-live .qu-wave,
 .now.is-live .qu-wave {
   display: inline-block;
 }
@@ -443,24 +501,44 @@ html.quiet .page--home .index[aria-label="Pages"] {
   margin-top: 0;
 }
 
-/* the pages as one run of names, as at the top of every other page:
-   no notes beside them, in even lines where they don't fit on one */
-html.quiet .page--home .index--run {
-  display: block;
-  margin-left: 0;
-  margin-right: 0;
-  line-height: 1.7;
-  text-wrap: balance;
+/* Home's lists share three columns: twelve pages in four even rows,
+   six places in two, and what's lately with its label in the first.
+   Search sits on the heading's line, over the third. */
+html.quiet .page--home {
+  --thirds: 26rem;
+  --third-gap: clamp(1rem, 4vw, 1.5rem);
 }
 
-html.quiet .page--home .index--run li {
-  display: inline;
+html.quiet .page--home .index--run,
+html.quiet .qu-elsewhere--home {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem var(--third-gap);
+  width: 100%;
+  max-width: var(--thirds);
+  margin-left: 0;
+  margin-right: 0;
+  line-height: 1.5;
+}
+
+html.quiet .qu-elsewhere--home a {
+  justify-self: start;
+}
+
+html.quiet .page--home .index--run li:has(.kbar-open) {
+  position: absolute;
+  bottom: calc(100% + 0.9rem);
+  left: calc((100% - 2 * var(--third-gap)) / 3 * 2 + 2 * var(--third-gap));
+}
+
+html.quiet .page--home .index--run .kbar-open .index__name {
+  color: var(--qu-mid);
 }
 
 html.quiet .page--home .index--run .index__row {
   display: inline;
   width: auto;
-  margin-right: 1.1rem;
   padding: 0;
   border-radius: 0;
   background: none;
@@ -474,7 +552,7 @@ html.quiet .page--home .index--run .index__name {
   text-decoration-thickness: 1px;
   text-decoration-color: transparent;
   text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.15s;
+  transition: text-decoration-color var(--soft);
 }
 
 html.quiet .page--home .index--run .index__row:is(:hover, :focus-visible) .index__name {
@@ -488,10 +566,6 @@ html.quiet .page--home .index--run .index__note {
 .qu-h--else { order: 5; }
 
 .qu-elsewhere--home { order: 6; }
-
-html.quiet .page--home .index {
-  max-width: none;
-}
 
 .qu-elsewhere {
   display: flex;
@@ -514,9 +588,9 @@ html.quiet .colophon__inner,
 html.quiet .sheet--home .colophon__inner {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
-  text-align: center;
+  text-align: left;
 }
 
 html.quiet .colophon__meta {
@@ -541,7 +615,7 @@ html.quiet .theme-toggle__option {
   font: inherit;
   color: var(--qu-soft);
   cursor: pointer;
-  transition: color 0.15s;
+  transition: color var(--soft);
 }
 
 html.quiet .theme-toggle__option:hover {
@@ -555,11 +629,6 @@ html.quiet .theme-toggle__option[aria-pressed="true"] {
 /* the home page's foot is the switch alone */
 html.quiet .sheet--home .colophon--home {
   margin-top: 3rem;
-}
-
-html.quiet .sheet--home .colophon--home .colophon__inner {
-  align-items: flex-start;
-  text-align: left;
 }
 
 /* typing "stanford" in a specimen: the cardinal, lighter on dark */
@@ -577,12 +646,181 @@ html.quiet .colophon .social {
   display: none;
 }
 
-html.quiet .colophon .qu-elsewhere {
-  justify-content: center;
+/* Contact has just listed them */
+html.quiet .contact ~ .colophon .qu-elsewhere {
+  display: none;
 }
 
 html.quiet .colophon .qu-elsewhere a {
   color: var(--qu-mid);
+}
+
+/* ---------- Entries ---------- */
+
+/* a link too long for its line breaks evenly */
+html.quiet .project-item__link {
+  text-wrap: balance;
+}
+
+/* The arrow after a link that leaves the site keeps to its last word.
+   It hangs in room the link leaves at its end; set in the line, it
+   could wrap to a line of its own. */
+html.quiet .project-item__link:is([target="_blank"], .project-item__link--arrow) {
+  padding-right: 0.78em;
+}
+
+html.quiet .project-item__link:is([target="_blank"], .project-item__link--arrow)::after {
+  position: absolute;
+  margin-top: 0.42em;
+}
+
+/* One entry, at every width, set apart by space alone: the name, what it is, then
+   what there is to say. The wide page only sets them side by side. */
+html.quiet .projects__list {
+  display: grid;
+  gap: 2.75rem;
+  margin: 0;
+}
+
+html.quiet .project-item {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+html.quiet .project-item::before {
+  content: none;
+}
+
+html.quiet .project-item__header {
+  display: block;
+  margin-bottom: 0.55rem;
+}
+
+html.quiet .project-item__role {
+  display: block;
+}
+
+html.quiet .project-item__description + .project-item__description {
+  margin-top: 0.55rem;
+}
+
+html.quiet .project-item .project-item__links,
+html.quiet .project-item > .project-item__link {
+  margin-top: 0.55rem;
+}
+
+html.quiet .project-item > .project-item__link {
+  display: inline-block;
+}
+
+html.quiet .project-item .facts {
+  margin-top: 0;
+}
+
+/* The menu: twelve pages in even rows, edge to edge, with Search
+   across from the name, until all of it fits on one line. */
+@media (max-width: 71.99rem) {
+  html.quiet .masthead {
+    position: relative;
+  }
+
+  html.quiet .masthead__nav {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+    margin-top: 0.35rem;
+  }
+
+  html.quiet .masthead__nav .kbar-open {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+@media (min-width: 72rem) {
+  /* the menu on one line, Search at its far end */
+  html.quiet .masthead__nav {
+    display: flex;
+    gap: 1.1rem;
+    white-space: nowrap;
+  }
+
+  html.quiet .masthead__nav .kbar-open {
+    position: static;
+    margin-left: auto;
+  }
+}
+
+/* ---------- Below the wide page: one column, top to bottom ----------
+   Large names stay large, and what follows takes the whole column. */
+
+@media (max-width: 55.99rem) {
+  html.quiet :is(.essay__head, .paper__row) {
+    display: block;
+  }
+
+  html.quiet.pencil :is(.essay__title, .paper__name),
+  html.quiet.pencil .page--resume .page-title {
+    margin: 0 0 0.9rem -0.04em;
+    font-size: clamp(2.5rem, 6.4vw, 3.6rem);
+  }
+
+  html.quiet :is(.essay__body, .essay__foot) {
+    margin-left: 0;
+  }
+
+  html.quiet .page--resume {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html.quiet .page--resume .page-title {
+    order: -2;
+  }
+
+  html.quiet .page--resume .resume__download {
+    order: -1;
+    align-self: flex-start;
+    margin: 0 0 1.75rem;
+  }
+
+  html.quiet .contact__address {
+    margin-left: -0.04em;
+    font-size: clamp(2.5rem, 8vw, 4.4rem);
+  }
+}
+
+@media (max-width: 40em) {
+  /* facts: the label above what it names, as on the wide page */
+  html.quiet :is(.project-item, .paper) .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  html.quiet :is(.project-item, .paper) .facts dt {
+    margin-top: 0.8rem;
+    font-size: var(--small);
+    color: var(--qu-soft);
+  }
+
+  html.quiet :is(.project-item, .paper) .facts dt:first-child {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  html.quiet .masthead__nav {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+@media (max-width: 21rem) {
+  html.quiet .masthead__nav {
+    grid-template-columns: repeat(3, auto);
+  }
 }
 
 /* ---------- Pages that need more room ---------- */
@@ -597,6 +835,16 @@ html.quiet .colophon .qu-elsewhere a {
     font-size: 106.25%;
   }
 }
+
+/* Things: loose on the page, the same number
+   across in every row. */
+html.quiet .things__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2.2vw, 2.25rem) clamp(0.25rem, 1.6vw, 1.75rem);
+}
+
+@media (min-width: 40rem) { html.quiet .things__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { html.quiet .things__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* the specimen is set on its own, wider sheet */
 html.quiet .sheet--specimen .sheet__page {
@@ -624,25 +872,29 @@ html.quiet .photo-item {
    pages"). The frame's left edge holds the name, the menu and what a
    thing is called; running text keeps its reading measure, set down
    the right; pages of pictures and figures use the whole width.
-   Below 72rem the single column above stands; from 120rem the type
-   and the frame step up together. */
+   Below 56rem the single column above stands; the type,
+   the margins and the gutter all grow smoothly with the window. */
 
-@media (min-width: 72rem) {
+@media (min-width: 56rem) {
   :root:root:root.quiet {
-    --qu-wide: min(1216px, 100vw - 96px);
-    --qu-gutter: 48px;
-    --qu-side: calc(var(--qu-wide) - var(--qu-col) - var(--qu-gutter));
+    --qu-pad: clamp(1.5rem, 6vw, 8rem);
+    --qu-wide: min(100vw - 2 * var(--qu-pad), 74 * var(--size));
+    --qu-gutter: clamp(1.75rem, 3.4vw, 4rem);
+    /* one grid under every page: two halves (or thirds) and a gutter */
+    --qu-col: calc((var(--qu-wide) - var(--qu-gutter)) / 2);
+    --qu-side: var(--qu-col);
   }
 
   /* the type pages' reading measure is theirs; the frame is everyone's */
   :root:root:root.quiet:is(.qu-lagunita, .qu-design) {
+    --qu-col: 46rem;
     --qu-side: calc(var(--qu-wide) - var(--qu-col) - var(--qu-gutter));
   }
 
   html.quiet .sheet,
   html.quiet .sheet--home {
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-left: var(--qu-pad);
+    padding-right: var(--qu-pad);
   }
 
   html.quiet .sheet__page,
@@ -651,49 +903,32 @@ html.quiet .photo-item {
     max-width: var(--qu-wide);
   }
 
-  /* the menu on one line */
-  html.quiet .masthead__nav {
-    text-wrap: nowrap;
+  html.quiet .contact__text,
+  html.quiet .page.contact .contact__text {
+    max-width: none;
   }
 
-  /* --- lists of things: three across, each under a fine rule --- */
+  /* --- entries: in halves, so the prose has a full line to read at;
+     Education and Research, three of each, in thirds --- */
   html.quiet .projects__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.75rem var(--qu-gutter);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem var(--qu-gutter);
     align-items: start;
-    margin: 0;
   }
 
-  html.quiet .project-item {
-    display: block;
-    padding: 0.85rem 0 0;
-    border-top: 1px solid var(--qu-rule);
-    border-radius: 0;
-    background: none;
+  @media (min-width: 72rem) {
+    html.quiet:is(.qu-education, .qu-research) .projects__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
-  html.quiet .project-item__header {
-    display: block;
-    margin-bottom: 0.55rem;
+  /* one left over takes the whole line and closes the page */
+  html.quiet:not(.qu-education, .qu-research) .project-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
-  html.quiet .project-item__role {
-    display: block;
-    text-wrap: pretty;
-  }
-
-  html.quiet .project-item .project-item__links {
-    margin-top: 0.5rem;
-  }
-
-  html.quiet .project-item > .project-item__link {
-    display: inline-block;
-    margin-top: 0.5rem;
-  }
-
-  html.quiet .project-item__description + .project-item__description {
-    margin-top: 0.55rem;
+  html.quiet .project-item:last-child:nth-child(odd) > .project-item__description {
+    max-width: 48rem;
   }
 
   /* facts inside an entry: the label above what it names */
@@ -745,14 +980,10 @@ html.quiet .photo-item {
     max-width: 28rem;
   }
 
-  /* its name large, as the home page sets mine */
+  /* its name large */
   html.quiet.pencil :is(.essay__title, .paper__name) {
     margin: -0.12em 0 0.9rem -0.04em;
     font-size: clamp(2.9rem, 5vw, 4.6rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.014em;
-    text-wrap: balance;
   }
 
   html.quiet .paper .facts {
@@ -774,53 +1005,7 @@ html.quiet .photo-item {
     margin-top: 0;
   }
 
-  /* --- home: the name and the lists on the left, the text on the right --- */
-  html.quiet .sheet--home .sheet__page {
-    display: grid;
-    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
-    grid-template-rows: auto auto auto auto auto auto 1fr auto;
-    column-gap: var(--qu-gutter);
-    align-content: start;
-  }
-
-  html.quiet .page--home {
-    display: contents;
-  }
-
-  html.quiet .sheet--home .masthead--home {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: 2.6rem;
-  }
-
-  html.quiet .page--home .about__text {
-    grid-column: 2;
-    grid-row: 1 / span 7;
-    padding-top: 0.55rem;
-  }
-
-  html.quiet .page--home > :not(.about__text) {
-    grid-column: 1;
-    max-width: 24rem;
-  }
-
-  /* down the left: the pages, where else, then what's lately */
-  html.quiet .page--home .qu-h--pages { grid-row: 2; margin-top: 0; }
-  html.quiet .page--home .index[aria-label="Pages"] { grid-row: 3; }
-  html.quiet .page--home .qu-h--else { grid-row: 4; margin-top: 2rem; }
-  html.quiet .page--home .qu-elsewhere--home { grid-row: 5; }
-  html.quiet .page--home .index[aria-label="Lately"] { grid-row: 6; margin-top: 2rem; }
-
-  html.quiet .sheet--home .colophon {
-    grid-column: 1 / -1;
-    grid-row: 8;
-  }
-
-  /* --- contact: the address large, then where else, five across --- */
-  html.quiet .page.contact .contact__text {
-    max-width: var(--qu-col);
-  }
-
+  /* --- contact: the address large, then where else, three across --- */
   html.quiet .contact__mail {
     align-items: baseline;
     gap: 0.3rem 1.5rem;
@@ -829,24 +1014,19 @@ html.quiet .photo-item {
 
   html.quiet .contact__address {
     font-size: clamp(3.4rem, 7.6vw, 6.4rem);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.018em;
     text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
   }
 
   html.quiet .contact__elsewhere .reach {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--qu-gutter);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem var(--qu-gutter);
     margin: 0;
   }
 
   html.quiet .contact__elsewhere .reach__row {
     display: block;
-    padding: 0.85rem 0 0;
-    border-top: 1px solid var(--qu-rule);
+    padding: 0;
     border-radius: 0;
     background: none;
   }
@@ -859,25 +1039,16 @@ html.quiet .photo-item {
      and the sheet down the right --- */
   html.quiet .page--resume {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 50rem);
+    grid-template-columns: minmax(0, 1fr) calc((var(--qu-wide) - 2 * var(--qu-gutter)) / 3 * 2 + var(--qu-gutter));
     grid-template-rows: auto auto 1fr;
     column-gap: var(--qu-gutter);
     align-items: start;
   }
 
   html.quiet.pencil .page--resume .page-title {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
     grid-column: 1;
     grid-row: 1;
-    margin: -0.12em 0 0.9rem -0.04em;
     font-size: clamp(2.9rem, 5vw, 4.6rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.014em;
   }
 
   html.quiet .page--resume .resume__download {
@@ -906,7 +1077,7 @@ html.quiet .photo-item {
   html.quiet .photos__grid {
     width: auto;
     margin-left: 0;
-    columns: 4;
+    columns: 15rem 4;
   }
 
   /* --- the foot of the page, flush left like the rest --- */
@@ -927,34 +1098,6 @@ html.quiet .photo-item {
     justify-content: flex-start;
     gap: 0.5rem 1.75rem;
   }
-
-  /* home: the switch closes the left column */
-  html.quiet .sheet--home .colophon--home {
-    grid-column: 1;
-    grid-row: 7;
-    align-self: start;
-    margin-top: 2.5rem;
-  }
-}
-
-/* large displays: the type and the frame a step larger */
-@media (min-width: 120rem) {
-  :root:root:root.quiet {
-    --size: 20px;
-    --head: 20px;
-    --small: 16.5px;
-    --qu-col: 664px;
-    --qu-wide: 1376px;
-    --qu-gutter: 56px;
-  }
-
-  :root:root:root.quiet:is(.qu-lagunita, .qu-design) {
-    --qu-col: 46rem;
-  }
-
-  html.quiet .essay__body {
-    font-size: 21.5px;
-  }
 }
 
 /* ---------- Phones ---------- */
@@ -966,33 +1109,39 @@ html.quiet .photo-item {
   }
 }
 
-/* The resume is a drawing of a white sheet. At night it is turned over,
-   dark sheet and light type, so it does not glare out of the page. */
+/* ---------- At night ----------
+   The resume and a paper's first page are drawings of white sheets:
+   turned over, so they are the ground's own charcoal with light type.
+   The photographs lose their mats, which glow on a dark ground. The
+   black things on Things lit a little more, so they stand off the page. */
 @media (prefers-color-scheme: dark) {
-  html.quiet:not([data-theme="light"]) .resume__frame {
-    filter: invert(0.93) hue-rotate(180deg);
+  html.quiet:not([data-theme="light"]):not(.aqua) :is(.resume__frame, .paper__page) {
+    filter: invert(0.91);
     background: none;
     box-shadow: none;
-    outline: 1px solid rgba(0, 0, 0, 0.14);
+    outline: 1px solid rgba(0, 0, 0, 0.16);
   }
+  html.quiet:not([data-theme="light"]):not(.aqua) .photo-item {
+    padding: 0;
+    background: none;
+  }
+  html.quiet:not([data-theme="light"]):not(.aqua) .thing__art--dark2 { filter: url(#lit-2); }
+  html.quiet:not([data-theme="light"]):not(.aqua) .thing__art--dark3 { filter: url(#lit-3); }
 }
-html.quiet[data-theme="dark"] .resume__frame {
-  filter: invert(0.93) hue-rotate(180deg);
+html.quiet[data-theme="dark"]:not(.aqua) :is(.resume__frame, .paper__page) {
+  filter: invert(0.91);
   background: none;
   box-shadow: none;
-  outline: 1px solid rgba(0, 0, 0, 0.14);
+  outline: 1px solid rgba(0, 0, 0, 0.16);
 }
+html.quiet[data-theme="dark"]:not(.aqua) .photo-item {
+  padding: 0;
+  background: none;
+}
+html.quiet[data-theme="dark"]:not(.aqua) .thing__art--dark2 { filter: url(#lit-2); }
+html.quiet[data-theme="dark"]:not(.aqua) .thing__art--dark3 { filter: url(#lit-3); }
 
-/* large names a touch lighter and closer set */
-:root:root.quiet.pencil .masthead--home .masthead__name {
-  font-weight: 420;
-  letter-spacing: -0.02em;
-}
-@media (min-width: 72rem) {
-  :root:root.quiet.pencil :is(.essay__title, .paper__name),
-  :root:root.quiet .contact__elsewhere .reach,
-  :root:root.quiet .contact__address {
-    font-weight: 420;
-    letter-spacing: -0.02em;
-  }
+/* the type pages' sections: space, not rules */
+:root:root.quiet :is(.dg-tester, .dg-draw, .dg-about) {
+  border-top: 0;
 }

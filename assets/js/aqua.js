@@ -50,7 +50,7 @@
       else if (theme === 'system') localStorage.removeItem('theme');
     } catch (e) {}
     var to = desk && desk.front() ? desk.front().path : location.pathname;
-    if (to === location.pathname) location.reload();
+    if (to === location.pathname || (to === '/about/' && location.pathname === '/')) location.reload();
     else location.href = to;
   }
 
@@ -151,6 +151,8 @@
 
     function open(href) {
       var url = new URL(href, location.href);
+      /* home is a name on an empty page; a window wants something to read */
+      if (url.pathname === '/') url.pathname = '/about/';
       var had = wins.filter(function (w) { return w.path === url.pathname; })[0];
       if (had) {
         if (url.hash) try { had.frame.contentWindow.location.hash = url.hash; } catch (e) {}

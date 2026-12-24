@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
   <!-- Before paint: a stored choice of light or dark (theme.js); none follows the system -->
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-  <!-- Before paint: the Aqua look, if it was left switched on, and whether this page is inside one of its windows (aqua.js) -->
-  <script>try { if (localStorage.getItem('look') === 'aqua') document.documentElement.classList.add('aqua'); if (window.top !== window.self && window.top.document.documentElement.classList.contains('aqua')) document.documentElement.classList.add('aq-in'); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Work | Aniketh Bandlamudi</title>
   <meta name="description" content="Aniketh Bandlamudi&#x27;s work: founder of OCRadar, engineering intern at Alarm.com, and software lead at Oakton Robotics.">
@@ -73,8 +71,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/css/quiet.css?v=21">
-  <link rel="stylesheet" href="/assets/css/aqua.css?v=11">
+  <link rel="stylesheet" href="/assets/css/quiet.css?v=32">
+  <link rel="stylesheet" href="/assets/css/layout.css?v=22">
+  <link rel="stylesheet" href="/assets/css/motion.css?v=14">
+  <script src="/assets/js/flow.js?v=25"></script>
+  <link rel="expect" href="#foot" blocking="render">
 </head>
 <body>
   
@@ -82,7 +83,7 @@
   <div class="sheet">
     <div class="sheet__page">
       <header class="masthead">
-        <a class="masthead__name" href="/">Aniketh Bandlamudi</a>
+        <a class="masthead__name" href="/"><span>Aniketh</span> <span>Bandlamudi</span></a>
         <nav class="masthead__nav" aria-label="Pages">
         <a href="/work/" class="masthead__nav-link active" aria-current="page">Work</a>
         <a href="/education/" class="masthead__nav-link">Education</a>
@@ -102,13 +103,15 @@
 
     <main class="page" id="main">
         <h1 class="page-title">Work</h1>
+        <p class="lede">OCRadar, Alarm.com, robotics</p>
         <div class="projects__list">
 
           <article class="project-item" id="ocradar" data-img="/assets/img/peek/ocradar.webp">
             <div class="project-item__header">
               <h3 class="project-item__title">OCRadar</h3>
-              <span class="project-item__role">Founder &amp; President · May 2022 – Present</span>
+              <span class="project-item__role"><span class="nowrap">Founder &amp; President&nbsp;&middot;</span> <span class="nowrap">May&nbsp;2022&nbsp;–&nbsp;Present</span></span>
             </div>
+            <div class="project-item__body">
             <p class="project-item__description">A nonprofit with a team of four, building an AI app for catching oral cancer early, using computer vision.</p>
             <p class="project-item__description">The published neural network, trained on 4,293 images, reached 97.8% precision and 95.3% recall in validation. It runs on-device with Core&nbsp;ML, with a 3D-printed attachment for capturing images. Covered by WTOP, the Korea Times and Vision Times.</p>
             <div class="project-item__links">
@@ -116,39 +119,46 @@
               <a href="/press/" class="project-item__link">Press coverage</a>
               <a href="/research/#cnn-ocscc-detection" class="project-item__link">View paper</a>
             </div>
+            </div>
           </article>
 
           <article class="project-item">
             <div class="project-item__header">
               <h3 class="project-item__title">Alarm.com</h3>
-              <span class="project-item__role">Engineering Intern · May 2026</span>
+              <span class="project-item__role"><span class="nowrap">Engineering Intern&nbsp;&middot;</span> <span class="nowrap">May&nbsp;2026</span></span>
             </div>
+            <div class="project-item__body">
             <p class="project-item__description">Hardware QA for home security systems: smart locks, sensors and lighting, configured and integrated into automated testing workflows.</p>
             <p class="project-item__description">Soldered buck converters and circuit boards, assembled RJ45 Ethernet cables and provisioned Raspberry Pi units for test automation. Also extended the lab&rsquo;s internal web portal with an audit-log dashboard, account and role management, and automated log retention.</p>
             <a href="https://www.alarm.com" target="_blank" rel="noopener" class="project-item__link">Visit site</a>
+            </div>
           </article>
 
           <article class="project-item" data-img="/assets/img/peek/ftc.webp">
             <div class="project-item__header">
               <h3 class="project-item__title">FTC Robotics</h3>
-              <span class="project-item__role">R&amp;D Captain / Software Lead · Sep 2022 – May 2026</span>
+              <span class="project-item__role"><span class="nowrap">R&amp;D Captain / Software Lead&nbsp;&middot;</span> <span class="nowrap">Sep&nbsp;2022&nbsp;–&nbsp;May&nbsp;2026</span></span>
             </div>
+            <div class="project-item__body">
             <p class="project-item__description">Robot design, electrical layout and Java control code, as R&amp;D captain and software lead. Won the Motivate Award for STEM outreach, and mentored a team to the 2025 World Championship.</p>
+            </div>
           </article>
 
           <article class="project-item" data-img="/assets/img/peek/frc.webp">
             <div class="project-item__header">
               <h3 class="project-item__title">FRC Robotics</h3>
-              <span class="project-item__role">Software Lead · Dec 2023 – Oct 2025</span>
+              <span class="project-item__role"><span class="nowrap">Software Lead&nbsp;&middot;</span> <span class="nowrap">Dec&nbsp;2023&nbsp;–&nbsp;Oct&nbsp;2025</span></span>
             </div>
+            <div class="project-item__body">
             <p class="project-item__description">Led 13 programmers on a 25-member team and built localization for a swerve-drive robot in Java, fusing AprilTag vision, wheel odometry and gyro data into a live field position. Developed autonomous routines and one-button PID alignment to the nearest AprilTag scoring position. Won Innovation in Control, two Creativity Awards and an event Finalist finish.</p>
             <a href="https://github.com/OaktonCougarRobotics" target="_blank" rel="noopener" class="project-item__link">View repo</a>
+            </div>
           </article>
 
         </div>
     </main>
 
-    <footer class="colophon">
+    <footer id="foot" class="colophon">
         <div class="colophon__inner">
           <p class="colophon__meta">&copy; 2026</p>
           <span class="theme-toggle" role="group" aria-label="Colour theme">
@@ -169,9 +179,7 @@
     </div>
   </div>
   <script src="/assets/js/site.js"></script>
-  <script src="/assets/js/peek.js"></script>
-  <script src="/assets/js/theme.js"></script>
-  <script src="/assets/js/aqua.js?v=8"></script>
-  <script src="/assets/js/quiet.js?v=6"></script>
+  <script src="/assets/js/theme.js?v=3"></script>
+  <script src="/assets/js/quiet.js?v=11"></script>
 </body>
 </html>

@@ -1,600 +1,426 @@
-/* The music page (music/index.html, drawn by /assets/js/music.js),
-   loaded on that page only, after site.css.
+/* =========================================================
+   The music page (music/index.html, drawn by /assets/js/music.js),
+   loaded on that page only, before quiet.css.
 
-   In the site's own pieces and nothing else: type, hairlines, rows.
-   Two market maps (the top songs and the top artists, each rectangle
-   as big as its plays, filled by its cover), a curve across the day,
-   columns, a grid, bars cut into parts, a calendar of covers and a
-   timeline. The only colour is the covers' own. */
+   The covers carry the page and the type stays out of their way: one
+   size, small italic section names, ink for what is named, grey for
+   what's said about it, and space instead of rules. Every chart opens
+   on its first cover, set as wide as its column, and goes on as rows
+   with small ones; the standouts are a shelf of covers.
+   ========================================================= */
 
 .music [hidden] { display: none !important; }
 
 .music__body {
   display: flex;
   flex-direction: column;
-  gap: var(--s16);
+  gap: 5.5rem;
 }
 
 .music__empty,
 .log__empty {
-  color: var(--gray);
+  color: var(--qu-mid);
 }
 
-/* figures line up, in the serif's even-width numerals */
-.music {
-  font-variant-numeric: lining-nums tabular-nums;
-}
+/* ---------- Sections and entries ---------- */
 
-.block__head {
+.mu-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--s2) var(--s4);
-  margin-bottom: var(--s4);
+  gap: 0.2rem 1.5rem;
+  margin-bottom: 0.9rem;
 }
 
-.block__head .label {
+.mu-label {
   margin: 0;
+  font-size: var(--size);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--qu-soft);
 }
 
-.block__meta {
-  font-size: var(--small);
-  color: var(--faint);
+.mu-meta,
+.mu-unit {
+  color: var(--qu-mid);
 }
 
-.music .label {
-  margin-bottom: var(--s4);
+.mu-grid {
+  display: grid;
+  gap: 2.25rem;
 }
 
-.sub {
-  margin-bottom: var(--s3);
-  color: var(--fg-2);
+.mu-grid + .mu-grid,
+.figures + .mu-grid,
+.habit__note + .mu-grid {
+  margin-top: 2.25rem;
+}
+
+.mu-item {
+  min-width: 0;
+}
+
+.mu-name {
+  margin: 0;
+  font-size: var(--size);
+  font-weight: 500;
+  color: var(--qu-ink);
+}
+
+.mu-item > :is(.tracks, .stands, .cols, .wr__facts, .mu-facts, [data-genres], [data-countries],
+  [data-decades], [data-reach], [data-from], [data-kinds]) {
+  margin-top: 0.55rem;
 }
 
 .habit__note {
-  min-height: 1.5em;
-  margin-top: var(--s2);
-  font-size: var(--small);
-  line-height: 1.5;
-  color: var(--gray);
+  margin-top: 0.55rem;
+  color: var(--qu-mid);
 }
 
+/* ---------- The row ---------- */
+
+.tracks,
+.stands,
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  column-gap: 0.9rem;
+  align-items: center;
+  padding: 0.3rem 0;
+}
+
+.track__art,
+.stand__art,
+.stop__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--qu-hover);
+}
+
+.is-blank { visibility: hidden; }
+
+.track__text,
+.stand__text,
+.stop__text {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+:is(.track, .stand) :is(.track__name, .track__by, .stand__name, .stand__by),
+.stop__text {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* the first of a chart: its cover as wide as the column */
+.chart > li:first-child .track,
+.shelf .track {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0.7rem;
+  align-items: start;
+  padding: 0 0 0.75rem;
+}
+
+.chart > li:first-child .track__art,
+.shelf .track__art {
+  grid-column: 1 / -1;
+  border-radius: 4px;
+}
+
+.chart > li:first-child .track__count { line-height: 1.35; }
+
+/* covers side by side: the standouts, fan rank, playlists */
+.stands,
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(0.9rem, 1.8vw, 1.75rem);
+}
+
+.shelf .track {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+  padding: 0;
+}
+
+.shelf .track__text { margin-top: 0.6rem; }
+.shelf .track__count { text-align: left; }
+
+.stand {
+  display: block;
+  min-width: 0;
+}
+
+.stand__label,
+.stand__value { display: block; }
+.stand__art { margin-bottom: 0.6rem; border-radius: 4px; }
+
+.fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.25rem;
+  align-items: baseline;
+  padding: 0.16rem 0;
+}
+
+/* a share, with its bar */
+.fact--bar { padding: 0.16rem 0 0.5rem; }
+
+.fact--bar::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 5px;
+  margin-top: 0.2rem;
+  border-radius: 3px;
+  background: linear-gradient(var(--qu-rule-hover) 0 0) 0 / calc(var(--w) * 100%) 100% no-repeat;
+}
+
+.fact--bar.is-lit::after {
+  background-image: linear-gradient(var(--qu-ink) 0 0);
+}
+
+.track__name,
+.stand__name,
+.stop__name {
+  color: var(--qu-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--soft);
+}
+
+a:hover > * > :is(.track__name, .stand__name, .stop__name) {
+  text-decoration-color: var(--qu-ink);
+}
+
+.track__by,
+.stand__by,
+.stop__by { color: var(--qu-mid); }
+
+.stop__by { margin-left: 0.5em; }
+
+.stand__label,
+.fact__t {
+  color: var(--qu-text);
+}
+
+.stand__label {
+  color: var(--qu-mid);
+}
+
+.track__count,
+.stand__value,
+.fact__v {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  color: var(--qu-mid);
+}
+
+.stand__value { text-align: left; }
+
+.fact__v {
+  color: var(--qu-ink);
+}
+
+.year__since {
+  color: var(--qu-soft);
+}
+
+.mu-facts {
+  margin: 0;
+}
+
+.fact__t::first-letter { text-transform: uppercase; }
+
+/* a long list's second half */
+.mu-more > summary {
+  width: max-content;
+  padding: 0.16rem 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--qu-mid);
+  transition: color var(--soft);
+}
+
+.mu-more > summary::-webkit-details-marker { display: none; }
+.mu-more > summary:hover { color: var(--qu-ink); }
+.mu-more[open] .mu-more__all,
+.mu-more:not([open]) .mu-more__fewer { display: none; }
+
 /* ---------- Off the air ---------- */
+
 .off {
-  margin-bottom: var(--s8);
-  padding-left: var(--s4);
-  border-left: 2px solid var(--fg);
+  margin-bottom: 3rem;
 }
 
 .off__why,
 .off__clock {
-  color: var(--gray);
+  color: var(--qu-mid);
 }
 
 .off__count {
-  color: var(--fg);
+  color: var(--qu-ink);
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Now ----------
-   The cover large, and beside it the song set large, its artist, and
-   a hairline for how far through it is. */
+/* ---------- The song ----------
+   Its name large, as an essay's is, and its cover. */
+
 .now {
   display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr);
-  gap: var(--s8);
-  align-items: end;
+  gap: 1.75rem;
+  margin-top: 1.75rem;
 }
 
-.now__art {
-  display: block;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--hover);
+.now__text {
+  min-width: 0;
 }
 
-.now__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+:root:root.quiet.pencil .now__name {
+  margin: 0 0 0.9rem -0.04em;
+  font-size: clamp(2.5rem, 6.4vw, 3.6rem);
+  font-weight: 420;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--qu-ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.now__by {
+  color: var(--qu-text);
 }
 
 .now__when {
   display: flex;
   align-items: center;
-  gap: var(--s2);
-  color: var(--gray);
-}
-
-/* while a song plays, the waveform beside "Playing now" is quiet.css's
-   .qu-wave, the same one as on the home page */
-
-.now__name {
-  margin-top: var(--s2);
-  font-size: var(--name);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  overflow-wrap: anywhere;
-}
-
-.now__by {
-  margin-top: var(--s2);
-  font-size: 1.25rem;
-  color: var(--gray);
+  gap: 0.55rem;
+  color: var(--qu-mid);
 }
 
 .now__progress {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--s3);
-  margin-top: var(--s6);
+  gap: 0.75rem;
+  max-width: 24rem;
+  margin-top: 0.9rem;
 }
 
 .now__t {
   font-size: var(--small);
-  color: var(--gray);
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  color: var(--qu-mid);
 }
 
 .now__bar {
   position: relative;
-  height: 1px;
-  background: var(--line);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--qu-rule-hover);
 }
 
 .now__bar i {
   position: absolute;
-  inset: -0.5px 0;
-  background: var(--fg);
+  inset: 0;
+  background: var(--qu-ink);
   transform: scaleX(0);
   transform-origin: left;
 }
 
-@media (max-width: 34rem) {
-  .now {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s4);
-  }
-
-  .now__art { max-width: 14rem; }
-}
-
-/* ---------- The range ----------
-   One choice for everything under it, Past 7 days or Past 30, set like
-   the theme switch, and held at the top of the window while you read. */
-.range {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s12);
-}
-
-.range__bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: baseline;
-  gap: var(--s6);
-  margin-bottom: calc(var(--s8) * -1);
-  padding: var(--s3) 0;
-  border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-.range__dates {
-  margin-left: auto;
-  font-size: var(--small);
-  color: var(--faint);
-}
-
-.switch {
-  display: inline-flex;
-  gap: var(--s4);
-}
-
-.switch__option {
-  color: var(--faint);
-  transition: color var(--fast);
-}
-
-.switch__option:hover,
-.switch__option[aria-pressed="true"] {
-  color: var(--fg);
-}
-
-/* The figures, large, each with its change since the time before */
-.figures {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.figure {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-areas: "v d" "t t";
-  align-items: baseline;
-  column-gap: var(--s2);
-  padding-right: var(--s4);
-}
-
-.figure + .figure {
-  padding-left: var(--s4);
-  border-left: 1px solid var(--line);
-}
-
-.figure__v {
-  grid-area: v;
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
-  line-height: 1;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-}
-
-.figure__d {
-  grid-area: d;
-  justify-self: start;
-  font-size: var(--small);
-  color: var(--faint);
-}
-
-.figure__t {
-  grid-area: t;
-  margin-top: var(--s2);
-  color: var(--gray);
-}
-
-.figures__note {
-  margin-top: var(--s4);
-  font-size: var(--small);
-  color: var(--faint);
-}
-
-@media (max-width: 47.99rem) {
-  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s6); }
-  .figure:nth-child(3) { padding-left: 0; border-left: 0; }
-}
-
-/* ---------- Market maps ----------
-   A grid of sixteen square cells (eight on a phone), the covers meeting
-   edge to edge; each spans as many cells across as down (8, 4, 2 or 1),
-   so it stays square, and music.js gives each size enough covers to
-   fill whole rows. */
-.block:has(> .tm) {
-  container-type: inline-size;
-}
-
-.tm {
-  --cols: 16;
-  --gap: 0px;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
-  grid-auto-flow: dense;
-  gap: var(--gap);
-}
-
-.tm__tile {
-  position: relative;
+.now__art {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  border-radius: 6px;
+  aspect-ratio: 1;
   overflow: hidden;
-  background: var(--hover);
-  color: #fff;
-  transition: opacity 0.2s ease, filter 0.2s ease;
+  background: var(--qu-hover);
 }
 
-.tm__tile.k1 { grid-column: span 1; grid-row: span 1; }
-.tm__tile.k2 { grid-column: span 2; grid-row: span 2; }
-.tm__tile.k4 { grid-column: span 4; grid-row: span 4; }
-.tm__tile.k8 { grid-column: span 8; grid-row: span 8; }
-
-.tm:hover .tm__tile:not(:hover) {
-  opacity: 0.4;
-  filter: grayscale(0.7);
-}
-
-.tm__art {
-  position: absolute;
-  inset: 0;
+.now__art img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* a square without a picture: the name in type, a hairline keeping
-   neighbours apart now the covers meet edge to edge */
-.tm__tile.is-type {
-  display: flex;
-  align-items: flex-end;
-  padding: 0.5rem;
-  background: var(--hover);
-  box-shadow: inset 0 0 0 0.5px var(--line);
-  color: var(--fg-2);
+/* ---------- The range, and its figures ---------- */
+
+.switch {
+  display: inline-flex;
+  gap: 0.9rem;
 }
 
-.tm__type {
-  overflow: hidden;
-  font-size: 0.875rem;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.tm__tile.is-type.k1 {
-  align-items: center;
-  justify-content: center;
+.switch__option {
   padding: 0;
+  color: var(--qu-soft);
+  transition: color var(--soft);
 }
 
-.tm__tile.is-type.k1 .tm__type {
-  font-size: 0.5rem;
-  letter-spacing: 0;
-  overflow-wrap: normal;
-  white-space: nowrap;
-  color: var(--gray);
-}
+.switch__option:hover { color: var(--qu-mid); }
+.switch__option[aria-pressed="true"] { color: var(--qu-ink); }
 
-.tm__tile.is-type.k4 .tm__type,
-.tm__tile.is-type.k8 .tm__type {
-  font-size: 1.5rem;
-  line-height: 1.1;
-}
-
-/* the label beside whichever cover is pointed at */
-.tm__tip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 3;
+.figures {
   display: flex;
-  flex-direction: column;
-  max-width: 18rem;
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: var(--small);
-  line-height: 1.3;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.75rem;
+  margin: 0;
 }
 
-.tm__tip.is-on {
-  opacity: 1;
-}
-
-.tm__tip-name,
-.tm__tip-by {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.tm__tip-by {
-  opacity: 0.7;
-}
-
-@media (max-width: 47.99rem) {
-  .tm { --cols: 8; }
-}
-
-/* ---------- Rows of songs ---------- */
-.tracks {
-  margin-inline: calc(var(--pad) * -1);
-}
-
-.track {
-  display: grid;
-  grid-template-columns: 1.5rem 2.25rem minmax(0, 1fr) auto;
-  column-gap: var(--s3);
-  align-items: center;
-  padding: 0.3rem var(--pad);
-  border-radius: 6px;
-  transition: background var(--fast);
-}
-
-.track--bare {
-  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
-}
-
-a.track:hover {
-  background: var(--hover);
-}
-
-.track__n,
-.track__count {
-  font-size: var(--small);
-  color: var(--faint);
-}
-
-.track__count {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.track__art {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 2px;
-  object-fit: cover;
-  background: var(--hover);
-}
-
-.track__text {
+.figure {
   display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.track__name,
-.track__by {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.track__by {
-  font-size: var(--small);
-  color: var(--gray);
-}
-
-/* ---------- Under Rising ---------- */
-.aside {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  column-gap: var(--s2);
-  align-items: center;
-  margin-top: var(--s12);
-}
-
-.aside__face img {
-  display: block;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--hover);
-}
-
-.aside .tracks {
-  margin-inline: 0 calc(var(--pad) * -1);
-}
-
-[data-rising]:empty + .aside {
-  margin-top: 0;
-}
-
-/* ---------- Standouts: rows ----------
-   What each stands out for, the thing itself, and its figure. Two
-   columns of five. */
-.stands {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin-inline: calc(var(--pad) * -1);
-}
-
-.stand {
-  display: grid;
-  grid-template-columns: 7.5rem 2.25rem minmax(0, 1fr) auto;
-  column-gap: var(--s3);
-  align-items: center;
-  padding: 0.35rem var(--pad);
-  border-radius: 6px;
-  transition: background var(--fast);
-}
-
-a.stand:hover {
-  background: var(--hover);
-}
-
-.stand__label {
-  font-size: var(--small);
-  color: var(--gray);
-}
-
-.stand__art {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 2px;
-  object-fit: cover;
-  background: var(--hover);
-}
-
-.stand--artist .stand__art {
-  border-radius: 50%;
-}
-
-.stand__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.stand__name,
-.stand__by {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.stand__by {
-  font-size: var(--small);
-  color: var(--gray);
-}
-
-.stand__value {
-  font-size: var(--small);
-  text-align: right;
+  align-items: baseline;
+  gap: 0.3em;
   white-space: nowrap;
 }
 
-@media (max-width: 55.99rem) {
-}
+.figure dd { margin: 0; }
+.figure__v { order: 1; color: var(--qu-ink); }
+.figure__t { order: 2; color: var(--qu-text); }
+.figure__d { order: 3; color: var(--qu-soft); }
 
-/* ---------- When ---------- */
-.habits {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s12);
-}
+/* ---------- When: a bar for each hour or day, the busiest in ink ---------- */
 
-.habits .block > * + * {
-  margin-top: var(--s8);
-}
-
-.when {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--s8) var(--s12);
-}
-
-@media (max-width: 47.99rem) {
-  .when { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Columns: a bar for each hour or day, as tall as its share of the
-   busiest, the busiest in ink */
 .cols__plot {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
-  height: 7rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.cols--perday .cols__plot {
   gap: 2px;
+  height: 8rem;
 }
 
 .cols__col {
   flex: 1;
   min-width: 0;
   height: max(1px, calc(var(--v, 0) * 100%));
-  background: var(--line);
-  transition: background var(--fast);
+  border-radius: 2px 2px 0 0;
+  background: var(--qu-rule-hover);
+  transition: background-color var(--soft);
 }
 
-.cols__col.is-lit {
-  background: var(--fg);
-}
-
-.cols__col:hover {
-  background: var(--gray);
-}
+.cols__col:hover { background: var(--qu-mid); }
+.cols__col.is-lit { background: var(--qu-ink); }
 
 .cols__axis {
   display: flex;
-  gap: 3px;
-  margin-top: var(--s1);
-}
-
-.cols--perday .cols__axis {
   gap: 2px;
+  margin-top: 0.35rem;
 }
 
 .cols__tick {
@@ -602,256 +428,70 @@ a.stand:hover {
   min-width: 0;
   overflow: visible;
   white-space: nowrap;
-  font-size: 0.75rem;
-  color: var(--faint);
-}
-
-.cols--days .cols__tick {
-  text-align: center;
-}
-
-/* Hour by day: a cell per hour, darker for more plays */
-.heat__grid,
-.heat__axis {
-  display: grid;
-  grid-template-columns: 3.25rem repeat(24, minmax(0, 1fr));
-  gap: 2px;
-}
-
-.heat__day {
-  align-self: center;
-  font-size: 0.75rem;
-  line-height: 1;
-  color: var(--faint);
-}
-
-.heat__cell {
-  aspect-ratio: 1.2;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--fg) calc(var(--v, 0) * 100%), var(--hover));
-  outline: 1px solid transparent;
-  outline-offset: 1px;
-  transition: outline-color var(--fast);
-}
-
-.heat__cell.is-none {
-  background: var(--hover);
-}
-
-.heat__cell:hover {
-  outline-color: var(--fg);
-}
-
-.heat__axis {
-  margin-top: var(--s1);
-}
-
-/* ---------- What: each breakdown, one bar cut into its parts ---------- */
-.comps {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s8) var(--s12);
-}
-
-@media (max-width: 47.99rem) {
-  .comps { grid-template-columns: minmax(0, 1fr); }
-}
-
-.comp__bar {
-  display: flex;
-  height: 0.5rem;
-  gap: 2px;
-  margin-bottom: var(--s3);
-}
-
-.comp__seg {
-  flex: var(--w) 0 0;
-  min-width: 2px;
-  background: color-mix(in srgb, var(--fg) calc(100% - var(--i, 0) * 13%), var(--bg));
-  transition: opacity var(--fast);
-}
-
-.comp__seg--rest {
-  background: var(--line);
-}
-
-.is-pointing .comp__seg:not(.is-on),
-.is-pointing .comp__item:not(.is-on) {
-  opacity: 0.35;
-}
-
-.comp__legend {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.comp__item {
-  display: grid;
-  grid-template-columns: 0.625rem minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: var(--s2);
-  transition: opacity var(--fast);
-}
-
-.comp__sw {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: color-mix(in srgb, var(--fg) calc(100% - var(--i, 0) * 13%), var(--bg));
-}
-
-.comp__name {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.comp__v {
   font-size: var(--small);
-  color: var(--gray);
+  line-height: 1.3;
+  color: var(--qu-soft);
 }
 
-/* where the parts overlap: a thin bar each */
-.comp__legend--bars {
-  gap: var(--s2);
-}
-
-.comp__legend--bars .comp__item {
-  grid-template-columns: minmax(0, 1fr) auto;
-  row-gap: 0.25rem;
-}
-
-.comp__legend--bars .comp__sw {
-  display: none;
-}
-
-.comp__own {
-  grid-column: 1 / -1;
-  position: relative;
-  height: 2px;
-  background: var(--line);
-}
-
-.comp__own i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(var(--w, 0) * 100%);
-  background: var(--gray);
-}
-
-.comp__legend--bars .comp__item:first-child .comp__own i {
-  background: var(--fg);
-}
-
-/* ---------- How: the figures, in three lists ---------- */
-.facts3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s8);
-}
-
-@media (max-width: 47.99rem) {
-  .facts3 { grid-template-columns: minmax(0, 1fr); }
-}
-
-.facts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s4);
-}
-
-.fact__v {
-  font-size: 1.5rem;
-  letter-spacing: -0.008em;
-  line-height: 1.15;
-}
-
-.fact__t {
-  color: var(--fg-2);
-  line-height: 1.35;
-}
-
-.fact__more {
-  font-size: var(--small);
-  line-height: 1.4;
-  color: var(--faint);
-}
+.cols--days .cols__tick { text-align: center; }
 
 /* ---------- The calendar, and the day picked ---------- */
-/* Whose cover each day wears, beside the month */
-.cal__by {
-  margin-left: auto;
-  font-size: var(--small);
+
+.cal {
+  display: grid;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.cal > * {
+  min-width: 0;
 }
 
 .cal__nav {
   display: flex;
-  align-items: center;
-  gap: var(--s1);
+  align-items: baseline;
+  margin-bottom: 0.55rem;
 }
 
 .cal__month {
-  min-width: 8.5rem;
-  text-align: center;
+  margin: 0 auto 0 0;
+  font-size: var(--size);
+  font-weight: 500;
+  color: var(--qu-ink);
 }
 
 .cal__yr {
-  color: var(--gray);
+  font-weight: 400;
+  color: var(--qu-mid);
 }
 
 .cal__step {
-  display: grid;
-  place-items: center;
   width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 6px;
-  font-size: 1.125rem;
-  line-height: 1;
-  color: var(--gray);
-  transition: background var(--fast), color var(--fast);
+  text-align: right;
+  color: var(--qu-mid);
+  transition: color var(--soft);
 }
 
-.cal__step:hover:not(:disabled) {
-  background: var(--hover);
-  color: var(--fg);
-}
-
-.cal__step:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.cal {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: var(--s12);
-  align-items: start;
-}
-
-@media (max-width: 47.99rem) {
-  .cal { grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
-}
+.cal__step:hover:not(:disabled) { color: var(--qu-ink); }
+.cal__step:disabled { opacity: 0.35; cursor: default; }
 
 .cal__grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 3px;
+  gap: 4px;
 }
 
 .cal__wd {
-  padding-bottom: var(--s1);
-  font-size: 0.75rem;
-  color: var(--faint);
+  font-size: var(--small);
   text-align: center;
+  color: var(--qu-soft);
 }
 
 .cal__cell {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 2px;
-  background: var(--hover);
-  transition: box-shadow var(--fast);
+  background: var(--qu-hover);
 }
 
 .cal__art {
@@ -864,11 +504,11 @@ a.stand:hover {
 
 .cal__n {
   position: absolute;
-  top: 4px;
-  left: 5px;
-  font-size: 0.75rem;
+  top: 0.3rem;
+  left: 0.4rem;
+  font-size: 0.8rem;
   line-height: 1;
-  color: var(--gray);
+  color: var(--qu-mid);
 }
 
 .cal__cell.has-art .cal__n {
@@ -877,566 +517,151 @@ a.stand:hover {
 }
 
 .cal__cell.is-off {
-  background: transparent;
+  background: none;
   cursor: default;
 }
 
-.cal__cell.is-off .cal__n {
-  color: var(--faint);
-}
-
-.cal__cell.is-today:not([aria-pressed="true"]) {
-  box-shadow: inset 0 0 0 1px var(--faint);
-}
+.cal__cell.is-off .cal__n { color: var(--qu-soft); }
 
 .cal__cell[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--fg);
+  box-shadow: 0 0 0 2px var(--qu-bg), 0 0 0 3px var(--qu-ink);
 }
 
-.day__when {
-  color: var(--gray);
+.day__when,
+.day__line,
+.day__span {
+  color: var(--qu-mid);
 }
 
 .day__date {
-  font-size: var(--name);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  margin: 0;
+  font-size: var(--size);
+  font-weight: 500;
+  color: var(--qu-ink);
 }
 
 .day__stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s2);
-  margin: var(--s4) 0 var(--s3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  margin: 0.55rem 0 0;
 }
 
-.day__v {
-  font-size: 1.25rem;
-  letter-spacing: -0.01em;
+.day__stat {
+  display: flex;
+  gap: 0.3em;
+  white-space: nowrap;
 }
 
-.day__t {
-  font-size: var(--small);
-  color: var(--gray);
-}
+.day__v { margin: 0; color: var(--qu-ink); }
+.day__t { color: var(--qu-text); }
 
-.day__line {
-  font-size: var(--small);
-  line-height: 1.5;
-  color: var(--gray);
-}
-
-.day .tracks {
-  margin-top: var(--s4);
-}
+.day .tracks { margin-top: 0.55rem; }
 
 .day__toggle {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  width: calc(100% + var(--pad) * 2);
-  margin: var(--s2) calc(var(--pad) * -1) 0;
-  padding: 0.35rem var(--pad);
-  border-radius: 6px;
-  color: var(--gray);
-  transition: background var(--fast), color var(--fast);
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.16rem 0;
+  color: var(--qu-mid);
+  transition: color var(--soft);
 }
 
-.day__toggle:hover {
-  background: var(--hover);
-  color: var(--fg);
-}
+.day__toggle:hover { color: var(--qu-ink); }
+.day__sign::before { content: "+"; }
+.day__toggle[aria-expanded="true"] .day__sign::before { content: "\2212"; }
+.day__span { margin: 0.55rem 0; }
 
-.day__sign::before {
-  content: "+";
-}
-
-.day__toggle[aria-expanded="true"] .day__sign::before {
-  content: "\2212";
-}
-
-.day__span {
-  margin: var(--s3) 0 var(--s2);
-  font-size: var(--small);
-  color: var(--faint);
-}
-
-/* ---------- Today: a timeline ---------- */
-.log {
-  max-width: var(--measure);
-}
-
-.timeline {
-  position: relative;
-}
-
-/* the line, through the dots */
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0.9rem;
-  bottom: 0.9rem;
-  left: calc(4.5rem + 0.5rem - 0.5px);
-  width: 1px;
-  background: var(--line);
-}
+/* ---------- A day's log ---------- */
 
 .stop {
-  position: relative;
   display: grid;
-  grid-template-columns: 4.5rem 1rem minmax(0, 1fr);
+  grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: center;
+  padding: 0.16rem 0;
 }
 
 .stop__time {
-  font-size: var(--small);
-  color: var(--faint);
+  font-variant-numeric: oldstyle-nums tabular-nums;
+  color: var(--qu-mid);
 }
 
-.stop__dot {
-  z-index: 1;
-  justify-self: center;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--bg);
-  box-shadow: inset 0 0 0 1.5px var(--faint);
-}
-
-.stop--now .stop__time {
-  color: var(--fg);
-}
-
-.stop--now .stop__dot {
-  background: var(--fg);
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--fg);
-}
-
+.stop--now .stop__time { color: var(--qu-ink); }
 .stop__song {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.8rem;
   align-items: center;
-  gap: var(--s3);
   min-width: 0;
-  margin-left: var(--s2);
-  padding: 0.3rem var(--pad);
-  border-radius: 6px;
-  transition: background var(--fast);
 }
-
-a.stop__song:hover {
-  background: var(--hover);
-}
-
-.stop__art {
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 2px;
-  object-fit: cover;
-  background: var(--hover);
-}
-
-.stop__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.stop__name,
-.stop__by {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.stop__by {
-  font-size: var(--small);
-  color: var(--gray);
-}
+.stop__text { display: block; }
 
 .log__more {
-  margin: var(--s3) 0 0 6rem;
-  color: var(--gray);
-  transition: color var(--fast);
+  margin-top: 0.3rem;
+  color: var(--qu-mid);
+  transition: color var(--soft);
 }
 
-.log__more:hover {
-  color: var(--fg);
-}
+.log__more:hover { color: var(--qu-ink); }
 
-
-/* ---------- Quiet, like the rest of the site ----------
-   One size of type here too: the song playing, and the figures, set
-   in the line like everything else, with no rules between them. */
-.now {
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: center;
-}
-
-.now__name,
-.now__by {
-  margin-top: 0;
-  font-size: inherit;
-  line-height: inherit;
-  letter-spacing: 0;
-}
-
-.now__progress {
-  margin-top: 0.6rem;
-}
-
-.figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 2rem;
-}
-
-.figure,
-.figure + .figure {
-  display: flex;
-  align-items: baseline;
-  gap: 0.3em;
-  padding: 0;
-  border-left: 0;
-}
-
-.figure__v {
-  order: 1;
-  font-size: inherit;
-  line-height: inherit;
-  letter-spacing: 0;
-}
-
-.figure__t {
-  order: 2;
-  margin-top: 0;
-}
-
-.figure__d {
-  order: 3;
-}
-
-@media (max-width: 34rem) {
-  .now {
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: 1rem;
-  }
-}
-
-.range__bar {
-  border-bottom: 0;
-  background: var(--color-bg);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-/* ---------- The year, from Spotify Wrapped ----------
-   Typed into the page, not drawn from the log, but in the page's own
-   pieces: the figures, three market maps of covers side by side (the
-   first four cells square, the next seven two, the last twelve one),
-   each with its list folded under it, then standouts in rows, the
-   artists' faces, and the playlists by their covers. */
-.wrapped .figures {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-.wr__share {
-  margin-top: var(--s6);
-}
-
-.wr__bar {
-  height: 3px;
-  background: var(--line);
-}
-
-.wr__bar i {
-  display: block;
-  width: 94%;
-  height: 100%;
-  background: var(--fg);
-}
-
-.wr__lists,
-.wr__pair {
-  display: grid;
-  gap: var(--s8);
-  align-items: start;
-  margin-top: var(--s12);
-}
-
-.wr__lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* One to a row: the text column is too narrow for two side by side. */
-.wr__pair { grid-template-columns: minmax(0, 1fr); }
-
-.wr__col {
-  container-type: inline-size;
-  min-width: 0;
-}
-
-.wr__map {
-  --cols: 8;
-}
-
-.wr__unit {
-  font-size: var(--small);
-  color: var(--color-quiet);
-}
-
-.wr__list,
-.wr__fans,
-.wr__pls {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.wr__row {
-  padding-inline: 0;
-}
-
-.wr__round {
-  border-radius: 50%;
-}
-
-.wr__more summary {
-  width: max-content;
-  margin-bottom: var(--s2);
-  list-style: none;
-  cursor: pointer;
-  font-size: var(--small);
-  color: var(--gray);
-  transition: color var(--fast);
-}
-
-.wr__more summary::-webkit-details-marker {
-  display: none;
-}
-
-.wr__more summary:hover {
-  color: var(--fg);
-}
-
-.wr__more[open] .wr__all,
-.wr__more:not([open]) .wr__fewer {
-  display: none;
-}
-
-.wrapped .stand {
-  grid-template-columns: 5.5rem 2.25rem minmax(0, 1fr) auto;
-}
-
-.wrapped .stand__value {
-  color: var(--gray);
-}
-
-.wr__fans {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--s4);
-}
-
-.wr__pls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s4);
-  max-width: 24rem;
-}
-
-.wr__fan a,
-.wr__pl > * {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.wr__pl { display: flex; flex-direction: column; }
-
-.wr__face,
-.wr__cover {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  background: var(--hover);
-  transition: opacity var(--fast);
-}
-
-.wr__face { border-radius: 50%; }
-.wr__cover { border-radius: 3px; }
-
-.wr__cover--type {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 0.5rem;
-  box-shadow: inset 0 0 0 0.5px var(--line);
-  font-size: var(--small);
-  color: var(--gray);
-}
-
-.wr__fan a:hover .wr__face,
-.wr__pl a:hover .wr__cover {
-  opacity: 0.75;
-}
-
-.wr__rank {
-  margin-top: var(--s2);
-}
-
-.wr__who {
-  overflow: hidden;
-  font-size: var(--small);
-  line-height: 1.35;
-  color: var(--gray);
-  text-overflow: ellipsis;
-}
-
-.wr__pl .wr__who { margin-top: var(--s2); }
-.wr__cover--type + .wr__who { display: none; }
+/* ---------- Wrapped's facts ---------- */
 
 .wr__facts {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  row-gap: 0.6rem;
-  margin: 0;
+  grid-template-columns: 8.75rem minmax(0, 1fr);
+  gap: 0.32rem 1.25rem;
 }
 
-.wr__facts dt {
-  font-size: var(--small);
-  color: var(--color-quiet);
+.wr__facts dt { color: var(--qu-mid); }
+.wr__facts dd { margin: 0; color: var(--qu-text); }
+
+@media (max-width: 34rem) {
+  .wr__facts {
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
 }
 
-.wr__facts dd {
-  margin: 0;
+@media (min-width: 40rem) {
+  .stands--two { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stands--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelf { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-@media (max-width: 63.99rem) {
-  .wr__lists { grid-template-columns: minmax(0, 1fr); gap: var(--s12); }
-}
+/* ---------- The wide page: the site's halves and thirds ---------- */
 
-@media (max-width: 47.99rem) {
-  .wrapped .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wrapped .figure:nth-child(3) { padding-left: var(--s4); border-left: 1px solid var(--line); }
-  .wrapped .figure:nth-child(4) { padding-left: 0; border-left: 0; }
-  .wr__facts { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .wr__facts dd { margin-bottom: 0.7rem; }
-  .wrapped .stand { grid-template-columns: 4.5rem 2.25rem minmax(0, 1fr) auto; }
-  .wr__fans { gap: var(--s3); }
-  .wr__rank { font-size: var(--small); white-space: nowrap; }
-}
-
-/* ---------- The year, carried on ----------
-   Wrapped's own pieces; the plays added since November 15 follow a
-   song's total in grey. */
-.year__since {
-  color: var(--faint);
-}
-
-.year .figures {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  row-gap: var(--s6);
-}
-
-/* ---------- The wide page ----------
-   From 72rem the site sets every page in one wide frame: a side column
-   on the left, the reading column on the right (quiet.css). Here the
-   covers run three across, and each pair of blocks takes those same
-   two columns, so the page lines up with the others. */
-@media (min-width: 72rem) {
-  html.quiet .range {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--s12) var(--qu-gutter);
+@media (min-width: 64rem) {
+  .mu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem var(--qu-gutter);
   }
 
-  html.quiet .range > * {
-    flex: 0 0 100%;
-    min-width: 0;
-  }
+  .mu-grid + .mu-grid { margin-top: 3rem; }
 
-  /* bases wide enough that each row of blocks fills its line and the
-     next block wraps under it */
-  html.quiet .range > .block:has(> .tm) {
-    flex: 1 1 30%;
-  }
-
-  html.quiet .range > [data-rising-block] {
-    order: 1;
-    flex: 1 1 40%;
-  }
-
-  html.quiet .range > #standouts {
-    order: 2;
-    flex: 1 1 40%;
-  }
-
-  html.quiet .range > .habits {
-    order: 3;
-  }
-
-  html.quiet .wr__pair {
+  .mu-grid--two,
+  .cal,
+  .now {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--qu-gutter);
   }
 
-  html.quiet .wr__lists {
+  /* the song playing: its cover, and its name at the cover's foot */
+  .now { align-items: end; }
+
+  :root:root.quiet.pencil .now__name {
+    font-size: clamp(2.9rem, 6vw, 6rem);
+  }
+
+  .tracks--two {
+    columns: 2;
     column-gap: var(--qu-gutter);
   }
 
-  html.quiet .wrapped .figures {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
+  .tracks--two > li { break-inside: avoid; }
 
-@media (min-width: 80rem) {
-  html.quiet .range > [data-rising-block] {
-    flex: 0 0 var(--qu-side);
-  }
-
-  html.quiet .range > #standouts {
-    flex: 0 0 var(--qu-col);
-  }
-
-  html.quiet .habits {
-    display: grid;
-    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
-    gap: var(--s12) var(--qu-gutter);
-    align-items: start;
-  }
-
-  html.quiet .habits > [data-how-block] {
-    grid-column: 1 / -1;
-  }
-
-  html.quiet .cal,
-  html.quiet .wr__pair {
-    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
-    gap: var(--s12) var(--qu-gutter);
-  }
-
-  /* today: its name on the left, the day's songs down the right */
-  html.quiet #today {
-    display: grid;
-    grid-template-columns: var(--qu-side) minmax(0, var(--qu-col));
+  .log .timeline {
+    columns: 2;
     column-gap: var(--qu-gutter);
-    align-items: start;
   }
-
-  html.quiet #today > .block__head {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    margin-bottom: 0;
-  }
-}
-
-/* the opening line, with the iPod switch (ipod.css) at its far end */
-.music__lede {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s2) var(--s6);
 }

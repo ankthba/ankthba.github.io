@@ -55,6 +55,7 @@ Led 13 programmers on a 25-member FRC team and built localization for a swerve-d
 - Aperta (https://aperta.health): co-created at VTHacks 14. A clinician pastes a discharge note and Aperta turns it into what the patient understands at home: a drawing of the body part, one plain sentence, every medicine and how to take it, and walkthroughs, in the patient's language and read aloud. Nothing clinical is generated.
 - Sentry (https://github.com/malekTheCoder/Sentry): co-developed privacy-first system monitor for macOS with iPhone and Apple Watch companions, an MCP server and a CLI.
 - Graphite (https://aniketh.net/graphite/): a 3D graphing calculator that runs entirely in the browser, with its parser, symbolic differentiation and marching cubes written from scratch.
+- Philosopher (https://github.com/ankthba/philosopher): a 27-million-parameter GPT and byte-level BPE tokenizer written from scratch in PyTorch, trained on a Mac on 120 public-domain philosophy books, then taught to answer questions from pairs mined from those books. Its answers are hit or miss.
 - Splatify (https://github.com/ankthba/Splatify): a one-command, fully local video-to-3D Gaussian splat pipeline for Apple Silicon Macs.
 - Ejector (https://github.com/ankthba/ejector): a zero-dependency macOS menu bar app for ejecting drives.
 - EdgeFabric (https://github.com/ankthba/EdgeFabric): distributed inference across edge devices.

@@ -34,7 +34,7 @@
     '':          ['studying computer science & applied mathematics', 'university of virginia', 'aniketh.net'],
     work:        ['ocradar, founder & president', 'alarm.com, engineering intern', 'robotics, software lead'],
     education:   ['university of virginia, class of 2029', 'y combinator startup school', 'oakton high school'],
-    projects:    ['pragmatic, meridian, haze, hypnagogia, aperta, sentry, graphite, ocradar, splatify, ejector & edgefabric'],
+    projects:    ['pragmatic, meridian, haze, hypnagogia, aperta, sentry, philosopher, ocradar, splatify, ejector & edgefabric'],
     research:    ['a convolutional neural network that detects oral cancer', 'published on arxiv, october 2025'],
     music:       ['live from spotify', 'now playing', 'listening calendar', 'most listened to', 'today\u2019s listening log'],
     fragrance:   ['diptyque, herm\u00e8s, le labo, chanel, clive christian, maison margiela, kurkdjian & versace'],

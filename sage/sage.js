@@ -9,13 +9,16 @@
   var name = camera.querySelector('.camera__look');
   var note = camera.querySelector('.camera__note');
   var looks = Array.prototype.slice.call(camera.querySelectorAll('.strip button'));
+  // Each photo comes up in the look it was picked for.
   var scenes = [
-    ['lake', 'A turquoise mountain lake'],
-    ['tree', 'An orange maple in a park in fall'],
-    ['bridge', 'A red suspension bridge over the sea'],
-    ['valley', 'A lake in a valley of pines']
+    ['pines', 'A mountain lake seen past pine branches', 'cinema'],
+    ['greenhouse', 'Plants and tables in a sunny greenhouse', 'everyday'],
+    ['island', 'A mountain behind a small island in a lake', 'summer'],
+    ['church', 'A white church with a red roof, above the sea', 'chrome'],
+    ['dunes', 'Grass on black sand, with mountains behind it', 'mono'],
+    ['fog', 'A glacier under low fog', 'dream']
   ];
-  var scene = 0, look = 'cinema';
+  var scene = 0, look = scenes[0][2];
 
   function file(s, l) { return '/assets/img/sage/' + scenes[s][0] + '-' + l + '.webp'; }
 
@@ -34,7 +37,8 @@
   // The rest of this photo's looks, and the next photo, so a tap is instant.
   function ready() {
     looks.forEach(function (b) { new Image().src = file(scene, b.dataset.look); });
-    new Image().src = file((scene + 1) % scenes.length, look);
+    var next = (scene + 1) % scenes.length;
+    new Image().src = file(next, scenes[next][2]);
   }
 
   looks.forEach(function (b) {
@@ -42,6 +46,7 @@
   });
   camera.querySelector('.shutter').addEventListener('click', function () {
     scene = (scene + 1) % scenes.length;
+    look = scenes[scene][2];
     finder.classList.remove('blink');
     void finder.offsetWidth;
     finder.classList.add('blink');

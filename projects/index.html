@@ -10,11 +10,11 @@
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
   <script>document.documentElement.classList.add('js'); if (!('onpagereveal' in window) && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('arrive');</script>
   <title>Projects | Aniketh Bandlamudi</title>
-  <meta name="description" content="Projects by Aniketh Bandlamudi, including Pragmatic, Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify and IllumiSign.">
+  <meta name="description" content="Projects by Aniketh Bandlamudi, including Pragmatic, Sage, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify and IllumiSign.">
   <link rel="canonical" href="https://aniketh.net/projects/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects | Aniketh Bandlamudi">
-  <meta property="og:description" content="Projects by Aniketh Bandlamudi, including Pragmatic, Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify and IllumiSign.">
+  <meta property="og:description" content="Projects by Aniketh Bandlamudi, including Pragmatic, Sage, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify and IllumiSign.">
   <meta property="og:url" content="https://aniketh.net/projects/">
   <meta property="og:image" content="https://aniketh.net/assets/img/og/projects.jpg?v=7">
   <meta property="og:image:width" content="2400">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Aniketh Bandlamudi, Projects">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects | Aniketh Bandlamudi">
-  <meta name="twitter:description" content="Projects by Aniketh Bandlamudi, including Pragmatic, Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify and IllumiSign.">
+  <meta name="twitter:description" content="Projects by Aniketh Bandlamudi, including Pragmatic, Sage, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify and IllumiSign.">
   <link rel="preload" href="/assets/fonts/lagunita/Lagunita-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/fonts/lagunita/lagunita.css">
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -64,8 +64,10 @@
               "position": 2,
               "item": {
                 "@type": "SoftwareApplication",
-                "name": "Genzo",
-                "description": "A film camera for iPhone that develops single-frame Bayer RAW through a scene-linear color pipeline into five original film looks. Coming soon.",
+                "@id": "https://aniketh.net/sage/#app",
+                "name": "Sage",
+                "description": "A camera for iPhone that develops ProRAW through its own film model into six looks. Coming soon.",
+                "url": "https://aniketh.net/sage/",
                 "operatingSystem": "iOS 26 or later",
                 "applicationCategory": "PhotographyApplication",
                 "author": {
@@ -267,13 +269,16 @@
             </div>
           </article>
 
-          <article class="project-item">
+          <article class="project-item" data-img="/assets/img/sage/og.jpg">
             <div class="project-item__header">
-              <h3 class="project-item__title">Genzo</h3>
+              <h3 class="project-item__title">Sage</h3>
               <span class="project-item__role">Coming soon</span>
             </div>
             <div class="project-item__body">
-            <p class="project-item__description">A film camera for iPhone that shoots single-frame Bayer RAW, with none of the phone&rsquo;s multi-frame fusion, and develops it through its own color pipeline. Frames are decoded with Core Image into scene-linear Rec. 2020 and rendered by a parametric look model: an AgX-style display transform, per-hue shifts in OKLab, grain and clarity, baked into 3D LUTs and calibrated with a &Delta;E2000 fitting harness. The same graph drives a live 30 fps Metal viewfinder. Five original film looks, with the original DNG kept so any frame can be developed again. Written in Swift 6 and SwiftUI.</p>
+            <p class="project-item__description">An iPhone camera that makes photos look like film. On Pro iPhones every shot starts as ProRAW, opened before Apple&rsquo;s contrast curve is applied, so a look is developed from the light in the scene and never laid over a finished picture. The film is a model of the real thing: three color layers, each with its own S-curve, leak into one another, and color deepens by getting denser instead of brighter. Highlights roll off softly, skin keeps its own color and nothing turns neon. There are six looks, each a handful of numbers, shown live in the viewfinder. Pick one and shoot, or set shutter, ISO, white balance and focus by hand. The original is always kept, so any photo can be developed again in another look. Written in Swift and SwiftUI.</p>
+            <div class="project-item__links">
+              <a href="/sage/" class="project-item__link">Learn more</a>
+            </div>
             </div>
           </article>
 

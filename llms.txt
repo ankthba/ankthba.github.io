@@ -24,7 +24,7 @@ This is his personal site, aniketh.net. The facts below are taken from its pages
 - [About](https://aniketh.net/about/): short bio, latest writing and what he is listening to
 - [Work](https://aniketh.net/work/): OCRadar, Alarm.com, Oakton Robotics
 - [Education](https://aniketh.net/education/): University of Virginia, Y Combinator AI Startup School, Oakton High School
-- [Projects](https://aniketh.net/projects/): Pragmatic, Genzo, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify, IllumiSign and more
+- [Projects](https://aniketh.net/projects/): Pragmatic, Sage, Meridian, Haze, Lagunita, Hypnagogia, Aperta, Sentry, Graphite, Splatify, IllumiSign and more
 - [Design](https://aniketh.net/design/): Lagunita, a variable typeface, with its drawings and a tester; and the rendered sky and weather of Haze
 - [Research](https://aniketh.net/research/): a pre-registered test for memory replay in a whole-brain Drosophila connectome model; provably sound replay, crash recovery, and noninterference for LLM agents; CNN for oral squamous cell carcinoma detection (arXiv:2510.16235)
 - [Writing](https://aniketh.net/writing/): "A Few Words on a Screen" (December 2026), an essay on a college decision a year on; "What You Owe" (August 2026), an essay on purpose, public benefit and building OCRadar; both also on Substack
@@ -41,7 +41,7 @@ This is his personal site, aniketh.net. The facts below are taken from its pages
 - [Lagunita](https://aniketh.net/lagunita/): a variable Garamond typeface for screens, built from EB Garamond; free under the SIL Open Font License
 - [Hypnagogia](https://aniketh.net/hypnagogia/): whole-brain Drosophila simulation testing whether a learned memory reactivates during sleep
 - [Graphite](https://aniketh.net/graphite/): 3D graphing calculator that runs in the browser
-- Genzo: film camera for iPhone that develops single-frame Bayer RAW through its own scene-linear color pipeline into five original film looks; coming soon, for iOS 26 or later
+- [Sage](https://aniketh.net/sage/): camera for iPhone that develops ProRAW through its own film model into six looks; coming soon, for iOS 26 or later
 - [Aperta](https://aperta.health): turns a clinical discharge note into something the patient understands at home; built at VTHacks 14
 
 ## Elsewhere

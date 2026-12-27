@@ -31,7 +31,7 @@
      label. Each ring is kept near one length so the lettering is the
      same size on every page. */
   var RINGS = {
-    '':          ['studying computer science & applied mathematics', 'university of virginia', 'aniketh.net'],
+    '':          ['studying computer science', 'university of virginia', 'aniketh.net'],
     work:        ['ocradar, founder & president', 'alarm.com, engineering intern', 'robotics, software lead'],
     education:   ['university of virginia, class of 2029', 'y combinator startup school', 'oakton high school'],
     projects:    ['pragmatic, meridian, haze, hypnagogia, aperta, sentry, philosopher, ocradar, splatify, ejector & edgefabric'],
@@ -357,7 +357,7 @@
      Pointing at another name (or tabbing to it) brings that one up and
      stands its label there instead. */
   var wide = window.matchMedia('(min-width: 48rem)');
-  var HELLO = 'Hey, I’m Aniketh, <em>studying CS and Applied Math at the University of Virginia.</em>';
+  var HELLO = 'Hey, I’m Aniketh, <em>studying CS at the University of Virginia.</em>';
 
   function lines(list, items) {
     list.textContent = '';
@@ -481,7 +481,7 @@
   var home = masthead.classList.contains('masthead--home');
   var HELLO_HOME = '<span class="head__soft">Hey, I’m</span> ' +
     '<span class="head__name"><span class="head__me">Aniketh Bandlamudi</span><span class="head__comma">,</span></span> ' +
-    '<em class="head__soft">studying CS and Applied Math at the University of Virginia.</em>';
+    '<em class="head__soft">studying CS at the University of Virginia.</em>';
 
   // the baseline of the first line inside el, in page pixels
   function baseline(el) {

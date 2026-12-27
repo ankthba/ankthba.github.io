@@ -1,12 +1,12 @@
 # Aniketh Bandlamudi
 
-> Aniketh Bandlamudi is a Computer Science and Applied Mathematics student at the University of Virginia (B.S. expected 2029) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
+> Aniketh Bandlamudi is a Computer Science student at the University of Virginia (B.S. expected 2029) and the founder of OCRadar, a nonprofit building an AI app that helps catch oral cancer early. He also builds Pragmatic, a system of record for AI agents, and Haze, a 5-star rated weather app for iPhone, iPad, Mac and Apple Watch.
 
 Source: https://aniketh.net. Everything here is taken from the pages of that site and from his resume (https://aniketh.net/assets/media/Aniketh-Bandlamudi-Resume.pdf). Contact: me@aniketh.net.
 
 ## About
 
-Aniketh studies computer science and applied mathematics at the University of Virginia. He leads OCRadar, which uses AI to help catch oral cancer early. He started OCRadar in eighth grade, and it has since been covered by WTOP, The Korea Times and others. He has also published research on using neural networks to detect oral cancer. His projects include Pragmatic, a system of record for AI agents, and Haze, a weather app for iPhone, and he builds fun projects in his free time.
+Aniketh studies computer science at the University of Virginia. He leads OCRadar, which uses AI to help catch oral cancer early. He started OCRadar in eighth grade, and it has since been covered by WTOP, The Korea Times and others. He has also published research on using neural networks to detect oral cancer. His projects include Pragmatic, a system of record for AI agents, and Haze, a weather app for iPhone, and he builds fun projects in his free time.
 
 Before UVA he led software for Oakton's robotics teams for four years. He has also interned at Alarm.com, attended Y Combinator's AI Startup School, and spoken at the Tech Roast Show. Outside work he is an aviation and landscape photographer. His photos have been featured by more than a dozen airlines and airports, including United, Washington Dulles and Lufthansa, with special recognition from Korean Air and BLACKPINK. He also writes, and is usually outdoors with music playing.
 
@@ -29,7 +29,7 @@ Led 13 programmers on a 25-member FRC team and built localization for a swerve-d
 
 ## Education
 
-- University of Virginia, School of Engineering and Applied Science, Charlottesville, Virginia. B.S. Computer Science, expected 2029; minors in Applied Mathematics and Philosophy (planned). Coursework: Data Structures and Algorithms 1 (CS 2100), Discrete Mathematics and Theory 1 (CS 2120), Computer Systems and Organization 1 (CS 2130), Multivariable Calculus (APMA 2120), UVA in Silicon Valley Technology Entrepreneurship (ENGR 2595). Activities: UVA Solar Car Team (embedded software), IEEE UVA Student Chapter.
+- University of Virginia, School of Engineering and Applied Science, Charlottesville, Virginia. B.S. Computer Science, expected 2029; minor in Philosophy (planned). Coursework: Data Structures and Algorithms 1 (CS 2100), Discrete Mathematics and Theory 1 (CS 2120), Computer Systems and Organization 1 (CS 2130), Multivariable Calculus (APMA 2120), UVA in Silicon Valley Technology Entrepreneurship (ENGR 2595). Activities: UVA Solar Car Team (embedded software), IEEE UVA Student Chapter.
 - Y Combinator AI Startup School, San Francisco, California.
 - Oakton High School, Vienna, Virginia. Advanced Studies Diploma. GPA 4.5/4.0. 18 AP courses. Activities: FRC Software Lead, FTC Team Captain and Software Lead, CodeBase Co-President, National Honor Society, CyberPatriot.
 

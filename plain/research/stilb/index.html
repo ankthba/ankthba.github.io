@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stilb: Lossless Compression of Raw Photographs Near the Photon-Noise Floor | Aniketh Bandlamudi</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://aniketh.net/research/stilb/">
+<style>
+	body {
+	  line-height: 1.4;
+	    font-size: 16px;
+	    padding: 0 10px;
+	    margin: 50px auto;
+	    max-width: 650px;
+	}
+</style>
+</head>
+<body>
+
+<p><b><a href="/plain/">Aniketh Bandlamudi</a></b></p>
+
+<p>
+<a href="/plain/work/">Work</a>
+<a href="/plain/education/">Education</a>
+<a href="/plain/projects/">Projects</a>
+<a href="/plain/photos/">Photos</a>
+Research
+<a href="/design/">Design</a>
+<a href="/plain/writing/">Writing</a>
+<a href="/plain/music/">Music</a>
+<a href="/things/">Things</a>
+<a href="/plain/press/">Press</a>
+<a href="/plain/resume/">Resume</a>
+<a href="/plain/contact/">Contact</a>
+</p>
+
+<h1 id="main">Stilb: Lossless Compression of Raw Photographs Near the Photon-Noise Floor</h1>
+
+<h2>Stilb</h2>
+
+<p>Data Compression · Information Theory · Photography · Preprint</p>
+
+<p>Aniketh Bandlamudi · December 2026 · Not peer reviewed</p>
+
+<p><a href="/research/stilb.pdf">Read the PDF</a> <a href="/research/stilb.pdf">Download</a> <a href="https://github.com/ankthba/stilb">Code and results</a> <a href="/plain/research/stilb/#cite">Cite</a></p>
+
+<dl>
+<dt>Abstract</dt>
+<dd>
+<p>Most of the bits in a losslessly compressed raw photograph are sensor noise, which no lossless coder can remove. What can be removed is the predictable part of the scene and the traces of arithmetic that the camera applied after reading the sensor. This paper first computes the limits: what the noise costs after rounding, how much the scene can add, given its power spectrum, and what a coder loses if it misses a digital gain.</p>
+<p>It then presents Stilb, a coder built to come close to them. From a single file it recovers the integer gain map that recent Fujifilm cameras, in some modes, multiply into red and blue samples, repeats the interpolation with which they fill autofocus pixels, and codes the values before this arithmetic. For any camera it measures which levels digital gain has made rare. Each sample is described by four least-squares predictors, refitted every four samples, and by a small neural network that was trained on 438 public-domain photographs and goes on learning from the file being coded, in the encoder and the decoder alike.</p>
+<p>The program was frozen before it was run on 35 photographs from 35 further cameras, four of which occur in the training set under another name. On all 35 photographs its files are smaller than those of JPEG&nbsp;XL, at slow settings chosen for raw files, and of FLZ, on most photographs the strongest public program tested. They are 7.6% and 4.8% smaller on average, and 7.5% and 2.7% on the 25 files that a camera had stored without any loss. On computer-generated Gaussian scenes, whose information content can be computed, the files end 0.012 to 0.020 bits per sample above it.</p>
+</dd>
+<dt>Results</dt>
+<dd>
+<ul>
+<li><strong>The floor.</strong> However well a coder knows the scene, its files cannot on average be smaller than the entropy of the noise. Where photon noise dominates, each doubling of exposure raises this floor by half a bit per sample.</li>
+<li><strong>The scene.</strong> The power spectrum of a scene bounds what it can add to the floor. On eight computer-generated scenes whose information content is known, the files end 0.012 to 0.020 bits per sample above it. These scenes suit the coder. For photographs nobody knows the limit.</li>
+<li><strong>Hidden gain.</strong> A digital gain above 1 leaves gaps between the levels, and a coder that misses them pays for them on every sample. The paper derives a formula for this loss. On six real cameras it predicts the loss of Stilb, with its level weights switched off, to within 0.007 bits per sample, and that of FLZ to within about 0.04.</li>
+<li><strong>Smaller files.</strong> On 35 photographs from 35 cameras, the files are smaller than those of JPEG&nbsp;XL (7.6% on average, median 7.0%) and of FLZ (4.8% on average, median 2.5%) every time. They are 19.8% smaller on average than the cameras’ own lossless data, on the 16 photographs that have it.</li>
+<li><strong>Camera arithmetic.</strong> On development crops from four recent Fujifilm cameras, undoing the gain map and the filled autofocus pixels saves 12.9% on average. No test photograph has such a gain map.</li>
+<li><strong>Exact.</strong> 32 of the 35 packed photographs have been unpacked and compared with the original sample by sample, and all are identical. One more has passed its checksum. The last two are still open, because the public archive of the photographs went offline.</li>
+<li><strong>Sensor data only.</strong> Stilb keeps the sensor data and not the rest of a raw file, such as settings, lens data and previews. A packed file cannot replace the raw file.</li>
+<li><strong>Slow.</strong> On two cores of a laptop with an Apple M5 Pro, it takes about 13 seconds per megapixel to pack a Bayer photograph, and about as long to unpack it. FLZ, using all cores, is about 380 times faster.</li>
+</ul>
+</dd>
+<dt>Paper</dt>
+<dd><a href="/research/stilb.pdf"><img src="/research/stilb/first-page.webp" alt="The first page of the paper: title, author, and abstract" width="100%"></a> <a href="/research/stilb.pdf">Read all 34 pages</a></dd>
+<dt id="cite">Cite</dt>
+<dd>
+<p id="bibtex"><code>@misc{bandlamudi2026stilb,<br>
+&nbsp;&nbsp;author = {Aniketh Bandlamudi},<br>
+&nbsp;&nbsp;title = {Lossless Compression of Raw Photographs Near the Photon-Noise Floor},<br>
+&nbsp;&nbsp;year = {2026},<br>
+&nbsp;&nbsp;month = dec,<br>
+&nbsp;&nbsp;howpublished = {\url{https://aniketh.net/research/stilb/}},<br>
+&nbsp;&nbsp;note = {Preprint}<br>
+}</code></p>
+</dd>
+<dt>AI use</dt>
+<dd>
+<p>I developed this work with Anthropic’s Claude as a collaborator on the algorithm, proofs, code, experiments, and writing. Any errors are my own.</p>
+</dd>
+</dl>
+
+<p>© 2026</p>
+
+<p>
+<a href="https://www.linkedin.com/in/anikethb/">LinkedIn</a>
+<a href="https://github.com/ankthba">GitHub</a>
+<a href="https://x.com/ankthba">X</a>
+<a href="https://www.instagram.com/ankthba/">Instagram</a>
+<a href="https://ankthba.substack.com/">Substack</a>
+<a href="https://open.spotify.com/user/9boft0x75s9wyfvm6qqppyb6t">Spotify</a>
+</p>
+
+</body>
+</html>

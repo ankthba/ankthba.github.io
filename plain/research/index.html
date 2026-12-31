@@ -37,6 +37,20 @@ Research
 
 <h1 id="main">Research</h1>
 
+<h3 id="stilb">Stilb</h3>
+
+<p>Data Compression · Information Theory · Photography · Preprint</p>
+
+<p>A lossless compressor for raw photos, and the physics that limits how small they can get.</p>
+
+<p>Much of a raw photo is noise. Light arrives at random, so even a plain wall gives pixels that scatter, and a lossless file has to keep that scatter exactly. The paper works out what the noise costs, what the scene can add to it, and what a compressor loses when it misses the arithmetic a camera does after reading its sensor. Stilb is built to come close to those limits. It predicts every pixel from the ones before it, helped by a small neural network that keeps learning from the photo it is packing, and in files from recent Fujifilm cameras it can find that arithmetic and undo it.</p>
+
+<p>The program was frozen before it saw the test, 35 photos from 35 cameras. On all 35 its files came out smaller than those of two other compressors, JPEG&nbsp;XL and FLZ, by 7.6% and 4.8% on average, with medians of 7.0% and 2.5%. On computer-generated scenes whose information content is known, they end about 0.02 bits per pixel above it. For real photos nobody knows that limit. The price is speed: about 13 seconds per megapixel, so five minutes for a photo of 24 megapixels. Stilb keeps only the sensor data, so a packed file does not replace the raw file.</p>
+
+<p>Lossless Compression of Raw Photographs Near the Photon-Noise Floor. December 2026.</p>
+
+<p><a href="/plain/research/stilb/">View paper</a> <a href="https://github.com/ankthba/stilb">View repo</a></p>
+
 <h3 id="hypnagogia">Hypnagogia</h3>
 
 <p>Computational Neuroscience · Connectomics · Preprint</p>
